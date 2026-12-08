@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Теги и защита запросов от повтора · Код будущего</title>
+  <link rel="stylesheet" href="module.css">
+  <script defer src="module.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Перейти к содержанию</a>
+<header class="top"><nav class="wrap" aria-label="Навигация курса">
+  <a href="../index.html">Код будущего</a><a href="index.html">Модуль II</a>
+</nav></header>
+
+<main class="wrap" id="content">
+  <header class="hero"><p class="kicker">Модуль II / Занятие 24</p><h1>Теги и защита запросов от повтора</h1><p class="lead">Проверяем целостность, время запроса и уникальный идентификатор.</p></header>
+  <div class="lesson-layout">
+    <aside><nav class="chapter-nav" aria-label="Разделы занятия"><a href="#theory">Теория</a><a href="#practice">Практика</a><a href="#check">Самопроверка</a><a href="#materials">Материалы</a></nav></aside>
+    <div class="lesson-body">
+      <section id="theory"><h2>Теория</h2><p>Правильный тег подтверждает защищённые им байты. Принятый ранее подлинный запрос тоже имеет правильный тег. Для защиты от повтора в аутентифицируемые данные включают временную метку и уникальный идентификатор, а получатель проверяет срок и повторное использование. Отдельные ключи для независимых систем ограничивают последствия компрометации. Сумма ord в тренажёрах иллюстрирует интерфейс проверки: перестановка символов сохраняет эту сумму. Настоящий HMAC устроен иначе.</p></section>
+      <section id="practice"><h2>Практика</h2>
+      <p>Сначала решите задачу самостоятельно. В задачах на Python читайте входные данные с новой строки, если в условии указан отдельный параметр. Примеры можно запускать по одному.</p>
+      <article class='task'><h3>Проверка двух признаков</h3><p>По двум признакам YES проверить наличие HMAC и допустимость временной метки. Вывести SAFE или UNSAFE.</p><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
+      <button class="copy" type="button" hidden>Копировать код</button></div>
+      <pre><code>has_hmac = input()
+timestamp_ok = input()
+print(&quot;SAFE&quot; if has_hmac == &quot;YES&quot; and timestamp_ok == &quot;YES&quot; else &quot;UNSAFE&quot;)</code></pre></div></details></article><article class='task'><h3>Учебная сумма по модулю 1000</h3><p>Считать сообщение и ключ. Вывести сумму кодов их символов по модулю 1000. Это учебная контрольная сумма.</p><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
+      <button class="copy" type="button" hidden>Копировать код</button></div>
+      <pre><code>message = input()
+key = input()
+tag = sum(map(ord, message + key)) % 1000
+print(tag)</code></pre></div></details></article><article class='task'><h3>Сравнение учебной суммы</h3><p>Сравнить вычисленную учебную сумму по модулю 1000 с переданным целым тегом. Вывести INTACT или TAMPERED.</p><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
+      <button class="copy" type="button" hidden>Копировать код</button></div>
+      <pre><code>message = input()
+key = input()
+received_tag = int(input())
+tag = sum(map(ord, message + key)) % 1000
+print(&quot;INTACT&quot; if tag == received_tag else &quot;TAMPERED&quot;)</code></pre></div></details></article><article class='task'><h3>Сравнение строк</h3><p>Сравнить строки expected и received с учётом регистра. Вывести OK или FAIL.</p><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
+      <button class="copy" type="button" hidden>Копировать код</button></div>
+      <pre><code>expected = input()
+received = input()
+print(&quot;OK&quot; if expected == received else &quot;FAIL&quot;)</code></pre></div></details></article><article class='task'><h3>Сумма кодов без остатка</h3><p>Реализовать simple_hmac(key, message) как сумму кодов символов без взятия остатка. Сравнить результат с полученным целым числом.</p><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
+      <button class="copy" type="button" hidden>Копировать код</button></div>
+      <pre><code>def simple_hmac(key, message):
+    full = key + message
+    total = 0
+    for char in full:
+        total += ord(char)
+    return total
+
+
+key = input()
+message = input()
+mac_received = int(input())
+mac_calc = simple_hmac(key, message)
+if mac_calc == mac_received:
+    print(&quot;Сообщение целостно&quot;)
+else:
+    print(&quot;Предупреждение: данные изменены&quot;)</code></pre></div></details></article><article class='task'><h3>Функция проверки учебной суммы</h3><p>Считать ключ, сообщение и целый тег. Вычислить сумму кодов и вернуть результат сравнения функцией check_mac.</p><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
+      <button class="copy" type="button" hidden>Копировать код</button></div>
+      <pre><code>def check_mac(expected_mac, received_mac):
+    if expected_mac == received_mac:
+        return &quot;Целостность подтверждена&quot;
+    return &quot;Предупреждение: возможна подделка&quot;
+
+
+key = input()
+message = input()
+received_mac = int(input())
+expected_mac = sum(ord(char) for char in key + message)
+print(check_mac(expected_mac, received_mac))</code></pre></div></details></article><article class='task'><h3>Проверьте три состояния</h3><p>В журнале есть уже принятый идентификатор 12. Объясните реакцию получателя на свежий запрос с ID 13 и верным тегом, повтор с ID 12 и верным тегом, изменённое тело с прежним тегом.</p><details class='solution'><summary>Показать решение</summary><p>Свежий запрос с новым ID проходит эти проверки. Запрос 12 отклоняется как повтор. Изменённое тело отклоняется при проверке тега. Учёт обработанных ID и операция должны быть согласованы, чтобы два одновременных запроса с одним ID не прошли оба.</p></details></article></section>
+      <section id="check"><h2>Самопроверка</h2><form class="quiz" data-correct="2">
+      <fieldset><legend>Запрос имеет правильный тег, но его идентификатор уже принят. Что делать?</legend><label><input type="radio" name="answer" value="0"><span>Принять запрос ещё раз</span></label><label><input type="radio" name="answer" value="1"><span>Принять запрос, если тело совпадает</span></label><label><input type="radio" name="answer" value="2"><span>Отклонить повтор</span></label></fieldset>
+      <button type="submit" hidden>Проверить</button>
+      <p class="feedback" aria-live="polite"></p>
+      <details class="answer"><summary>Разбор ответа</summary><p>Тег подтверждает байты, а проверка уникального идентификатора предотвращает повтор.</p></details>
+    </form><h3>Повторим HMAC</h3><ol class='questions'><li><div><p>Что такое HMAC?</p></div><details class='solution'><summary>Показать ответ</summary><p>Код аутентификации сообщения на основе хеш-функции с использованием секретного ключа</p></details></li><li><div><p>Что гарантирует HMAC при передаче данных?</p></div><details class='solution'><summary>Показать ответ</summary><p>Целостность и подлинность — данные не были изменены и отправлены именно тем, кто знает ключ</p></details></li><li><div><p>Зачем сравнивать теги через hmac.compare_digest?</p></div><details class='solution'><summary>Показать ответ</summary><p>Функция сравнивает теги одинакового типа и длины без раннего выхода на первом различающемся байте.</p></details></li><li><div><p>Какой алгоритм используется в HMAC-SHA256?</p></div><details class='solution'><summary>Показать ответ</summary><p>SHA256 применяется дважды: сначала с ключом и внутренним дополнением, затем с ключом и внешним дополнением</p></details></li><li><div><p>Сколько байт составляет дайджест HMAC-SHA256?</p></div><details class='solution'><summary>Показать ответ</summary><p>32</p></details></li></ol><h3>Ключ и тег</h3><ol class='questions'><li><div><p>Что является ключевым отличием HMAC от простой хеш-функции?</p></div><details class='solution'><summary>Показать ответ</summary><p>HMAC использует секретный ключ вместе с хеш-функцией</p></details></li><li><div><p>Какую основную задачу решает HMAC при передаче сообщений?</p></div><details class='solution'><summary>Показать ответ</summary><p>Обеспечение целостности и аутентичности сообщения</p></details></li><li><div><p>Какой компонент, помимо сообщения, необходим для вычисления HMAC?</p></div><details class='solution'><summary>Показать ответ</summary><p>Секретный ключ</p></details></li><li><div><p>Почему простой хеш не подтверждает знание секрета?</p></div><details class='solution'><summary>Показать ответ</summary><p>Он вычисляется без секретного ключа и может сопровождать любое сообщение.</p></details></li><li><div><p>Какую гарантию добавляет секретный ключ?</p></div><details class='solution'><summary>Показать ответ</summary><p>Получатель может проверить, что тег вычислен обладателем секрета для этих байтов.</p></details></li><li><div><p>Какое свойство HMAC важно для проверки целостности данных на сервере?</p></div><details class='solution'><summary>Показать ответ</summary><p>Детерминированность: одинаковое сообщение и ключ дают один и тот же MAC</p></details></li><li><div><p>Почему важно хранить секретный ключ HMAC только на доверенных сторонах протокола?</p></div><details class='solution'><summary>Показать ответ</summary><p>Чтобы злоумышленник не мог генерировать корректные MAC и подделывать сообщения</p></details></li><li><div><p>Какой сценарий использования HMAC типичен для веб-приложений?</p></div><details class='solution'><summary>Показать ответ</summary><p>Подписание cookies или токенов для проверки целостности и подлинности на сервере</p></details></li><li><div><p>Какое минимальное количество секретных ключей участвует в классическом протоколе HMAC между клиентом и сервером?</p></div><details class='solution'><summary>Показать ответ</summary><p>1</p></details></li><li><div><p>Какой символ в большинстве языков программирования часто используют для обозначения операции побитового XOR в реализациях HMAC?</p></div><details class='solution'><summary>Показать ответ</summary><p>^</p></details></li></ol><h3>Ротация и проверка ключей</h3><ol class='questions'><li><div><p>Какой риск возникает при повторном использовании одного и того же секретного ключа HMAC для разных независимых систем?</p></div><details class='solution'><summary>Показать ответ</summary><p>Компрометация одной системы может привести к компрометации других систем</p></details></li><li><div><p>Почему важно выбирать криптографически стойкую хеш-функцию (например, SHA-256) в составе HMAC?</p></div><details class='solution'><summary>Показать ответ</summary><p>Чтобы снизить вероятность коллизий и атак на подделку MAC</p></details></li><li><div><p>Какой практический подход к ротации секретных ключей HMAC помогает поддерживать безопасность?</p></div><details class='solution'><summary>Показать ответ</summary><p>Менять ключ по чёткому плану и хранить идентификатор версии ключа рядом с MAC</p></details></li><li><div><p>Какую проверку HMAC добавляет к открытому каналу?</p></div><details class='solution'><summary>Показать ответ</summary><p>Получатель проверяет целостность байтов и знание общего секрета. Срок и уникальность запроса проверяются отдельно.</p></details></li><li><div><p>Почему опасно игнорировать проверку HMAC на стороне сервера и рассматривать его только как логирующую метку?</p></div><details class='solution'><summary>Показать ответ</summary><p>Сервер перестаёт отличать подделанные сообщения от корректных</p></details></li><li><div><p>Какой формат хранения секретных ключей HMAC чаще всего используют для серверных приложений?</p></div><details class='solution'><summary>Показать ответ</summary><p>Хранение ключей в файле .env или секретном хранилище</p></details></li><li><div><p>Какой принцип реализации HMAC помогает избежать утечек информации через время ответа сервера?</p></div><details class='solution'><summary>Показать ответ</summary><p>Использовать постоянновременное (constant-time) сравнение MAC без раннего выхода</p></details></li><li><div><p>Какой сценарий демонстрирует корректное применение HMAC в API?</p></div><details class='solution'><summary>Показать ответ</summary><p>Клиент добавляет HMAC-заголовок, рассчитанный по телу запроса и секрету, сервер проверяет MAC перед обработкой</p></details></li><li><div><p>Какое минимальное количество сторон (участников) протокола должны разделять один секретный ключ HMAC, чтобы могли проверять целостность сообщений друг друга?</p></div><details class='solution'><summary>Показать ответ</summary><p>2</p></details></li><li><div><p>Какой символ традиционно используют для обозначения секретного ключа в формульной записи HMAC (например, HMAC(k, m))?</p></div><details class='solution'><summary>Показать ответ</summary><p>k</p></details></li></ol></section>
+
+
+      <section id="materials"><h2>Материалы</h2><ul><li><a href="lesson_23.html#theory">Конспект слайдов HMAC</a></li></ul></section>
+      <div class="completion" data-lesson="24">
+        <button type="button" hidden aria-pressed="false">Отметить занятие пройденным</button>
+        <p class="completion-note" aria-live="polite"></p>
+        <noscript><p>Для сохранения прогресса включите JavaScript.</p></noscript>
+      </div>
+      <nav class="pager" aria-label="Другие занятия">
+      <a href="lesson_23.html">← Занятие 23</a><a href="lesson_25.html">Занятие 25 →</a>
+    </nav>
+
+    </div>
+  </div>
+</main>
+<footer class="wrap footer"><a href="../index.html">Все модули</a><a href="index.html">Оглавление модуля II</a></footer>
+<p id="announcement" class="sr-only" aria-live="polite"></p>
+</body>
+</html>

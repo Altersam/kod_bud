@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Оценка защиты паролей · Код будущего</title>
+  <link rel="stylesheet" href="module.css">
+  <script defer src="module.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Перейти к содержанию</a>
+<header class="top"><nav class="wrap" aria-label="Навигация курса">
+  <a href="../index.html">Код будущего</a><a href="index.html">Модуль II</a>
+</nav></header>
+
+<main class="wrap" id="content">
+  <header class="hero"><p class="kicker">Модуль II / Занятие 26</p><h1>Оценка защиты паролей</h1><p class="lead">Проверяем свойства учебных записей и планируем обновление параметров.</p></header>
+  <div class="lesson-layout">
+    <aside><nav class="chapter-nav" aria-label="Разделы занятия"><a href="#theory">Теория</a><a href="#practice">Практика</a><a href="#check">Самопроверка</a><a href="#materials">Материалы</a></nav></aside>
+    <div class="lesson-body">
+      <section id="theory"><h2>Теория</h2><p>Оцените три свойства независимо: индивидуальность соли, назначение алгоритма и стоимость проверки. Соль различает записи, а специализированная схема задаёт затраты на вычисление и, для Argon2id, на память. Упражнение ниже проверяет имя и наличие соли. Полный аудит также учитывает параметры и хранение базы.</p></section>
+      <section id="practice"><h2>Практика</h2>
+      <p>Сначала решите задачу самостоятельно. В задачах на Python читайте входные данные с новой строки, если в условии указан отдельный параметр. Примеры можно запускать по одному.</p>
+      <article class='task'><h3>Проверка алгоритма и маркера соли</h3><p>Вывести BETTER, если алгоритм отличен от MD5 и SHA1 и соль непустая и отлична от NONE. Иначе вывести WEAK.</p><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
+      <button class="copy" type="button" hidden>Копировать код</button></div>
+      <pre><code>algorithm = input()
+salt = input()
+acceptable = algorithm not in {&quot;MD5&quot;, &quot;SHA1&quot;} and salt not in {&quot;&quot;, &quot;NONE&quot;}
+print(&quot;BETTER&quot; if acceptable else &quot;WEAK&quot;)</code></pre></div></details></article><article class='task'><h3>Запланируйте обновление параметров</h3><p>В существующей записи Argon2id параметры устарели. В какой момент можно пересоздать запись и какие тесты подтверждают правильность перехода?</p><details class='solution'><summary>Показать решение</summary><p>После успешной проверки введённого пароля библиотека может пересоздать запись с новой солью и параметрами. Проверьте, что верный пароль входит до и после обновления, неверный отклоняется, а неуспешная попытка не переписывает запись.</p></details></article></section>
+      <section id="check"><h2>Самопроверка</h2><form class="quiz" data-correct="2">
+      <fieldset><legend>В записи указано SHA-256 и есть соль. Что проверить в первую очередь?</legend><label><input type="radio" name="answer" value="0"><span>Длину логина</span></label><label><input type="radio" name="answer" value="1"><span>Цвет индикатора GOOD</span></label><label><input type="radio" name="answer" value="2"><span>Используется ли специальная схема хранения паролей с настраиваемой стоимостью</span></label></fieldset>
+      <button type="submit" hidden>Проверить</button>
+      <p class="feedback" aria-live="polite"></p>
+      <details class="answer"><summary>Разбор ответа</summary><p>Обычный SHA-256 остаётся быстрым. Важно оценить конструкцию, соль и параметры.</p></details>
+    </form><h3>Соль и стоимость проверки</h3><ol class='questions'><li><div><p>Зачем верификатору настраиваемая стоимость?</p></div><details class='solution'><summary>Показать ответ</summary><p>Чем дороже одна проверка, тем меньше попыток можно сделать за фиксированное время.</p></details></li><li><div><p>Зачем каждой записи своя соль?</p></div><details class='solution'><summary>Показать ответ</summary><p>Одинаковый пароль даёт разные результаты, а вычисления для одной соли не применяются ко всем записям.</p></details></li><li><div><p>Хранят ли соль вместе с записью?</p></div><details class='solution'><summary>Показать ответ</summary><p>Да. Соль и параметры нужны библиотеке для проверки пароля.</p></details></li><li><div><p>Почему bcrypt предпочтительнее SHA-256 для хеширования паролей?</p></div><details class='solution'><summary>Показать ответ</summary><p>bcrypt намеренно медленный и содержит встроенную соль и настраиваемый параметр стоимости (cost factor)</p></details></li><li><div><p>Чему равны 128 бит соли в байтах?</p></div><details class='solution'><summary>Показать ответ</summary><p>16 байтам. Это размер соли из примера в лекции. При работе с библиотекой используйте её интерфейс генерации соли.</p></details></li></ol><h3>Защита записей паролей</h3><ol class='questions'><li><div><p>Какую функцию можно выбрать для нового хранилища паролей?</p></div><details class='solution'><summary>Показать ответ</summary><p>Argon2id через проверенную библиотеку.</p></details></li><li><div><p>Когда обновлять обветшавшие параметры записи?</p></div><details class='solution'><summary>Показать ответ</summary><p>После успешной проверки пароля.</p></details></li><li><div><p>Можно ли заменить соль логином?</p></div><details class='solution'><summary>Показать ответ</summary><p>Логин предсказуем. Библиотека при регистрации создаёт индивидуальную случайную соль.</p></details></li><li><div><p>Почему несолёный MD5 слабо защищает записи?</p></div><details class='solution'><summary>Показать ответ</summary><p>Проверка стоит мало, а одинаковый пароль даёт одинаковые записи.</p></details></li><li><div><p>Почему важно проверять длину принимаемого пароля в байтах?</p></div><details class='solution'><summary>Показать ответ</summary><p>Многобайтовые символы UTF-8 занимают больше одного байта. У используемой библиотеки могут быть ограничения.</p></details></li><li><div><p>Какой подход используют для хранения паролей?</p></div><details class='solution'><summary>Показать ответ</summary><p>Адаптивное хеширование с солью, например Argon2id, bcrypt или scrypt в подходящей библиотеке.</p></details></li><li><div><p>Какие характеристики Argon2id проверяют при выборе параметров?</p></div><details class='solution'><summary>Показать ответ</summary><p>Память, число проходов и параллелизм с учётом времени одного входа и числа одновременных входов.</p></details></li><li><div><p>Что уменьшает последствия утечки помимо защиты записей?</p></div><details class='solution'><summary>Показать ответ</summary><p>Ограничение прав к базе и резервным копиям, отказ от вывода секретов в журналы.</p></details></li><li><div><p>Что хранится в закодированной записи Argon2id?</p></div><details class='solution'><summary>Показать ответ</summary><p>Идентификатор алгоритма, версия, параметры, соль и верификатор.</p></details></li><li><div><p>Как проверить, что библиотека выдаёт новую соль?</p></div><details class='solution'><summary>Показать ответ</summary><p>Дважды создать запись из одного тестового пароля и сверить поля соли.</p></details></li></ol></section>
+
+
+      <section id="materials"><h2>Материалы</h2><ul><li><a href="lesson_25.html#theory">Конспект слайдов о хранении паролей</a></li></ul></section>
+      <div class="completion" data-lesson="26">
+        <button type="button" hidden aria-pressed="false">Отметить занятие пройденным</button>
+        <p class="completion-note" aria-live="polite"></p>
+        <noscript><p>Для сохранения прогресса включите JavaScript.</p></noscript>
+      </div>
+      <nav class="pager" aria-label="Другие занятия">
+      <a href="lesson_25.html">← Занятие 25</a><a href="lesson_27.html">Занятие 27 →</a>
+    </nav>
+
+    </div>
+  </div>
+</main>
+<footer class="wrap footer"><a href="../index.html">Все модули</a><a href="index.html">Оглавление модуля II</a></footer>
+<p id="announcement" class="sr-only" aria-live="polite"></p>
+</body>
+</html>

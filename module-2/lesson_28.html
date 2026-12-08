@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Аудит архитектуры портала · Код будущего</title>
+  <link rel="stylesheet" href="module.css">
+  <script defer src="module.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Перейти к содержанию</a>
+<header class="top"><nav class="wrap" aria-label="Навигация курса">
+  <a href="../index.html">Код будущего</a><a href="index.html">Модуль II</a>
+</nav></header>
+
+<main class="wrap" id="content">
+  <header class="hero"><p class="kicker">Модуль II / Занятие 28</p><h1>Аудит архитектуры портала</h1><p class="lead">Разбираем проект портала на Python и обосновываем защиту регистрации, входа и обмена сообщениями.</p></header>
+  <div class="lesson-layout">
+    <aside><nav class="chapter-nav" aria-label="Разделы занятия"><a href="#theory">Теория</a><a href="#practice">Практика</a><a href="#check">Самопроверка</a><a href="#materials">Материалы</a><a class="highlight" href="case-28.html">Итоговый кейс →</a></nav></aside>
+    <div class="lesson-body">
+      <section id="theory"><h2>Теория</h2><p>В итоговом кейсе нужно связать разные механизмы с разными угрозами. Пароль проверяется по защищённой записи, права доступа ограничивают чтение и изменение базы, аутентификация сообщений обнаруживает подмену при обмене между модулями. У каждой меры должно быть объяснение, какой сценарий она предотвращает и как проверить результат.</p></section>
+      <section id="practice"><h2>Практика</h2>
+      <p>Сначала решите задачу самостоятельно. В задачах на Python читайте входные данные с новой строки, если в условии указан отдельный параметр. Примеры можно запускать по одному.</p>
+      <article class="task case"><h3>Кейс о школьном портале</h3>
+      <p>Портал на Python рассчитан на 500 пользователей. В проекте предложены SHA-256 с логином, одна соль для всех записей, общий JSON-файл и обмен между модулями без проверки целостности.</p>
+      <ol><li>Опишите минимум четыре слабых места и их последствия.</li>
+      <li>Спроектируйте регистрацию, вход и хранение данных.</li>
+      <li>Предложите способ аутентификации сообщений между модулями.</li>
+      <li>Составьте план проверки улучшенной схемы.</li></ol>
+      <a class="button" href="case-28.html">Открыть итоговый кейс</a></article></section>
+      <section id="check"><h2>Самопроверка</h2><form class="quiz" data-correct="1">
+      <fieldset><legend>Что сохраняет две регистрации при одновременной записи?</legend><label><input type="radio" name="answer" value="0"><span>Общая соль</span></label><label><input type="radio" name="answer" value="1"><span>Транзакции и ограничения базы данных</span></label><label><input type="radio" name="answer" value="2"><span>Подпись текста пароля</span></label></fieldset>
+      <button type="submit" hidden>Проверить</button>
+      <p class="feedback" aria-live="polite"></p>
+      <details class="answer"><summary>Разбор ответа</summary><p>Транзакции сохраняют целостность записи при конкуренции, а ограничение уникальности предотвращает дубли.</p></details>
+    </form><h3>Повторим PKI</h3><ol class='questions'><li><div><p>Что такое инфраструктура открытых ключей (PKI)?</p></div><details class='solution'><summary>Показать ответ</summary><p>Совокупность политик, процедур, ПО и оборудования для управления цифровыми сертификатами и открытыми ключами</p></details></li><li><div><p>Что удостоверяет цифровой сертификат X.509?</p></div><details class='solution'><summary>Показать ответ</summary><p>Принадлежность открытого ключа конкретному субъекту (лицу, организации, домену)</p></details></li><li><div><p>Как создают и проверяют цифровую подпись?</p></div><details class='solution'><summary>Показать ответ</summary><p>Отправитель применяет операцию подписи с закрытым ключом по правилам выбранной схемы. Получатель проверяет подпись и данные открытым ключом.</p></details></li><li><div><p>Что такое Certificate Revocation List (CRL)?</p></div><details class='solution'><summary>Показать ответ</summary><p>Список сертификатов, отозванных до истечения срока их действия</p></details></li><li><div><p>Какие три уровня бывают в типовом примере цепочки PKI?</p></div><details class='solution'><summary>Показать ответ</summary><p>Корневой центр, промежуточный центр и конечный сертификат. Фактическая длина цепочки зависит от инфраструктуры.</p></details></li></ol></section>
+
+
+      <section id="materials"><h2>Материалы</h2><ul><li><a href="lesson_27.html#theory">Конспект о сертификатах и подписях</a></li></ul></section>
+      <div class="completion" data-lesson="28">
+        <button type="button" hidden aria-pressed="false">Отметить занятие пройденным</button>
+        <p class="completion-note" aria-live="polite"></p>
+        <noscript><p>Для сохранения прогресса включите JavaScript.</p></noscript>
+      </div>
+      <nav class="pager" aria-label="Другие занятия">
+      <a href="lesson_27.html">← Занятие 27</a><a href="case-28.html">Итоговый кейс →</a>
+    </nav>
+      <section class="external"><h2>Промежуточная аттестация</h2>
+  <p>Официальная аттестация проходит в личном кабинете курса. Здесь сохраняются локальные отметки о занятиях.</p>
+  <a href="https://platforma-fa.ru/user/course/1460/20117">Промежуточная аттестация на платформе</a> · требуется вход
+</section>
+    </div>
+  </div>
+</main>
+<footer class="wrap footer"><a href="../index.html">Все модули</a><a href="index.html">Оглавление модуля II</a></footer>
+<p id="announcement" class="sr-only" aria-live="polite"></p>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Хранение паролей и случайная соль · Код будущего</title>
+  <link rel="stylesheet" href="module.css">
+  <script defer src="module.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Перейти к содержанию</a>
+<header class="top"><nav class="wrap" aria-label="Навигация курса">
+  <a href="../index.html">Код будущего</a><a href="index.html">Модуль II</a>
+</nav></header>
+
+<main class="wrap" id="content">
+  <header class="hero"><p class="kicker">Модуль II / Занятие 25</p><h1>Хранение паролей и случайная соль</h1><p class="lead">Разбираем соль, настраиваемую стоимость и устройство записи Argon2id.</p></header>
+  <div class="lesson-layout">
+    <aside><nav class="chapter-nav" aria-label="Разделы занятия"><a href="#theory">Теория</a><a href="#practice">Практика</a><a href="#check">Самопроверка</a><a href="#materials">Материалы</a></nav></aside>
+    <div class="lesson-body">
+      <section id="theory"><h2>Теория</h2><p>После утечки базы стойкость записей зависит от стоимости каждой проверки пароля и возможности использовать вычисления повторно. Быстрые MD5, SHA-1 и SHA-256 дёшевы для массовой проверки. Индивидуальная случайная соль делает одинаковые пароли разных пользователей различимыми в базе и лишает заранее вычисленные таблицы возможности повторного применения ко всей базе. Соль можно хранить вместе с результатом. Для паролей применяют специальные схемы, например bcrypt и Argon2id, с параметрами вычислительной стоимости.</p>
+<h3>По слайдам</h3>
+<p>Индивидуальная криптографически случайная соль даёт разным записям разные входы, даже когда два пользователя выбрали одинаковый пароль. Предвычисления, выполненные для одной соли, теряют ценность для других. В материале приведена 128-битная соль. Она хранится рядом с результатом: при следующем входе приложению нужны и соль, и параметры, и верификатор.</p>
+<p><strong>Лекция, слайды 7–10.</strong> bcrypt задаёт вычислительную стоимость и включает соль в кодированную запись. У bcrypt есть ограничение длины обрабатываемого пароля в байтах, что важно для текста в UTF-8. scrypt и Argon2id увеличивают также требования к памяти. Для Argon2id настраиваются память, число проходов и параллелизм. В примере библиотека выдаёт кодированную запись, содержащую параметры и соль, а при входе сама извлекает их для проверки. Практические слайды также упоминают PBKDF2. Затраты одной законной проверки должны укладываться в бюджет сервиса при одновременных входах.</p></section>
+      <section id="practice"><h2>Практика</h2>
+      <p>Сначала решите задачу самостоятельно. В задачах на Python читайте входные данные с новой строки, если в условии указан отдельный параметр. Примеры можно запускать по одному.</p>
+      <article class='task'><h3>Поиск записей без соли</h3><p>Среди n записей вида login salt подсчитать записи с маркером отсутствующей соли NONE.</p><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
+      <button class="copy" type="button" hidden>Копировать код</button></div>
+      <pre><code>missing = 0
+for _ in range(int(input())):
+    login, salt = input().split()
+    missing += salt == &quot;NONE&quot;
+print(missing)</code></pre></div></details></article><article class='task'><h3>Оценка каждой записи о пароле</h3><p>После количества записей идут тройки <code>login algo salt</code>. Для MD5 и SHA1 вывести <code>WEAK</code> при любом значении соли. Для прочих алгоритмов маркер <code>NONE</code> даёт <code>MEDIUM</code>, любая другая соль — <code>GOOD</code>. По правилам задачи выводится только оценка.</p><p><strong>Ввод</strong></p>
+<pre><code class="language-text">3
+alice bcrypt abc123
+bob SHA1 xyz
+ivan SHA256 NONE
+</code></pre>
+<p><strong>Вывод</strong></p>
+<pre><code class="language-text">GOOD
+WEAK
+MEDIUM
+</code></pre><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
+      <button class="copy" type="button" hidden>Копировать код</button></div>
+      <pre><code>for _ in range(int(input())):
+    login, algorithm, salt = input().split()
+    if algorithm in {&quot;MD5&quot;, &quot;SHA1&quot;}:
+        print(&quot;WEAK&quot;)
+    elif salt == &quot;NONE&quot;:
+        print(&quot;MEDIUM&quot;)
+    else:
+        print(&quot;GOOD&quot;)</code></pre></div></details></article><article class='task'><h3>Есть ли в строке соль</h3><p>Программа получает одну строку. Для пустой строки выведите <code>NO SALT</code>, для непустой — <code>SALTED</code>. В этой задаче «пустая» означает длину 0.</p><p><strong>Ввод</strong> — одна пустая строка (нажмите Enter).</p>
+<p><strong>Вывод</strong></p>
+<pre><code class="language-text">NO SALT
+</code></pre><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
+      <button class="copy" type="button" hidden>Копировать код</button></div>
+      <pre><code>salt = input()
+print(&quot;SALTED&quot; if salt else &quot;NO SALT&quot;)</code></pre></div></details></article><article class='task'><h3>Классификация имени алгоритма</h3><p>По одному названию алгоритма выведите <code>WEAK</code> для <code>MD5</code> и <code>SHA1</code>. В остальных случаях ответ <code>CHECK</code> означает, что требуется дополнительная проверка.</p><p><strong>Ввод</strong></p>
+<pre><code class="language-text">SHA1
+</code></pre>
+<p><strong>Вывод</strong></p>
+<pre><code class="language-text">WEAK
+</code></pre><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
+      <button class="copy" type="button" hidden>Копировать код</button></div>
+      <pre><code>algorithm = input()
+print(&quot;WEAK&quot; if algorithm in {&quot;MD5&quot;, &quot;SHA1&quot;} else &quot;CHECK&quot;)</code></pre></div></details></article><article class='task'><h3>Разберите запись Argon2id</h3><p>Какие части протокол проверки должен получить из записи вида <code>$argon2id$v=19$m=…,t=…,p=…$соль$верификатор</code>? Почему два одинаковых тестовых пароля должны давать разные записи?</p><details class='solution'><summary>Показать решение</summary><p>Алгоритм, версия, параметры памяти, проходов и параллелизма, соль и верификатор. Библиотека при регистрации создаёт отдельную случайную соль для каждой записи. При входе она использует соль и параметры сохранённой записи.</p></details></article></section>
+      <section id="check"><h2>Самопроверка</h2><form class="quiz" data-correct="0">
+      <fieldset><legend>Где можно хранить случайную соль записи пароля?</legend><label><input type="radio" name="answer" value="0"><span>Рядом с верификатором и параметрами</span></label><label><input type="radio" name="answer" value="1"><span>Только в оперативной памяти</span></label><label><input type="radio" name="answer" value="2"><span>Только на устройстве пользователя</span></label></fieldset>
+      <button type="submit" hidden>Проверить</button>
+      <p class="feedback" aria-live="polite"></p>
+      <details class="answer"><summary>Разбор ответа</summary><p>При входе соль нужна для проверки. Её назначение — различать входы для разных записей.</p></details>
+    </form></section>
+
+
+      <section id="materials"><h2>Материалы</h2><ul><li><a href="https://platforma-fa.ru/user/course/1460/20105/107147">Лекция о защите паролей</a> · вход на учебную платформу</li><li><a href="https://platforma-fa.ru/user/course/1460/20105/105930">Практика по записям паролей</a> · вход на учебную платформу</li></ul></section>
+      <div class="completion" data-lesson="25">
+        <button type="button" hidden aria-pressed="false">Отметить занятие пройденным</button>
+        <p class="completion-note" aria-live="polite"></p>
+        <noscript><p>Для сохранения прогресса включите JavaScript.</p></noscript>
+      </div>
+      <nav class="pager" aria-label="Другие занятия">
+      <a href="lesson_24.html">← Занятие 24</a><a href="lesson_26.html">Занятие 26 →</a>
+    </nav>
+
+    </div>
+  </div>
+</main>
+<footer class="wrap footer"><a href="../index.html">Все модули</a><a href="index.html">Оглавление модуля II</a></footer>
+<p id="announcement" class="sr-only" aria-live="polite"></p>
+</body>
+</html>

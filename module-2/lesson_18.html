@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Простые числа и проверка условий · Код будущего</title>
+  <link rel="stylesheet" href="module.css">
+  <script defer src="module.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Перейти к содержанию</a>
+<header class="top"><nav class="wrap" aria-label="Навигация курса">
+  <a href="../index.html">Код будущего</a><a href="index.html">Модуль II</a>
+</nav></header>
+
+<main class="wrap" id="content">
+  <header class="hero"><p class="kicker">Модуль II / Занятие 18</p><h1>Простые числа и проверка условий</h1><p class="lead">Проверяем простоту, обратимость и граничные случаи.</p></header>
+  <div class="lesson-layout">
+    <aside><nav class="chapter-nav" aria-label="Разделы занятия"><a href="#theory">Теория</a><a href="#practice">Практика</a><a href="#check">Самопроверка</a><a href="#materials">Материалы</a></nav></aside>
+    <div class="lesson-body">
+      <section id="theory"><h2>Теория</h2><p>Перед применением теоремы важно проверить предпосылки. При p = 7 и a = 3 малая теорема Ферма применима, и остаток от 3⁶ при делении на 7 равен 1. При a = 14 и том же p основание делится на 7, поэтому остаток равен 0. Обратная импликация тоже требует внимания: одного успешного сравнения по одному основанию недостаточно для доказательства простоты.</p></section>
+      <section id="practice"><h2>Практика</h2>
+      <p>Сначала решите задачу самостоятельно. В задачах на Python читайте входные данные с новой строки, если в условии указан отдельный параметр. Примеры можно запускать по одному.</p>
+      <article class='task'><h3>Проверка простоты</h3><p>Дано целое <code>n &gt; 1</code>. Проверить, есть ли у него делитель от 2 до <code>⌊√n⌋</code> включительно. При наличии делителя вывести <code>COMPOSITE</code>, иначе <code>PRIME</code>. Границу включают для корректной проверки полных квадратов.</p><p><strong>Примеры для проверки</strong></p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Таблица учебного материала"><table>
+<thead>
+<tr>
+<th>Ввод по строкам</th>
+<th>Вывод</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>13</code></td>
+<td><code>PRIME</code></td>
+</tr>
+<tr>
+<td><code>49</code></td>
+<td><code>COMPOSITE</code></td>
+</tr>
+<tr>
+<td><code>2</code></td>
+<td><code>PRIME</code></td>
+</tr>
+</tbody>
+</table></div><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
+      <button class="copy" type="button" hidden>Копировать код</button></div>
+      <pre><code>from math import isqrt
+
+n = int(input())
+for divisor in range(2, isqrt(n) + 1):
+    if n % divisor == 0:
+        print(&quot;COMPOSITE&quot;)
+        break
+else:
+    print(&quot;PRIME&quot;)</code></pre></div></details></article><article class='task'><h3>Существует ли обратный элемент</h3><p>Считать целые <code>a</code> и <code>m</code>, где <code>m &gt; 1</code>. Определить, есть ли целое <code>x</code>, при котором <code>a · x ≡ 1 (mod m)</code>. Для этого достаточно проверить взаимную простоту <code>a</code> и <code>m</code>. Вывести <code>INVERTIBLE</code> или <code>NOT INVERTIBLE</code>.</p><p><strong>Примеры для проверки</strong></p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Таблица учебного материала"><table>
+<thead>
+<tr>
+<th>Ввод по строкам</th>
+<th>Вывод</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>3</code> → <code>11</code></td>
+<td><code>INVERTIBLE</code></td>
+</tr>
+<tr>
+<td><code>6</code> → <code>9</code></td>
+<td><code>NOT INVERTIBLE</code></td>
+</tr>
+<tr>
+<td><code>0</code> → <code>7</code></td>
+<td><code>NOT INVERTIBLE</code></td>
+</tr>
+</tbody>
+</table></div><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
+      <button class="copy" type="button" hidden>Копировать код</button></div>
+      <pre><code>a = int(input())
+m = int(input())
+x, y = abs(a), m
+while y:
+    x, y = y, x % y
+print(&quot;INVERTIBLE&quot; if x == 1 else &quot;NOT INVERTIBLE&quot;)</code></pre></div></details></article><article class='task'><h3>Остаток от деления</h3><p>Считать целые <code>a</code> и <code>m</code> и вывести <code>a % m</code>. Делитель должен быть ненулевым; для примеров с положительным <code>m</code> результат лежит в диапазоне от 0 до <code>m − 1</code>.</p><p><strong>Примеры для проверки</strong></p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Таблица учебного материала"><table>
+<thead>
+<tr>
+<th>Ввод по строкам</th>
+<th>Вывод</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>17</code> → <code>5</code></td>
+<td><code>2</code></td>
+</tr>
+<tr>
+<td><code>15</code> → <code>5</code></td>
+<td><code>0</code></td>
+</tr>
+<tr>
+<td><code>-1</code> → <code>5</code></td>
+<td><code>4</code></td>
+</tr>
+</tbody>
+</table></div><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
+      <button class="copy" type="button" hidden>Копировать код</button></div>
+      <pre><code>a = int(input())
+m = int(input())
+print(a % m)</code></pre></div></details></article><article class='task'><h3>Простота и обратимость — разные свойства</h3><p>Определите, обратимы ли числа 9 и 10 по модулю 15. Объясните, почему проверка простоты числа здесь не нужна.</p><details class='solution'><summary>Показать решение</summary><p>НОД(9, 15) = 3, НОД(10, 15) = 5, поэтому оба числа необратимы. Составное 8 по тому же модулю обратимо: 8 × 2 ≡ 1.</p></details></article></section>
+      <section id="check"><h2>Самопроверка</h2><form class="quiz" data-correct="1">
+      <fieldset><legend>Какой делитель обязательно проверить, чтобы распознать составность числа 49?</legend><label><input type="radio" name="answer" value="0"><span>2</span></label><label><input type="radio" name="answer" value="1"><span>7</span></label><label><input type="radio" name="answer" value="2"><span>8</span></label></fieldset>
+      <button type="submit" hidden>Проверить</button>
+      <p class="feedback" aria-live="polite"></p>
+      <details class="answer"><summary>Разбор ответа</summary><p>Число 7 равно √49. Верхнюю границу включают в проверку.</p></details>
+    </form><h3>Самостоятельная работа</h3><ol class='questions'><li><div><p>Какой пример лучше всего иллюстрирует применение модульной арифметики в криптографических протоколах?</p></div><details class='solution'><summary>Показать ответ</summary><p>Операция (a + b) mod n при вычислении ключей Например, при модуле 7 сумма 5 + 4 представлена остатком 2.</p></details></li><li><div><p>Что означает запись a ≡ b (mod n) в контексте криптографии?</p></div><details class='solution'><summary>Показать ответ</summary><p>Остатки от деления a и b на n совпадают Эквивалентная проверка — разность a − b кратна n. Например, 17 и 2 сравнимы по модулю 5.</p></details></li><li><div><p>Какое свойство простых чисел критично для стойкости схемы RSA?</p></div><details class='solution'><summary>Показать ответ</summary><p>Трудность факторизации произведения двух больших простых чисел Умножение больших простых эффективно. Разложение правильно выбранного модуля RSA на множители считается вычислительно трудной задачей.</p></details></li><li><div><p>Почему в арифметике остатков часто рассматривают простой модуль?</p></div><details class='solution'><summary>Показать ответ</summary><p>Каждый ненулевой остаток имеет обратный. Модуль RSA строится как произведение двух различных простых.</p></details></li><li><div><p>Какие модули встречаются в криптографических конструкциях?</p></div><details class='solution'><summary>Показать ответ</summary><p>Простой модуль используют, например, для поля остатков. Модуль RSA — произведение двух больших различных простых.</p></details></li><li><div><p>Почему важно, чтобы генератор простых чисел в криптографии был надёжным?</p></div><details class='solution'><summary>Показать ответ</summary><p>Чтобы злоумышленник не мог предсказать используемые простые числа Сначала нужен криптографически стойкий источник случайности, затем проверка простоты кандидатов.</p></details></li><li><div><p>Какое утверждение корректно описывает операцию умножения в модульной арифметике?</p></div><details class='solution'><summary>Показать ответ</summary><p>(a × b) mod n зависит только от остатков a и b по модулю n Если a и b заменить сравнимыми с ними числами, произведение изменится на число, кратное n.</p></details></li><li><div><p>Какое свойство простого числа p важно при работе с обратимыми элементами в кольце по модулю p?</p></div><details class='solution'><summary>Показать ответ</summary><p>Все ненулевые остатки по модулю p имеют мультипликативный обратный Каждый ненулевой класс взаимно прост с простым p. Произведение класса с его обратным сравнимо с единицей по модулю p.</p></details></li><li><div><p>Сколько различных простых множителей у учебного модуля RSA, если p ≠ q?</p></div><details class='solution'><summary>Показать ответ</summary><p>Два: p и q.</p></details></li><li><div><p>Какой символ в большинстве языков программирования используют как оператор вычисления остатка при записи выражения a mod n?</p></div><details class='solution'><summary>Показать ответ</summary><p>% Например, выражение <code>17 % 5</code> в Python даёт 2.</p></details></li></ol></section>
+
+
+      <section id="materials"><h2>Материалы</h2><ul><li><a href="presentations/16-math-practice.pdf">Простые числа и обратимость · PDF</a></li></ul></section>
+      <div class="completion" data-lesson="18">
+        <button type="button" hidden aria-pressed="false">Отметить занятие пройденным</button>
+        <p class="completion-note" aria-live="polite"></p>
+        <noscript><p>Для сохранения прогресса включите JavaScript.</p></noscript>
+      </div>
+      <nav class="pager" aria-label="Другие занятия">
+      <a href="lesson_17.html">← Занятие 17</a><a href="lesson_19.html">Занятие 19 →</a>
+    </nav>
+
+    </div>
+  </div>
+</main>
+<footer class="wrap footer"><a href="../index.html">Все модули</a><a href="index.html">Оглавление модуля II</a></footer>
+<p id="announcement" class="sr-only" aria-live="polite"></p>
+</body>
+</html>

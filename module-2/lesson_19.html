@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Как устроены ключи RSA · Код будущего</title>
+  <link rel="stylesheet" href="module.css">
+  <script defer src="module.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Перейти к содержанию</a>
+<header class="top"><nav class="wrap" aria-label="Навигация курса">
+  <a href="../index.html">Код будущего</a><a href="index.html">Модуль II</a>
+</nav></header>
+
+<main class="wrap" id="content">
+  <header class="hero"><p class="kicker">Модуль II / Занятие 19</p><h1>Как устроены ключи RSA</h1><p class="lead">Строим учебную пару ключей и проводим число через шифрование и расшифрование.</p></header>
+  <div class="lesson-layout">
+    <aside><nav class="chapter-nav" aria-label="Разделы занятия"><a href="#theory">Теория</a><a href="#practice">Практика</a><a href="#check">Самопроверка</a><a href="#materials">Материалы</a></nav></aside>
+    <div class="lesson-body">
+      <section id="theory"><h2>Теория</h2><p>В учебной модели выбирают различные простые p и q. Вычисляют n = p · q и φ(n) = (p − 1)(q − 1). Для открытой экспоненты e выбирают значение, взаимно простое с φ(n). Закрытый показатель d находят как обратный к e по модулю φ(n). Открытая часть — пара (n, e). Проверить расчёт можно на небольшом сообщении из диапазона от 0 до n − 1.</p>
+<p>Например, при p = 5, q = 11 получаем n = 55 и φ(n) = 40. Если e = 3, то d = 27: произведение 3 · 27 даёт остаток 1 по модулю 40. Для сообщения 9 шифртекст равен <code>pow(9, 3, 55) == 14</code>. Обратная операция даёт <code>pow(14, 27, 55) == 9</code>. Эти числа удобны для ручной проверки.</p>
+<p>Лекция также объясняет риск повторного шифрования одинакового сообщения по «голой» формуле RSA. Для шифрования реальных данных в программе курса рассматриваются случайное кодирование OAEP и библиотечная реализация. В <a href="lesson_20.html">занятии 20</a> ученики переходят к программированию учебной схемы.</p>
+<h3>По слайдам</h3>
+<p><strong>Лекция, слайды 1–5.</strong> Симметричное шифрование требует общего секрета. В примере Алисы и Боба открытый ключ Боба может получить Алиса, а расшифрование требует закрытого ключа Боба. Алисе также требуется достоверный способ проверить, кому принадлежит открытый ключ. В гибридной схеме длинные данные защищают симметричным шифром, а открытый ключ получателя используют для защиты ключа данных.</p>
+<p><strong>Лекция, слайды 6–9.</strong> Выбираются различные простые p, q, вычисляются n и φ(n), затем открытая экспонента e и обратный элемент d. При p = 11, q = 13, e = 7 получаются n = 143, φ(n) = 120 и d = 103. Проверка 7 × 103 = 721 ≡ 1 (mod 120) связывает две операции: m = 9 даёт c = 48, а cᵈ mod n снова даёт 9. Формулы учебной модели принимают целые представители от 0 до n − 1. В реальной библиотеке закрытый ключ может включать защищаемые множители p и q и дополнительные параметры для ускорения вычислений.</p>
+<p><strong>Лекция, слайды 10–12.</strong> Повторное шифрование одного числа под одним ключом в учебной модели даёт одинаковый результат. При повторной передаче к нескольким адресатам тоже могут раскрыться связи между сообщениями. OAEP добавляет случайность до открытой операции RSA. Один и тот же текст может иметь разные корректные шифртексты. У подписи другая задача и другая схема, например RSA-PSS.</p>
+<p><strong>Лекция, слайды 13–16.</strong> Пример <code>cryptography</code> генерирует ключевую пару, задаёт OAEP с MGF1 и SHA-256, шифрует байты открытым ключом и передаёт одинаковые параметры OAEP при расшифровании. По завершении можно сравнить открытые байты с исходными. В занятии параметры маленькой учебной пары сопоставляются с библиотечными ключами, пригодными для применения. Для длинных данных разбирается сочетание RSA-OAEP и AES-GCM. Это общий принцип гибридного шифрования; в TLS 1.3 обмен ключами устроен иначе. Слайды 15–16 подводят итог лекции.</p>
+<p><strong>Практика, слайды 1–7.</strong> Повторяются роли открытого и закрытого ключей, получение d и полный цикл для сообщения 9. Разбираются риски неудачно выбранных простых чисел, слишком малой секретной экспоненты, общего модуля и прямого шифрования без OAEP. Защитные меры включают независимую библиотечную генерацию ключевых пар, OAEP, проверку подлинности открытого ключа и защиту закрытого ключа при хранении.</p></section>
+      <section id="practice"><h2>Практика</h2>
+      <p>Сначала решите задачу самостоятельно. В задачах на Python читайте входные данные с новой строки, если в условии указан отдельный параметр. Примеры можно запускать по одному.</p>
+      <article class='task'><h3>Шифрование числа в учебной модели RSA</h3><p>Считать сообщение <code>m</code>, открытую экспоненту <code>e</code> и модуль <code>n</code>, где <code>0 ≤ m &lt; n</code>, <code>e &gt; 0</code>, <code>n &gt; 1</code>. Вычислить <code>c = mᵉ mod n</code> через <code>pow(m, e, n)</code> и вывести шифртекст одним числом.</p><p><strong>Примеры для проверки</strong></p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Таблица учебного материала"><table>
+<thead>
+<tr>
+<th>Ввод по строкам</th>
+<th>Вывод</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>7</code> → <code>3</code> → <code>33</code></td>
+<td><code>13</code></td>
+</tr>
+<tr>
+<td><code>0</code> → <code>3</code> → <code>33</code></td>
+<td><code>0</code></td>
+</tr>
+<tr>
+<td><code>9</code> → <code>3</code> → <code>55</code></td>
+<td><code>14</code></td>
+</tr>
+</tbody>
+</table></div><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
+      <button class="copy" type="button" hidden>Копировать код</button></div>
+      <pre><code>m = int(input())
+e = int(input())
+n = int(input())
+c = pow(m, e, n)
+print(c)</code></pre></div></details></article><article class='task'><h3>Расшифрование числа в учебной модели RSA</h3><p>Считать шифртекст <code>c</code>, закрытый показатель <code>d</code> и модуль <code>n</code>. Условия ввода: <code>0 ≤ c &lt; n</code>, <code>d &gt; 0</code>, <code>n &gt; 1</code>. Вывести число <code>m = cᵈ mod n</code>, используя <code>pow(c, d, n)</code>.</p><p><strong>Примеры для проверки</strong></p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Таблица учебного материала"><table>
+<thead>
+<tr>
+<th>Ввод по строкам</th>
+<th>Вывод</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>13</code> → <code>7</code> → <code>33</code></td>
+<td><code>7</code></td>
+</tr>
+<tr>
+<td><code>0</code> → <code>7</code> → <code>33</code></td>
+<td><code>0</code></td>
+</tr>
+<tr>
+<td><code>1</code> → <code>7</code> → <code>33</code></td>
+<td><code>1</code></td>
+</tr>
+</tbody>
+</table></div><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
+      <button class="copy" type="button" hidden>Копировать код</button></div>
+      <pre><code>c = int(input())
+d = int(input())
+n = int(input())
+m = pow(c, d, n)
+print(m)</code></pre></div></details></article><article class='task'><h3>Допустимая открытая экспонента</h3><p>Считать целые <code>e</code> и <code>phi</code>, где <code>phi &gt; 1</code>. По принятому в упражнении правилу вывести <code>VALID</code>, если одновременно выполнены <code>1 &lt; e &lt; phi</code> и <code>gcd(e, phi) = 1</code>. В остальных случаях вывести <code>INVALID</code>.</p><p><strong>Примеры для проверки</strong></p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Таблица учебного материала"><table>
+<thead>
+<tr>
+<th>Ввод по строкам</th>
+<th>Вывод</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>3</code> → <code>40</code></td>
+<td><code>VALID</code></td>
+</tr>
+<tr>
+<td><code>1</code> → <code>40</code></td>
+<td><code>INVALID</code></td>
+</tr>
+<tr>
+<td><code>8</code> → <code>40</code></td>
+<td><code>INVALID</code></td>
+</tr>
+<tr>
+<td><code>41</code> → <code>40</code></td>
+<td><code>INVALID</code></td>
+</tr>
+</tbody>
+</table></div><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
+      <button class="copy" type="button" hidden>Копировать код</button></div>
+      <pre><code>e = int(input())
+phi = int(input())
+x, y = e, phi
+while y:
+    x, y = y, x % y
+valid = 1 &lt; e &lt; phi and x == 1
+print(&quot;VALID&quot; if valid else &quot;INVALID&quot;)</code></pre></div></details></article><article class='task'><h3>Разбор с практических слайдов</h3><p>Реализуйте функцию получения параметров для различных простых p, q и допустимого e и функцию для прямого и обратного преобразования. Для p = 11, q = 13, e = 7, m = 9 ожидаются числа 48 и 9.</p><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
+      <button class="copy" type="button" hidden>Копировать код</button></div>
+      <pre><code>from math import gcd
+
+
+def rsa_parameters(p, q, e):
+    n = p * q
+    phi = (p - 1) * (q - 1)
+    if not (1 &lt; e &lt; phi and gcd(e, phi) == 1):
+        return None
+    return n, phi, pow(e, -1, phi)
+
+
+def rsa_round_trip(p, q, e, message):
+    n, _, d = rsa_parameters(p, q, e)
+    ciphertext = pow(message, e, n)
+    return ciphertext, pow(ciphertext, d, n)
+
+
+assert rsa_parameters(11, 13, 7) == (143, 120, 103)
+assert rsa_parameters(11, 13, 6) is None
+assert rsa_round_trip(11, 13, 7, 9) == (48, 9)</code></pre></div></details></article><article class='task'><h3>Соберите учебную пару ключей</h3><p>Возьмите p = 11, q = 13, e = 7. Найдите n, φ(n), d, затем зашифруйте и расшифруйте целое сообщение 9.</p><details class='solution'><summary>Показать решение</summary><p>n = 143, φ(n) = 120, d = 103, поскольку 7 × 103 = 721. <code>pow(9, 7, 143)</code> даёт 48, а <code>pow(48, 103, 143)</code> возвращает 9.</p></details></article></section>
+      <section id="check"><h2>Самопроверка</h2><form class="quiz" data-correct="2">
+      <fieldset><legend>Какие два числа образуют открытый ключ учебного RSA?</legend><label><input type="radio" name="answer" value="0"><span>n и d</span></label><label><input type="radio" name="answer" value="1"><span>p и q</span></label><label><input type="radio" name="answer" value="2"><span>n и e</span></label></fieldset>
+      <button type="submit" hidden>Проверить</button>
+      <p class="feedback" aria-live="polite"></p>
+      <details class="answer"><summary>Разбор ответа</summary><p>Открытый ключ состоит из модуля n и открытого показателя e.</p></details>
+    </form></section>
+
+
+      <section id="materials"><h2>Материалы</h2><ul><li><a href="presentations/19-rsa.pdf">Лекция RSA · PDF</a></li><li><a href="presentations/19-rsa-practice.pdf">Практика RSA · PDF</a></li></ul></section>
+      <div class="completion" data-lesson="19">
+        <button type="button" hidden aria-pressed="false">Отметить занятие пройденным</button>
+        <p class="completion-note" aria-live="polite"></p>
+        <noscript><p>Для сохранения прогресса включите JavaScript.</p></noscript>
+      </div>
+      <nav class="pager" aria-label="Другие занятия">
+      <a href="lesson_18.html">← Занятие 18</a><a href="lesson_20.html">Занятие 20 →</a>
+    </nav>
+
+    </div>
+  </div>
+</main>
+<footer class="wrap footer"><a href="../index.html">Все модули</a><a href="index.html">Оглавление модуля II</a></footer>
+<p id="announcement" class="sr-only" aria-live="polite"></p>
+</body>
+</html>

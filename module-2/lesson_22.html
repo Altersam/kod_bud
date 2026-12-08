@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Проверка конфигураций AES · Код будущего</title>
+  <link rel="stylesheet" href="module.css">
+  <script defer src="module.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Перейти к содержанию</a>
+<header class="top"><nav class="wrap" aria-label="Навигация курса">
+  <a href="../index.html">Код будущего</a><a href="index.html">Модуль II</a>
+</nav></header>
+
+<main class="wrap" id="content">
+  <header class="hero"><p class="kicker">Модуль II / Занятие 22</p><h1>Проверка конфигураций AES</h1><p class="lead">Проверяем режим, аутентификацию и предпосылки безопасной конфигурации.</p></header>
+  <div class="lesson-layout">
+    <aside><nav class="chapter-nav" aria-label="Разделы занятия"><a href="#theory">Теория</a><a href="#practice">Практика</a><a href="#check">Самопроверка</a><a href="#control">Текущий контроль</a><a href="#materials">Материалы</a></nav></aside>
+    <div class="lesson-body">
+      <section id="theory"><h2>Теория</h2><p>Число блоков, покрывающих n байтов, равно ⌈n/16⌉. Это подсчёт блоков данных: итоговая длина записи зависит также от дополнения, IV или nonce и тега. CBC и CTR сами по себе не подтверждают целостность сообщения. Оценка OK в самостоятельной работе отражает учебную классификацию названий. При разборе настоящей конфигурации важны также правила генерации IV/nonce и способ аутентификации.</p></section>
+      <section id="practice"><h2>Практика</h2>
+      <p>Сначала решите задачу самостоятельно. В задачах на Python читайте входные данные с новой строки, если в условии указан отдельный параметр. Примеры можно запускать по одному.</p>
+      <article class='task'><h3>Классификация режима</h3><p>Вывести SAFE только для сочетания GCM и YES, в остальных случаях UNSAFE.</p><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
+      <button class="copy" type="button" hidden>Копировать код</button></div>
+      <pre><code>mode = input()
+auth = input()
+print(&quot;SAFE&quot; if mode == &quot;GCM&quot; and auth == &quot;YES&quot; else &quot;UNSAFE&quot;)</code></pre></div></details></article><article class='task'><h3>Подсчёт конфигураций ECB</h3><p>Подсчитать точные совпадения с ECB среди n режимов.</p><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
+      <button class="copy" type="button" hidden>Копировать код</button></div>
+      <pre><code>count = int(input())
+print(sum(input() == &quot;ECB&quot; for _ in range(count)))</code></pre></div></details></article><article class='task'><h3>Условие учебного валидатора</h3><p>Исправить логические ошибки в проверке паролей. Для каждого пароля вывести YES, если длина не меньше восьми символов и есть цифра и заглавная буква, иначе NO.</p><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
+      <button class="copy" type="button" hidden>Копировать код</button></div>
+      <pre><code>def is_strong(password):
+    has_digit = any(char.isdigit() for char in password)
+    has_upper = any(char.isupper() for char in password)
+    return len(password) &gt;= 8 and has_digit and has_upper
+
+
+for _ in range(int(input())):
+    print(&quot;YES&quot; if is_strong(input()) else &quot;NO&quot;)</code></pre></div></details></article><article class='task'><h3>Регистр в имени режима</h3><p>Реализовать is_secure_mode без учёта регистра. Для CBC, CTR и GCM вернуть OK, для ECB — INSECURE, иначе UNKNOWN.</p><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
+      <button class="copy" type="button" hidden>Копировать код</button></div>
+      <pre><code>def is_secure_mode(mode_name):
+    mode = mode_name.upper()
+    if mode in {&quot;CBC&quot;, &quot;CTR&quot;, &quot;GCM&quot;}:
+        return &quot;OK&quot;
+    if mode == &quot;ECB&quot;:
+        return &quot;INSECURE&quot;
+    return &quot;UNKNOWN&quot;
+
+
+print(is_secure_mode(input()))</code></pre></div></details></article><article class='task'><h3>Что скрывает метка OK?</h3><p>В учебной задаче CBC, CTR и GCM получают OK. Предложите минимум две дополнительные проверки для каждой конфигурации.</p><details class='solution'><summary>Показать решение</summary><p>Для CBC проверьте свежий непредсказуемый IV и аутентификацию IV и шифртекста. Для CTR — отсутствие повторов значений счётчика под ключом и отдельную аутентификацию. Для GCM — уникальность nonce и отказ при ошибке проверки тега.</p></details></article></section>
+      <section id="check"><h2>Самопроверка</h2><form class="quiz" data-correct="0">
+      <fieldset><legend>Два процесса шифруют AES-GCM под одним ключом. Какое требование действует для их nonce?</legend><label><input type="radio" name="answer" value="0"><span>Уникальность среди всех сообщений под этим ключом</span></label><label><input type="radio" name="answer" value="1"><span>Уникальность внутри каждого процесса</span></label><label><input type="radio" name="answer" value="2"><span>Достаточно скрывать nonce от получателя</span></label></fieldset>
+      <button type="submit" hidden>Проверить</button>
+      <p class="feedback" aria-live="polite"></p>
+      <details class="answer"><summary>Разбор ответа</summary><p>Требование действует на всю область использования ключа, даже между процессами.</p></details>
+    </form><h3>Повторим AES</h3><ol class='questions'><li><div><p>Сколько бит составляет длина блока в алгоритме AES?</p></div><details class='solution'><summary>Показать ответ</summary><p>128 битов</p></details></li><li><div><p>Что такое режим CBC (Cipher Block Chaining) в AES?</p></div><details class='solution'><summary>Показать ответ</summary><p>Режим, при котором перед шифрованием каждый блок открытого текста XOR-ится с предыдущим блоком шифротекста</p></details></li><li><div><p>Каким должен быть IV в CBC и зачем он нужен?</p></div><details class='solution'><summary>Показать ответ</summary><p>Свежий непредсказуемый IV смешивается с первым блоком перед шифрованием. Повтор одного сообщения под одним ключом обычно даёт разный шифртекст.</p></details></li><li><div><p>Что делает операция SubBytes в раунде AES?</p></div><details class='solution'><summary>Показать ответ</summary><p>Заменяет каждый байт состояния соответствующим байтом из таблицы S-box</p></details></li><li><div><p>Сколько раундов выполняется в AES-128 (с ключом 128 бит)?</p></div><details class='solution'><summary>Показать ответ</summary><p>10</p></details></li></ol></section>
+      <section id="control" class="control"><h2>Текущий контроль</h2>
+        <p>Проверьте материал занятий 15–22. Для каждого ответа можно открыть разбор и попробовать ещё раз.</p><form class="quiz" data-correct="1">
+      <fieldset><legend>Для различных простых p и q чему равно φ(pq)?</legend><label><input type="radio" name="answer" value="0"><span>p × q</span></label><label><input type="radio" name="answer" value="1"><span>(p − 1)(q − 1)</span></label><label><input type="radio" name="answer" value="2"><span>p + q − 1</span></label></fieldset>
+      <button type="submit" hidden>Проверить</button>
+      <p class="feedback" aria-live="polite"></p>
+      <details class="answer"><summary>Разбор ответа</summary><p>φ(pq) = pq − p − q + 1, то есть (p − 1)(q − 1).</p></details>
+    </form><form class="quiz" data-correct="2">
+      <fieldset><legend>Какой открытый показатель часто используется в библиотечном RSA?</legend><label><input type="radio" name="answer" value="0"><span>3</span></label><label><input type="radio" name="answer" value="1"><span>2753</span></label><label><input type="radio" name="answer" value="2"><span>65537</span></label></fieldset>
+      <button type="submit" hidden>Проверить</button>
+      <p class="feedback" aria-live="polite"></p>
+      <details class="answer"><summary>Разбор ответа</summary><p>65537 — распространённый открытый показатель. При генерации библиотека проверяет параметры ключа.</p></details>
+    </form><form class="quiz" data-correct="0">
+      <fieldset><legend>Что входит в открытый ключ RSA?</legend><label><input type="radio" name="answer" value="0"><span>n и e</span></label><label><input type="radio" name="answer" value="1"><span>n и d</span></label><label><input type="radio" name="answer" value="2"><span>p и q</span></label></fieldset>
+      <button type="submit" hidden>Проверить</button>
+      <p class="feedback" aria-live="polite"></p>
+      <details class="answer"><summary>Разбор ответа</summary><p>Открытый ключ состоит из модуля n и открытого показателя e.</p></details>
+    </form><form class="quiz" data-correct="1">
+      <fieldset><legend>Какая функция secrets возвращает шестнадцатеричную строку?</legend><label><input type="radio" name="answer" value="0"><span>token_bytes</span></label><label><input type="radio" name="answer" value="1"><span>token_hex</span></label><label><input type="radio" name="answer" value="2"><span>randbelow</span></label></fieldset>
+      <button type="submit" hidden>Проверить</button>
+      <p class="feedback" aria-live="polite"></p>
+      <details class="answer"><summary>Разбор ответа</summary><p>token_hex кодирует случайные байты двумя шестнадцатеричными символами на байт.</p></details>
+    </form><form class="quiz" data-correct="0">
+      <fieldset><legend>Какое простое число идёт первым после 10?</legend><label><input type="radio" name="answer" value="0"><span>11</span></label><label><input type="radio" name="answer" value="1"><span>12</span></label><label><input type="radio" name="answer" value="2"><span>13</span></label></fieldset>
+      <button type="submit" hidden>Проверить</button>
+      <p class="feedback" aria-live="polite"></p>
+      <details class="answer"><summary>Разбор ответа</summary><p>Число 11 простое, и между ним и 10 целых чисел нет.</p></details>
+    </form><form class="quiz" data-correct="2">
+      <fieldset><legend>Что дополнительно проверяет получатель в режиме AES-GCM?</legend><label><input type="radio" name="answer" value="0"><span>Число цифр в ключе</span></label><label><input type="radio" name="answer" value="1"><span>Совпадение имени файла</span></label><label><input type="radio" name="answer" value="2"><span>Тег аутентификации</span></label></fieldset>
+      <button type="submit" hidden>Проверить</button>
+      <p class="feedback" aria-live="polite"></p>
+      <details class="answer"><summary>Разбор ответа</summary><p>Проверка тега позволяет отклонить повреждённые или изменённые данные.</p></details>
+    </form>
+        <a class="button" href="lesson_23.html">Перейти к занятию 23 →</a></section>
+
+      <section id="materials"><h2>Материалы</h2><ul><li><a href="lesson_21.html#theory">Схемы AES и конспект слайдов</a></li></ul></section>
+      <div class="completion" data-lesson="22">
+        <button type="button" hidden aria-pressed="false">Отметить занятие пройденным</button>
+        <p class="completion-note" aria-live="polite"></p>
+        <noscript><p>Для сохранения прогресса включите JavaScript.</p></noscript>
+      </div>
+      <nav class="pager" aria-label="Другие занятия">
+      <a href="lesson_21.html">← Занятие 21</a><a href="#control">Текущий контроль ↓</a>
+    </nav>
+
+    </div>
+  </div>
+</main>
+<footer class="wrap footer"><a href="../index.html">Все модули</a><a href="index.html">Оглавление модуля II</a></footer>
+<p id="announcement" class="sr-only" aria-live="polite"></p>
+</body>
+</html>

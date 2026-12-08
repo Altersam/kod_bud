@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AES и режимы шифрования · Код будущего</title>
+  <link rel="stylesheet" href="module.css">
+  <script defer src="module.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Перейти к содержанию</a>
+<header class="top"><nav class="wrap" aria-label="Навигация курса">
+  <a href="../index.html">Код будущего</a><a href="index.html">Модуль II</a>
+</nav></header>
+
+<main class="wrap" id="content">
+  <header class="hero"><p class="kicker">Модуль II / Занятие 21</p><h1>AES и режимы шифрования</h1><p class="lead">Сравниваем ECB, CBC и GCM, различаем размер блока, ключа и шифртекста.</p></header>
+  <div class="lesson-layout">
+    <aside><nav class="chapter-nav" aria-label="Разделы занятия"><a href="#theory">Теория</a><a href="#practice">Практика</a><a href="#check">Самопроверка</a><a href="#materials">Материалы</a></nav></aside>
+    <div class="lesson-body">
+      <section id="theory"><h2>Теория</h2><p>AES шифрует блоки по 128 бит (16 байтов). Размер ключа можно выбирать отдельно — 128, 192 или 256 бит. Режим определяет, как обработать несколько блоков. В ECB одинаковые открытые блоки при одном ключе дают одинаковые шифроблоки и раскрывают повторения. В GCM получатель проверяет тег аутентификации. Для каждого шифрования под одним ключом нужен уникальный nonce, который можно передавать вместе с шифртекстом. На практических слайдах разбирают число блоков и дополнительное место для параметров режима.</p>
+<h3>По слайдам</h3>
+<p><strong>Лекция, слайды 3–6.</strong> Алиса и Боб используют один секретный ключ для шифрования и расшифрования. Базовая операция AES всегда принимает блок из 16 байтов. Ключи длиной 128, 192 и 256 бит соответствуют 10, 12 и 14 раундам. Байты блока образуют матрицу 4 × 4. SubBytes заменяет значения байтов по нелинейной таблице, ShiftRows сдвигает строки, MixColumns смешивает байты столбцов, а AddRoundKey складывает состояние с раундовым ключом по XOR. В последнем раунде MixColumns пропускается. Сдвиг строк и смешивание столбцов распространяют локальное изменение по блоку.</p>
+<p><strong>Лекция, слайды 7–13.</strong> Выбор режима определяет, что увидит наблюдатель при повторении данных и обнаружит ли получатель подмену.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Таблица учебного материала"><table>
+<thead>
+<tr>
+<th>Режим</th>
+<th>Что происходит с блоками</th>
+<th>Что проверяет получатель</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ECB</td>
+<td>Каждый блок шифруется независимо. Равные блоки под одним ключом дают равные блоки шифртекста и выдают структуру данных.</td>
+<td>Сам режим не содержит проверки подлинности.</td>
+</tr>
+<tr>
+<td>CBC</td>
+<td>Перед шифрованием очередной блок складывается по XOR с предыдущим шифроблоком. Для первого блока нужен свежий непредсказуемый IV длиной 16 байтов.</td>
+<td>При построении защищённого протокола требуется отдельная аутентификация IV и шифртекста. В лекции разобран вариант Encrypt-then-MAC.</td>
+</tr>
+<tr>
+<td>GCM</td>
+<td>Шифрование счётчиков сочетается с вычислением тега. Для каждого сообщения под одним ключом требуется уникальный nonce. В примерах используются 12 байтов.</td>
+<td>Получатель проверяет тег. При ошибке данные отвергаются. Дополнительные открытые поля можно включить в аутентифицируемые данные.</td>
+</tr>
+</tbody>
+</table></div>
+<p>IV и nonce передаются вместе с шифртекстом. Уникальность nonce в GCM требуется на весь срок использования конкретного ключа, в том числе если шифруют несколько процессов. В примерах Python эту схему представляют классы AESGCM из cryptography и AES из PyCryptodome.</p></section>
+      <section id="practice"><h2>Практика</h2>
+      <p>Сначала решите задачу самостоятельно. В задачах на Python читайте входные данные с новой строки, если в условии указан отдельный параметр. Примеры можно запускать по одному.</p>
+      <article class='task'><h3>Классификация режима AES</h3><p>Классифицировать режим с учётом регистра. Для ECB вывести WEAK, для GCM — SECURE, для остальных — CHECK.</p><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
+      <button class="copy" type="button" hidden>Копировать код</button></div>
+      <pre><code>mode = input()
+print({&quot;ECB&quot;: &quot;WEAK&quot;, &quot;GCM&quot;: &quot;SECURE&quot;}.get(mode, &quot;CHECK&quot;))</code></pre></div></details></article><article class='task'><h3>Сколько блоков покрывают данные?</h3><p>По длине сообщения в байтах найти количество 16-байтовых блоков, округлив вверх. Нулевой длине соответствует ноль блоков.</p><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
+      <button class="copy" type="button" hidden>Копировать код</button></div>
+      <pre><code>length = int(input())
+print((length + 15) // 16)</code></pre></div></details></article><article class='task'><h3>Режим и аутентификация для списка конфигураций</h3><p>Первая строка содержит число конфигураций. В следующих строках указаны режим и признак аутентификации. Выведите для каждой строки <code>BEST</code>, если указаны <code>GCM YES</code>, <code>WEAK</code> для любого <code>ECB</code> и <code>REVIEW</code> во всех остальных случаях.</p><p><strong>Ввод</strong></p>
+<pre><code class="language-text">4
+GCM YES
+ECB YES
+CBC YES
+GCM NO
+</code></pre>
+<p><strong>Вывод</strong></p>
+<pre><code class="language-text">BEST
+WEAK
+REVIEW
+REVIEW
+</code></pre><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
+      <button class="copy" type="button" hidden>Копировать код</button></div>
+      <pre><code>for _ in range(int(input())):
+    mode, auth = input().split()
+    if mode == &quot;ECB&quot;:
+        print(&quot;WEAK&quot;)
+    elif mode == &quot;GCM&quot; and auth == &quot;YES&quot;:
+        print(&quot;BEST&quot;)
+    else:
+        print(&quot;REVIEW&quot;)</code></pre></div></details></article><article class='task'><h3>Число блоков и длина шифротекста CBC</h3><p>Введите длину сообщения в байтах. Блок AES вмещает 16 байтов. С дополнением PKCS#7 даже сообщение длиной 0 или 16 байтов получает целый блок дополнения. Выведите число блоков и длину шифротекста без IV.</p><p><strong>Ввод</strong></p>
+<pre><code class="language-text">32
+</code></pre>
+<p><strong>Вывод</strong></p>
+<pre><code class="language-text">3 48
+</code></pre><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
+      <button class="copy" type="button" hidden>Копировать код</button></div>
+      <pre><code>length = int(input())
+block_size = 16
+blocks = length // block_size + 1
+print(blocks, blocks * block_size)</code></pre></div></details></article><article class='task'><h3>Сравните размеры</h3><p>Для 0, 16 и 17 байтов вычислите число блоков исходных данных и длину шифртекста CBC с PKCS#7 без IV.</p><details class='solution'><summary>Показать решение</summary><p>Блоков исходных данных 0, 1 и 2. После дополнения шифртекст занимает соответственно 16, 32 и 32 байта.</p></details></article></section>
+      <section id="check"><h2>Самопроверка</h2><form class="quiz" data-correct="1">
+      <fieldset><legend>Сколько байтов занимает шифртекст CBC для сообщения длиной 16 байтов с PKCS#7, без IV?</legend><label><input type="radio" name="answer" value="0"><span>16</span></label><label><input type="radio" name="answer" value="1"><span>32</span></label><label><input type="radio" name="answer" value="2"><span>48</span></label></fieldset>
+      <button type="submit" hidden>Проверить</button>
+      <p class="feedback" aria-live="polite"></p>
+      <details class="answer"><summary>Разбор ответа</summary><p>Добавляется целый блок дополнения. Получается два блока по 16 байтов.</p></details>
+    </form></section>
+
+
+      <section id="materials"><h2>Материалы</h2><ul><li><a href="https://platforma-fa.ru/user/course/1460/20098/105927">Лекция AES</a> · вход на учебную платформу</li><li><a href="https://platforma-fa.ru/user/course/1460/20098/105926">Практика AES</a> · вход на учебную платформу</li></ul></section>
+      <div class="completion" data-lesson="21">
+        <button type="button" hidden aria-pressed="false">Отметить занятие пройденным</button>
+        <p class="completion-note" aria-live="polite"></p>
+        <noscript><p>Для сохранения прогресса включите JavaScript.</p></noscript>
+      </div>
+      <nav class="pager" aria-label="Другие занятия">
+      <a href="lesson_20.html">← Занятие 20</a><a href="lesson_22.html">Занятие 22 →</a>
+    </nav>
+
+    </div>
+  </div>
+</main>
+<footer class="wrap footer"><a href="../index.html">Все модули</a><a href="index.html">Оглавление модуля II</a></footer>
+<p id="announcement" class="sr-only" aria-live="polite"></p>
+</body>
+</html>

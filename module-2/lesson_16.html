@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Остатки и НОД на Python · Код будущего</title>
+  <link rel="stylesheet" href="module.css">
+  <script defer src="module.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Перейти к содержанию</a>
+<header class="top"><nav class="wrap" aria-label="Навигация курса">
+  <a href="../index.html">Код будущего</a><a href="index.html">Модуль II</a>
+</nav></header>
+
+<main class="wrap" id="content">
+  <header class="hero"><p class="kicker">Модуль II / Занятие 16</p><h1>Остатки и НОД на Python</h1><p class="lead">Вычисляем остаток произведения, проверяем взаимную простоту и условия теоремы Ферма.</p></header>
+  <div class="lesson-layout">
+    <aside><nav class="chapter-nav" aria-label="Разделы занятия"><a href="#theory">Теория</a><a href="#practice">Практика</a><a href="#check">Самопроверка</a><a href="#materials">Материалы</a></nav></aside>
+    <div class="lesson-body">
+      <section id="theory"><h2>Теория</h2><p>В тренажёре нужно считать два целых числа, найти их НОД и вывести <code>YES</code> или <code>NO</code> в зависимости от взаимной простоты. Пара 14 и 25 даёт <code>YES</code>, хотя оба числа составные. Для 18 и 24 общий делитель равен 6, поэтому ответ — <code>NO</code>. Это упражнение готовит проверку допустимости показателя в RSA.</p>
+<h3>По слайдам</h3>
+<p><strong>Слайды 1–7.</strong> Перед практикой повторяют переход алгоритма Евклида, условия обратимости и сравнения по модулю, в том числе для отрицательных чисел: −3 ≡ 7 (mod 10). Проверяют малые кандидаты в простые числа, сопоставляют перебор делителей с вероятностной проверкой больших чисел. Двоичное возведение в степень применяется и при шифровании RSA, и при согласовании общего секрета Диффи–Хеллмана.</p></section>
+      <section id="practice"><h2>Практика</h2>
+      <p>Сначала решите задачу самостоятельно. В задачах на Python читайте входные данные с новой строки, если в условии указан отдельный параметр. Примеры можно запускать по одному.</p>
+      <article class='task'><h3>Взаимно простые числа</h3><p>Считать два целых числа <code>a</code> и <code>b</code>. Вычислить их наибольший общий делитель с помощью <code>math.gcd</code>. Вывести <code>YES</code>, если общий делитель равен единице, и <code>NO</code> в остальных случаях.</p><p><strong>Примеры для проверки</strong></p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Таблица учебного материала"><table>
+<thead>
+<tr>
+<th>Ввод по строкам</th>
+<th>Вывод</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>14</code> → <code>25</code></td>
+<td><code>YES</code></td>
+</tr>
+<tr>
+<td><code>18</code> → <code>24</code></td>
+<td><code>NO</code></td>
+</tr>
+<tr>
+<td><code>0</code> → <code>1</code></td>
+<td><code>YES</code></td>
+</tr>
+</tbody>
+</table></div><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
+      <button class="copy" type="button" hidden>Копировать код</button></div>
+      <pre><code>import math
+
+a = int(input())
+b = int(input())
+print(&quot;YES&quot; if math.gcd(a, b) == 1 else &quot;NO&quot;)</code></pre></div></details></article><article class='task'><h3>Разбор с практических слайдов</h3><p>Реализуйте две функции. Первая возвращает остаток произведения и статус обратимости. Вторая при заданном простом p проверяет условие и результат теоремы Ферма. Для 5, 7, 11 ожидается <code>2 INVERTIBLE</code>, а для a = 14 и p = 7 — <code>DIVISIBLE</code>.</p><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
+      <button class="copy" type="button" hidden>Копировать код</button></div>
+      <pre><code>from math import gcd
+
+
+def modular_product(a, b, modulus):
+    residue = (a * b) % modulus
+    status = &quot;INVERTIBLE&quot; if gcd(residue, modulus) == 1 else &quot;NOT INVERTIBLE&quot;
+    return f&quot;{residue} {status}&quot;
+
+
+def fermat_check(a, p):
+    if a % p == 0:
+        return &quot;DIVISIBLE&quot;
+    if pow(a, p - 1, p) == 1:
+        return &quot;FERMAT OK&quot;
+    return &quot;FERMAT FAIL&quot;
+
+
+assert modular_product(5, 7, 11) == &quot;2 INVERTIBLE&quot;
+assert modular_product(4, 3, 8) == &quot;4 NOT INVERTIBLE&quot;
+assert fermat_check(3, 7) == &quot;FERMAT OK&quot;
+assert fermat_check(14, 7) == &quot;DIVISIBLE&quot;</code></pre></div></details></article><article class='task'><h3>Отрицательное основание</h3><p>Чему равны <code>(-3) % 10</code> и <code>pow(-3, 2, 10)</code>? Проверьте ответы в Python и объясните связь.</p><details class='solution'><summary>Показать решение</summary><p>Ответы 7 и 9. Числа −3 и 7 имеют один остаток по модулю 10, поэтому их квадраты тоже имеют один остаток: 49 mod 10 = 9.</p></details></article></section>
+      <section id="check"><h2>Самопроверка</h2><form class="quiz" data-correct="0">
+      <fieldset><legend>Какой ответ должна вывести программа для чисел 14 и 25?</legend><label><input type="radio" name="answer" value="0"><span>YES</span></label><label><input type="radio" name="answer" value="1"><span>NO</span></label><label><input type="radio" name="answer" value="2"><span>Нужны два простых числа</span></label></fieldset>
+      <button type="submit" hidden>Проверить</button>
+      <p class="feedback" aria-live="polite"></p>
+      <details class="answer"><summary>Разбор ответа</summary><p>Оба числа составные, но их НОД равен 1.</p></details>
+    </form></section>
+
+
+      <section id="materials"><h2>Материалы</h2><ul><li><a href="presentations/16-math-practice.pdf">Практика вычислений · PDF</a></li></ul></section>
+      <div class="completion" data-lesson="16">
+        <button type="button" hidden aria-pressed="false">Отметить занятие пройденным</button>
+        <p class="completion-note" aria-live="polite"></p>
+        <noscript><p>Для сохранения прогресса включите JavaScript.</p></noscript>
+      </div>
+      <nav class="pager" aria-label="Другие занятия">
+      <a href="lesson_15.html">← Занятие 15</a><a href="lesson_17.html">Занятие 17 →</a>
+    </nav>
+
+    </div>
+  </div>
+</main>
+<footer class="wrap footer"><a href="../index.html">Все модули</a><a href="index.html">Оглавление модуля II</a></footer>
+<p id="announcement" class="sr-only" aria-live="polite"></p>
+</body>
+</html>

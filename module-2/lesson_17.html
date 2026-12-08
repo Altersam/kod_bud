@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Быстрая степень и обратный элемент · Код будущего</title>
+  <link rel="stylesheet" href="module.css">
+  <script defer src="module.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Перейти к содержанию</a>
+<header class="top"><nav class="wrap" aria-label="Навигация курса">
+  <a href="../index.html">Код будущего</a><a href="index.html">Модуль II</a>
+</nav></header>
+
+<main class="wrap" id="content">
+  <header class="hero"><p class="kicker">Модуль II / Занятие 17</p><h1>Быстрая степень и обратный элемент</h1><p class="lead">Считаем степень по модулю и находим коэффициенты в равенстве Безу.</p></header>
+  <div class="lesson-layout">
+    <aside><nav class="chapter-nav" aria-label="Разделы занятия"><a href="#theory">Теория</a><a href="#practice">Практика</a><a href="#check">Самопроверка</a><a href="#materials">Материалы</a></nav></aside>
+    <div class="lesson-body">
+      <section id="theory"><h2>Теория</h2><p>Двоичное возведение в степень использует последовательные квадраты основания и двоичную запись показателя. Пример: 3^13 = 3^8 · 3^4 · 3. После каждого умножения можно брать остаток. В Python та же операция записывается как <code>pow(3, 13, 17)</code>; получается 12. При нулевом показателе результат равен 1 по модулю m.</p>
+<p>Обратный элемент к a по модулю m — число x, для которого a · x ≡ 1 (mod m). При m &gt; 1 такой x существует ровно тогда, когда НОД(a, m) = 1. Расширенный алгоритм Евклида находит коэффициенты в равенстве a · x + m · y = 1. Например, 7 · 3 − 10 · 2 = 1, поэтому 3 — обратный к 7 по модулю 10.</p></section>
+      <section id="practice"><h2>Практика</h2>
+      <p>Сначала решите задачу самостоятельно. В задачах на Python читайте входные данные с новой строки, если в условии указан отдельный параметр. Примеры можно запускать по одному.</p>
+      <article class='task'><h3>Степень по модулю</h3><p>Считать целые <code>a</code>, <code>b</code>, <code>m</code>, где <code>b ≥ 0</code>, <code>m &gt; 0</code>. С помощью трёхаргументной функции <code>pow</code> вычислить остаток от деления <code>a</code> в степени <code>b</code> на <code>m</code>. Вывести одно целое число.</p><p><strong>Примеры для проверки</strong></p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Таблица учебного материала"><table>
+<thead>
+<tr>
+<th>Ввод по строкам</th>
+<th>Вывод</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>2</code> → <code>10</code> → <code>7</code></td>
+<td><code>2</code></td>
+</tr>
+<tr>
+<td><code>5</code> → <code>0</code> → <code>11</code></td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td><code>8</code> → <code>2</code> → <code>1</code></td>
+<td><code>0</code></td>
+</tr>
+</tbody>
+</table></div><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
+      <button class="copy" type="button" hidden>Копировать код</button></div>
+      <pre><code>a = int(input())
+b = int(input())
+m = int(input())
+print(pow(a, b, m))</code></pre></div></details></article><article class='task'><h3>Алгоритм Евклида</h3><p>Считать два положительных целых числа. Найти их НОД с помощью цикла. На каждом шаге заменить пару <code>(a, b)</code> на <code>(b, a % b)</code>. Когда второй элемент станет нулём, вывести первый.</p><p><strong>Примеры для проверки</strong></p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Таблица учебного материала"><table>
+<thead>
+<tr>
+<th>Ввод по строкам</th>
+<th>Вывод</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>48</code> → <code>18</code></td>
+<td><code>6</code></td>
+</tr>
+<tr>
+<td><code>10</code> → <code>21</code></td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td><code>19</code> → <code>19</code></td>
+<td><code>19</code></td>
+</tr>
+</tbody>
+</table></div><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
+      <button class="copy" type="button" hidden>Копировать код</button></div>
+      <pre><code>a = int(input())
+b = int(input())
+while b:
+    a, b = b, a % b
+print(a)</code></pre></div></details></article><article class='task'><h3>Разложите показатель вручную</h3><p>Вычислите 3¹³ mod 17 через последовательное возведение в квадрат. Сверьте ответ с <code>pow</code>.</p><details class='solution'><summary>Показать решение</summary><p>Степени 1, 2, 4 и 8 дают 3, 9, 13 и 16. Поскольку 13 = 8 + 4 + 1, произведение 16 × 13 × 3 даёт остаток 12.</p></details></article></section>
+      <section id="check"><h2>Самопроверка</h2><form class="quiz" data-correct="2">
+      <fieldset><legend>Когда число 6 обратимо по модулю m?</legend><label><input type="radio" name="answer" value="0"><span>При m = 9</span></label><label><input type="radio" name="answer" value="1"><span>При m = 10</span></label><label><input type="radio" name="answer" value="2"><span>При m = 11</span></label></fieldset>
+      <button type="submit" hidden>Проверить</button>
+      <p class="feedback" aria-live="polite"></p>
+      <details class="answer"><summary>Разбор ответа</summary><p>НОД(6, 11) = 1. Обратный элемент равен 2, ведь 6 × 2 ≡ 1 (mod 11).</p></details>
+    </form><h3>Повторим главное</h3><ol class='questions'><li><div><p>Что вычисляет алгоритм Евклида?</p></div><details class='solution'><summary>Показать ответ</summary><p>Наибольший общий делитель двух чисел Алгоритм опирается на равенство НОД(a, b) = НОД(b, a mod b). Последний ненулевой остаток и есть НОД.</p></details></li><li><div><p>Что такое функция Эйлера φ(n) для простого числа p?</p></div><details class='solution'><summary>Показать ответ</summary><p>φ(p) = p − 1 Числа от 1 до p − 1 взаимно просты с простым p. Их ровно p − 1.</p></details></li><li><div><p>Что такое «дискретный логарифм», который лежит в основе некоторых криптосистем?</p></div><details class='solution'><summary>Показать ответ</summary><p>Задача нахождения показателя x в уравнении g^x ≡ h (mod p), которая вычислительно сложна При известных g, h и p ищут показатель x. Сложность обратной задачи зависит от выбора группы и её размера.</p></details></li><li><div><p>Какое утверждение формулирует Малая теорема Ферма?</p></div><details class='solution'><summary>Показать ответ</summary><p>Для простого p и a, не делящегося на p: a^(p−1) ≡ 1 (mod p) Условие «a не делится на p» означает, что класс a по модулю p ненулевой. Для него выполняется указанное сравнение.</p></details></li><li><div><p>Чему равно (17 mod 5)?</p></div><details class='solution'><summary>Показать ответ</summary><p>2 17 = 3 × 5 + 2. Остаток лежит в диапазоне от 0 до 4.</p></details></li></ol></section>
+
+
+      <section id="materials"><h2>Материалы</h2><ul><li><a href="lesson_15.html#video">Быстрая степень в конспекте видео</a></li><li><a href="presentations/16-math-practice.pdf">Практика вычислений · PDF</a></li></ul></section>
+      <div class="completion" data-lesson="17">
+        <button type="button" hidden aria-pressed="false">Отметить занятие пройденным</button>
+        <p class="completion-note" aria-live="polite"></p>
+        <noscript><p>Для сохранения прогресса включите JavaScript.</p></noscript>
+      </div>
+      <nav class="pager" aria-label="Другие занятия">
+      <a href="lesson_16.html">← Занятие 16</a><a href="lesson_18.html">Занятие 18 →</a>
+    </nav>
+
+    </div>
+  </div>
+</main>
+<footer class="wrap footer"><a href="../index.html">Все модули</a><a href="index.html">Оглавление модуля II</a></footer>
+<p id="announcement" class="sr-only" aria-live="polite"></p>
+</body>
+</html>

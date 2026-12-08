@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PKI, сертификаты и цифровые подписи · Код будущего</title>
+  <link rel="stylesheet" href="module.css">
+  <script defer src="module.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Перейти к содержанию</a>
+<header class="top"><nav class="wrap" aria-label="Навигация курса">
+  <a href="../index.html">Код будущего</a><a href="index.html">Модуль II</a>
+</nav></header>
+
+<main class="wrap" id="content">
+  <header class="hero"><p class="kicker">Модуль II / Занятие 27</p><h1>PKI, сертификаты и цифровые подписи</h1><p class="lead">Проверяем цепочку, имя узла и подпись документа.</p></header>
+  <div class="lesson-layout">
+    <aside><nav class="chapter-nav" aria-label="Разделы занятия"><a href="#theory">Теория</a><a href="#practice">Практика</a><a href="#check">Самопроверка</a><a href="#materials">Материалы</a></nav></aside>
+    <div class="lesson-body">
+      <section id="theory"><h2>Теория</h2><p>PKI связывает открытый ключ с субъектом через сертификат, подписанный удостоверяющим центром. Сертификат X.509 содержит сведения о владельце и издателе, открытый ключ, срок действия, серийный номер и подпись издателя. При проверке строят цепочку до доверенного корня, проверяют подписи, область применения, срок действия и сведения об отзыве. В TLS клиент также сопоставляет имя узла с сертификатом. Цифровую подпись создают закрытым ключом и проверяют открытым; в описании курса упомянуты RSA-PSS и ECDSA.</p>
+<h3>По слайдам</h3>
+<p><strong>Лекция, слайды 3–8.</strong> Когда браузер получает открытый ключ сервера, для установления личности ему нужно доказательство связи ключа с доменом. В PKI эту связь удостоверяет сертификат X.509, подписанный центром сертификации. Для разбора сертификата нужны владелец, издатель, открытый ключ, серийный номер, сроки действия и расширения. При проверке имени сайта используют Subject Alternative Name (SAN).</p>
+<p>Браузер строит и проверяет путь от конечного сертификата через промежуточный центр до корня, которому доверяет локально. На каждом этапе проверяются подписи и применимые ограничения. Сертификат с истёкшим сроком не становится действительным из-за правильной подписи. Отзыв до истечения срока отражают списки CRL и ответы OCSP. При OCSP stapling сервер передаёт клиенту полученный от службы ответ. Проверки DV, OV и EV различаются объёмом проверки владельца при выдаче сертификата. В основе DV лежит подтверждение контроля домена.</p>
+<p><strong>Лекция, слайды 9–13.</strong> Отправитель создаёт подпись закрытым ключом, получатель проверяет её по данным и открытому ключу. Изменение сообщения нарушает проверку. В лекции разобраны RSA-PSS и ECDSA, а на практике — Ed25519. Проверка подписи отвечает на вопрос о соответствии сообщению и ключу. Доверие к владельцу этого ключа устанавливается отдельно. Самоподписанный сертификат подходит для среды, где ключ или корень заранее надёжно распространён среди клиентов.</p>
+<p><strong>Лекция, слайды 14–17.</strong> В ходе TLS-рукопожатия стороны согласуют параметры, сервер предъявляет цепочку сертификатов и доказывает владение закрытым ключом. После проверки рукопожатия трафик защищается сеансовыми ключами, например с AES-GCM или ChaCha20-Poly1305. Журналы Certificate Transparency делают выпуск сертификатов наблюдаемым. В разборе инцидента с центром сертификации показано, почему системе нужны и мониторинг выпуска, и возможность прекратить доверие к скомпрометированному центру.</p></section>
+      <section id="practice"><h2>Практика</h2>
+      <p>Сначала решите задачу самостоятельно. В задачах на Python читайте входные данные с новой строки, если в условии указан отдельный параметр. Примеры можно запускать по одному.</p>
+      <article class='task'><h3>Статус сертификата</h3><p>Преобразовать статус сертификата VALID в TRUST, любой другой в REJECT.</p><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
+      <button class="copy" type="button" hidden>Копировать код</button></div>
+      <pre><code>status = input()
+print(&quot;TRUST&quot; if status == &quot;VALID&quot; else &quot;REJECT&quot;)</code></pre></div></details></article><article class='task'><h3>Точное совпадение строк</h3><p>Сравнить ожидаемую и фактическую строки с учётом всех пробелов и регистра. Вывести VERIFIED или INVALID.</p><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
+      <button class="copy" type="button" hidden>Копировать код</button></div>
+      <pre><code>expected = input()
+actual = input()
+print(&quot;VERIFIED&quot; if expected == actual else &quot;INVALID&quot;)</code></pre></div></details></article><article class='task'><h3>Статусы цепочки</h3><p>Проверить все n статусов цепочки. При каждом статусе VALID вывести TRUSTED для всей цепочки, иначе UNTRUSTED.</p><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
+      <button class="copy" type="button" hidden>Копировать код</button></div>
+      <pre><code>trusted = True
+for _ in range(int(input())):
+    if input() != &quot;VALID&quot;:
+        trusted = False
+print(&quot;TRUSTED&quot; if trusted else &quot;UNTRUSTED&quot;)</code></pre></div></details></article><article class='task'><h3>Две проверки документа</h3><p>Для сочетания VALID и VERIFIED вывести DOCUMENT OK. Иначе вывести DOCUMENT FAIL.</p><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
+      <button class="copy" type="button" hidden>Копировать код</button></div>
+      <pre><code>certificate = input()
+signature = input()
+print(&quot;DOCUMENT OK&quot; if certificate == &quot;VALID&quot; and signature == &quot;VERIFIED&quot; else &quot;DOCUMENT FAIL&quot;)</code></pre></div></details></article><article class='task'><h3>Цепочка с перечислением проблемных сертификатов</h3><p>Считайте количество сертификатов, затем пары «имя и статус». При всех статусах <code>VALID</code> выведите <code>TRUSTED</code>. Иначе выведите в одной строке <code>UNTRUSTED</code> и имена всех проблемных сертификатов в исходном порядке.</p><p><strong>Ввод</strong></p>
+<pre><code class="language-text">3
+root VALID
+intermediate EXPIRED
+site REVOKED
+</code></pre>
+<p><strong>Вывод</strong></p>
+<pre><code class="language-text">UNTRUSTED intermediate site
+</code></pre><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
+      <button class="copy" type="button" hidden>Копировать код</button></div>
+      <pre><code>invalid_names = []
+for _ in range(int(input())):
+    name, status = input().split()
+    if status != &quot;VALID&quot;:
+        invalid_names.append(name)
+
+if invalid_names:
+    print(&quot;UNTRUSTED&quot;, *invalid_names)
+else:
+    print(&quot;TRUSTED&quot;)</code></pre></div></details></article><article class='task'><h3>Проверка нескольких подписанных документов</h3><p>После числа документов каждая строка задаёт имя документа, статус сертификата и статус подписи. Выведите имя и <code>OK</code> только для пары <code>VALID VERIFIED</code>, в остальных случаях — имя и <code>FAIL</code>.</p><p><strong>Ввод</strong></p>
+<pre><code class="language-text">3
+contract VALID VERIFIED
+report EXPIRED VERIFIED
+invoice VALID INVALID
+</code></pre>
+<p><strong>Вывод</strong></p>
+<pre><code class="language-text">contract OK
+report FAIL
+invoice FAIL
+</code></pre><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
+      <button class="copy" type="button" hidden>Копировать код</button></div>
+      <pre><code>for _ in range(int(input())):
+    document, certificate, signature = input().split()
+    verified = certificate == &quot;VALID&quot; and signature == &quot;VERIFIED&quot;
+    print(document, &quot;OK&quot; if verified else &quot;FAIL&quot;)</code></pre></div></details></article><article class='task'><h3>Проверьте доверие к документу</h3><p>Предложенный документ имеет верную подпись, но промежуточный сертификат просрочен. Какое решение должен принять проверяющий? Что изменится, если сертификат действителен, но подпись не совпадает?</p><details class='solution'><summary>Показать решение</summary><p>В первом случае отклоните документ из-за проверки цепочки. Во втором — из-за проверки подписи. Для принятия документа требуются обе проверки.</p></details></article></section>
+      <section id="check"><h2>Самопроверка</h2><form class="quiz" data-correct="1">
+      <fieldset><legend>Подпись документа верна. Сертификат подписанта просрочен. Что следует из этих данных?</legend><label><input type="radio" name="answer" value="0"><span>Можно доверять документу без проверок</span></label><label><input type="radio" name="answer" value="1"><span>Подпись соответствует ключу, а проверка срока сертификата не пройдена</span></label><label><input type="radio" name="answer" value="2"><span>Подпись автоматически продлевает сертификат</span></label></fieldset>
+      <button type="submit" hidden>Проверить</button>
+      <p class="feedback" aria-live="polite"></p>
+      <details class="answer"><summary>Разбор ответа</summary><p>Криптографическая проверка подписи и проверка доверия к ключу решают разные задачи.</p></details>
+    </form></section>
+
+
+      <section id="materials"><h2>Материалы</h2><ul><li><a href="https://platforma-fa.ru/user/course/1460/20114/107165">Лекция по PKI</a> · вход на учебную платформу</li><li><a href="https://platforma-fa.ru/user/course/1460/20114/105931">Практика по PKI</a> · вход на учебную платформу</li></ul></section>
+      <div class="completion" data-lesson="27">
+        <button type="button" hidden aria-pressed="false">Отметить занятие пройденным</button>
+        <p class="completion-note" aria-live="polite"></p>
+        <noscript><p>Для сохранения прогресса включите JavaScript.</p></noscript>
+      </div>
+      <nav class="pager" aria-label="Другие занятия">
+      <a href="lesson_26.html">← Занятие 26</a><a href="lesson_28.html">Занятие 28 →</a>
+    </nav>
+
+    </div>
+  </div>
+</main>
+<footer class="wrap footer"><a href="../index.html">Все модули</a><a href="index.html">Оглавление модуля II</a></footer>
+<p id="announcement" class="sr-only" aria-live="polite"></p>
+</body>
+</html>
