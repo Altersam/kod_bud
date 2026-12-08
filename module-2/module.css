@@ -85,3 +85,13 @@ pre,.table-scroll {overflow:auto}
   .catalog-page .hero h1 {font-size:clamp(2rem,10vw,2.625rem)}
   .catalog-page .topnav a {padding-inline:5px;font-size:12px}
 }
+.workspace-inputs {display:grid;grid-template-columns:2fr 1fr;gap:12px;margin:12px 0}
+.workspace-inputs label {display:grid;align-content:start;gap:6px;min-width:0;font-size:.92rem;color:var(--soft)}
+.workspace-inputs textarea {display:block;width:100%;padding:10px;resize:vertical;min-height:6rem;color:var(--ink);background:#061521;border:1px solid #315466;border-radius:8px;font:.88rem/1.5 monospace;tab-size:4;white-space:pre}
+.workspace-actions {display:flex;flex-wrap:wrap;gap:8px}
+.workspace-actions button {color:var(--ink);background:#163748;border:1px solid #406a75;border-radius:8px;padding:7px 10px}
+.workspace-actions .python-run {background:#abdcca;color:#083229}
+.workspace-actions button:disabled {opacity:.55;cursor:default}
+.python-status {margin:8px 0}
+.lesson-body .python-output {white-space:pre-wrap;overflow-wrap:anywhere;max-height:24rem}
+@media(max-width:600px) {.workspace-inputs {grid-template-columns:minmax(0,1fr)}}

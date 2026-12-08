@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="../assets/lesson-theme.css">
   <link rel="stylesheet" href="lab.css">
   <script defer src="lab.js"></script>
+  <script defer src="python-editor.js"></script>
 </head>
 <body class="lesson-page">
 <a class="skip" href="#content">Перейти к содержанию</a>
@@ -24,15 +25,15 @@
 
 <main class="container lesson" id="content">
   <div class="lesson-layout">
-    <aside><nav class="chapter-nav" aria-label="Разделы занятия"><a class="back-link" href="index.html">← Все занятия</a><a href="#theory"><span aria-hidden="true">01</span>Теория</a><a href="#lab"><span aria-hidden="true">02</span>Лаборатория</a><a href="#practice"><span aria-hidden="true">03</span>Практика</a><a href="#check"><span aria-hidden="true">04</span>Самопроверка</a><a href="#materials"><span aria-hidden="true">05</span>Материалы</a></nav></aside>
+    <aside><nav class="chapter-nav" aria-label="Разделы занятия"><a class="back-link" href="index.html">← Все занятия</a><a href="#theory"><span aria-hidden="true">01</span>Теория</a><a href="#lab"><span aria-hidden="true">02</span>Лаборатория</a><a href="#practice"><span aria-hidden="true">03</span>Тренажёры кода</a><a href="#independent"><span aria-hidden="true">04</span>Самостоятельная работа</a><a href="#check"><span aria-hidden="true">05</span>Самопроверка</a><a href="#materials"><span aria-hidden="true">06</span>Материалы</a></nav></aside>
     <div class="lesson-body">
       <header class="hero"><div class="hero-copy"><p class="kicker">Занятие 18 · Модульная арифметика</p><h1>Простые числа и проверка условий</h1><p class="lead">Проверяем простоту, обратимость и граничные случаи.</p><div class="actions"><a class="btn primary" href="#theory">К теории ↓</a><a class="btn ghost" href="#lab">Открыть визуализатор ↓</a></div></div><div class="lesson-art"><span class="diagram diagram-18" aria-hidden="true"><span>√49</span><span>=</span><span>7</span></span></div></header>
       <section id="theory"><h2 class="stage"><span aria-hidden="true">01</span>Теория</h2><p>Перед применением теоремы важно проверить предпосылки. При p = 7 и a = 3 малая теорема Ферма применима, и остаток от 3⁶ при делении на 7 равен 1. При a = 14 и том же p основание делится на 7, поэтому остаток равен 0. Обратная импликация тоже требует внимания: одного успешного сравнения по одному основанию недостаточно для доказательства простоты.</p></section>
       <section id="lab" class="lab-section" data-lab="18"><h2 class="stage"><span aria-hidden="true">02</span>Интерактивная лаборатория</h2><div class="lab-content"></div>
         <noscript><p>Для интерактивного опыта включите JavaScript.</p></noscript>
       </section>
-      <section id="practice"><h2 class="stage"><span aria-hidden="true">03</span>Практика</h2>
-      <p>Сначала решите задачу самостоятельно. В задачах на Python читайте входные данные с новой строки, если в условии указан отдельный параметр. Примеры можно запускать по одному.</p>
+      <section id="practice"><h2 class="stage"><span aria-hidden="true">03</span>Тренажёры кода</h2>
+      <p>Вставьте свой код в редактор и запустите его с данными из условия. Готовое решение можно раскрыть и скопировать. При первом запуске редактор загружает Python.</p>
       <article class='task'><h3>Проверка простоты</h3><p>Дано целое <code>n &gt; 1</code>. Проверить, есть ли у него делитель от 2 до <code>⌊√n⌋</code> включительно. При наличии делителя вывести <code>COMPOSITE</code>, иначе <code>PRIME</code>. Границу включают для корректной проверки полных квадратов.</p><p><strong>Примеры для проверки</strong></p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Таблица учебного материала"><table>
 <thead>
@@ -55,7 +56,20 @@
 <td><code>PRIME</code></td>
 </tr>
 </tbody>
-</table></div><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
+</table></div><details class="python-workspace" data-examples="[[&quot;13&quot;, &quot;PRIME&quot;], [&quot;49&quot;, &quot;COMPOSITE&quot;], [&quot;2&quot;, &quot;PRIME&quot;]]" hidden>
+      <summary>Открыть редактор Python</summary>
+      <div class="workspace-inputs">
+        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false"></textarea></label>
+        <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false">13</textarea></label>
+      </div>
+      <div class="workspace-actions">
+        <button type="button" class="python-run">Запустить</button>
+        <button type='button' class='python-test'>Проверить примеры</button>
+        <button type="button" class="python-copy">Копировать код редактора</button>
+        <button type="button" class="python-stop" hidden>Остановить</button>
+      </div>
+      <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
+    </details><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
       <button class="copy" type="button" hidden>Копировать код</button></div>
       <pre><code>from math import isqrt
 
@@ -87,14 +101,67 @@ else:
 <td><code>NOT INVERTIBLE</code></td>
 </tr>
 </tbody>
-</table></div><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
+</table></div><details class="python-workspace" data-examples="[[&quot;3\n11&quot;, &quot;INVERTIBLE&quot;], [&quot;6\n9&quot;, &quot;NOT INVERTIBLE&quot;], [&quot;0\n7&quot;, &quot;NOT INVERTIBLE&quot;]]" hidden>
+      <summary>Открыть редактор Python</summary>
+      <div class="workspace-inputs">
+        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false"></textarea></label>
+        <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false">3
+11</textarea></label>
+      </div>
+      <div class="workspace-actions">
+        <button type="button" class="python-run">Запустить</button>
+        <button type='button' class='python-test'>Проверить примеры</button>
+        <button type="button" class="python-copy">Копировать код редактора</button>
+        <button type="button" class="python-stop" hidden>Остановить</button>
+      </div>
+      <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
+    </details><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
       <button class="copy" type="button" hidden>Копировать код</button></div>
       <pre><code>a = int(input())
 m = int(input())
 x, y = abs(a), m
 while y:
     x, y = y, x % y
-print(&quot;INVERTIBLE&quot; if x == 1 else &quot;NOT INVERTIBLE&quot;)</code></pre></div></details></article><article class='task'><h3>Остаток от деления</h3><p>Считать целые <code>a</code> и <code>m</code> и вывести <code>a % m</code>. Делитель должен быть ненулевым; для примеров с положительным <code>m</code> результат лежит в диапазоне от 0 до <code>m − 1</code>.</p><p><strong>Примеры для проверки</strong></p>
+print(&quot;INVERTIBLE&quot; if x == 1 else &quot;NOT INVERTIBLE&quot;)</code></pre></div></details></article><article class='task'><h3>Простота и обратимость — разные свойства</h3><p>Определите, обратимы ли числа 9 и 10 по модулю 15. Объясните, почему проверка простоты числа здесь не нужна.</p><details class='solution'><summary>Показать решение</summary><p>НОД(9, 15) = 3, НОД(10, 15) = 5, поэтому оба числа необратимы. Составное 8 по тому же модулю обратимо: 8 × 2 ≡ 1.</p></details></article></section>
+      <section id="independent"><h2 class="stage"><span aria-hidden="true">04</span>Самостоятельная работа</h2>
+        <p>Допишите заготовку и проверьте себя на примерах. Если застряли, откройте подсказку и сравните шаги с визуализатором.</p>
+        <article class="task"><h3>Найдите первый делитель</h3><p>Считайте целое n ≥ 2. Выведите его наименьший делитель больше единицы или PRIME, если число простое.</p>
+      <div class="table-scroll"><table><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody><tr><td><pre>49</pre></td><td><pre>7</pre></td></tr><tr><td><pre>47</pre></td><td><pre>PRIME</pre></td></tr></tbody></table></div>
+      <details class="solution"><summary>Подсказка и визуализатор</summary>
+        <p>Для 49 делитель 7 стоит на правой границе. Добавьте единицу к целому корню в range, чтобы проверить эту границу. <a href="#lab">К визуализатору ↑</a></p>
+      </details>
+      <details class="python-workspace" data-examples="[[&quot;49&quot;, &quot;7&quot;], [&quot;47&quot;, &quot;PRIME&quot;]]" hidden>
+      <summary>Открыть редактор Python</summary>
+      <div class="workspace-inputs">
+        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false">from math import isqrt
+n = int(input())
+# Допишите решение здесь</textarea></label>
+        <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false">49</textarea></label>
+      </div>
+      <div class="workspace-actions">
+        <button type="button" class="python-run">Запустить</button>
+        <button type='button' class='python-test'>Проверить примеры</button>
+        <button type="button" class="python-copy">Копировать код редактора</button>
+        <button type="button" class="python-stop" hidden>Остановить</button>
+      </div>
+      <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
+    </details>
+      <details class='solution'><summary>Заготовка для копирования</summary><div class="code"><div class="code-tools"><span>Python</span>
+      <button class="copy" type="button" hidden>Копировать код</button></div>
+      <pre><code>from math import isqrt
+n = int(input())
+# Допишите решение здесь</code></pre></div></details>
+      <details class='solution'><summary>Решение на Python</summary><div class="code"><div class="code-tools"><span>Python</span>
+      <button class="copy" type="button" hidden>Копировать код</button></div>
+      <pre><code>from math import isqrt
+n = int(input())
+for divisor in range(2, isqrt(n) + 1):
+    if n % divisor == 0:
+        print(divisor)
+        break
+else:
+    print(&quot;PRIME&quot;)</code></pre></div></details>
+    </article><article class='task'><h3>Остаток от деления</h3><p>Считать целые <code>a</code> и <code>m</code> и вывести <code>a % m</code>. Делитель должен быть ненулевым; для примеров с положительным <code>m</code> результат лежит в диапазоне от 0 до <code>m − 1</code>.</p><p><strong>Примеры для проверки</strong></p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Таблица учебного материала"><table>
 <thead>
 <tr>
@@ -116,12 +183,26 @@ print(&quot;INVERTIBLE&quot; if x == 1 else &quot;NOT INVERTIBLE&quot;)</code></
 <td><code>4</code></td>
 </tr>
 </tbody>
-</table></div><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
+</table></div><details class="python-workspace" data-examples="[[&quot;17\n5&quot;, &quot;2&quot;], [&quot;15\n5&quot;, &quot;0&quot;], [&quot;-1\n5&quot;, &quot;4&quot;]]" hidden>
+      <summary>Открыть редактор Python</summary>
+      <div class="workspace-inputs">
+        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false"></textarea></label>
+        <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false">17
+5</textarea></label>
+      </div>
+      <div class="workspace-actions">
+        <button type="button" class="python-run">Запустить</button>
+        <button type='button' class='python-test'>Проверить примеры</button>
+        <button type="button" class="python-copy">Копировать код редактора</button>
+        <button type="button" class="python-stop" hidden>Остановить</button>
+      </div>
+      <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
+    </details><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
       <button class="copy" type="button" hidden>Копировать код</button></div>
       <pre><code>a = int(input())
 m = int(input())
-print(a % m)</code></pre></div></details></article><article class='task'><h3>Простота и обратимость — разные свойства</h3><p>Определите, обратимы ли числа 9 и 10 по модулю 15. Объясните, почему проверка простоты числа здесь не нужна.</p><details class='solution'><summary>Показать решение</summary><p>НОД(9, 15) = 3, НОД(10, 15) = 5, поэтому оба числа необратимы. Составное 8 по тому же модулю обратимо: 8 × 2 ≡ 1.</p></details></article></section>
-      <section id="check"><h2 class="stage"><span aria-hidden="true">04</span>Самопроверка</h2><form class="quiz" data-correct="1">
+print(a % m)</code></pre></div></details></article></section>
+      <section id="check"><h2 class="stage"><span aria-hidden="true">05</span>Самопроверка</h2><form class="quiz" data-correct="1">
       <fieldset><legend>Какой делитель обязательно проверить, чтобы распознать составность числа 49?</legend><label><input type="radio" name="answer" value="0"><span>2</span></label><label><input type="radio" name="answer" value="1"><span>7</span></label><label><input type="radio" name="answer" value="2"><span>8</span></label></fieldset>
       <button type="submit" hidden>Проверить</button>
       <p class="feedback" aria-live="polite"></p>

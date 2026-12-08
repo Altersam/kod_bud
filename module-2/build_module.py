@@ -1,9 +1,11 @@
 """Generate the static module with Python 3 and Python-Markdown (pip install Markdown)."""
 
 from html import escape
+import json
 from pathlib import Path
 import re
 import markdown
+from independent import WORKS
 
 
 ROOT = Path(__file__).resolve().parent
@@ -103,11 +105,54 @@ def python_code(code):
       <pre><code>{escape(code.strip())}</code></pre></div>'''
 
 
+def workspace(starter="", examples=()):
+    data = escape(json.dumps(examples, ensure_ascii=False))
+    return f'''<details class="python-workspace" data-examples="{data}" hidden>
+      <summary>Открыть редактор Python</summary>
+      <div class="workspace-inputs">
+        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false">{escape(starter)}</textarea></label>
+        <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false">{escape(examples[0][0]) if examples else ""}</textarea></label>
+      </div>
+      <div class="workspace-actions">
+        <button type="button" class="python-run">Запустить</button>
+        {"<button type='button' class='python-test'>Проверить примеры</button>" if examples else ""}
+        <button type="button" class="python-copy">Копировать код редактора</button>
+        <button type="button" class="python-stop" hidden>Остановить</button>
+      </div>
+      <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
+    </details>'''
+
+
+def independent_task(number):
+    title, prompt, explanation, setup, answer, examples = WORKS[number]
+    starter = setup + "\n# Допишите решение здесь"
+    code = setup + "\n" + answer
+    examples_html = "".join(
+        f"<tr><td><pre>{escape(input_text)}</pre></td><td><pre>{escape(expected)}</pre></td></tr>"
+        for input_text, expected in examples
+    )
+    return f'''<article class="task"><h3>{escape(title)}</h3><p>{escape(prompt)}</p>
+      <div class="table-scroll"><table><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>{examples_html}</tbody></table></div>
+      <details class="solution"><summary>Подсказка и визуализатор</summary>
+        <p>{escape(explanation)} <a href="#lab">К визуализатору ↑</a></p>
+      </details>
+      {workspace(starter, examples)}
+      {solution(python_code(starter), "Заготовка для копирования")}
+      {solution(python_code(code), "Решение на Python")}
+    </article>'''
+
+
 def task(title, body):
     body = remove_platform_links(body)
     before, after = body.split("```python", 1)
     code, examples = after.split("```", 1)
-    return f"<article class='task'><h3>{escape(title)}</h3>{md(before)}{md(examples)}{solution(python_code(code))}</article>"
+    checks = [
+        ("\n".join(re.findall(r"`([^`]+)`", inputs)), expected)
+        for inputs, expected in re.findall(
+            r"(?m)^\|\s*(`[^`\n]+`(?:\s*(?:→|и)\s*`[^`\n]+`)*)\s*\|\s*`([^`\n]+)`\s*\|$", examples
+        )
+    ]
+    return f"<article class='task'><h3>{escape(title)}</h3>{md(before)}{md(examples)}{workspace(examples=checks)}{solution(python_code(code))}</article>"
 
 
 def split_lesson(body):
@@ -244,15 +289,23 @@ def load_theory():
 
 def load_tasks(parts):
     exercises = {number: [] for number in LESSONS}
+    individual = {number: [independent_task(number)] for number in LESSONS}
     for number, body in numbered("code-15-19.md").items():
         _, items = split_lesson(body)
-        exercises[number].extend(task(title, body) for title, body in items)
+        for title, body in items:
+            target = individual if re.search(r"(?mi)^\[Задание для самостоятельной работы", body) else exercises
+            target[number].append(task(title, body))
     for number, titles in TITLE_OVERRIDES.items():
-        code_parts = [body for _, body in parts[number] if "```python" in body]
-        exercises[number].extend(
-            task(title, re.split(r"\n\*\*Проверка пример", body)[0])
-            for title, body in zip(titles, code_parts, strict=True)
-        )
+        code_parts = [(source_title, body) for source_title, body in parts[number] if "```python" in body]
+        for title, (source_title, body) in zip(titles, code_parts, strict=True):
+            target = individual if "самостоятельной работы" in source_title else exercises
+            target[number].append(task(title, re.split(r"\n\*\*Проверка пример", body)[0]))
+    for number, items in parts.items():
+        for source_title, body in items:
+            if "самостоятельной работы" in source_title and "```python" not in body:
+                question, marker, answer = remove_platform_links(body).partition("**Ответ:**")
+                if marker:
+                    individual[number].append(exercise(source_title, question, answer.strip()))
     for heading, body in sections("slide-exercises.md"):
         number, title = heading.split(". ", 1)
         if "```python" in body and title != "Что показывает пример с несолёным MD5":
@@ -330,14 +383,14 @@ user2 FAIL
 user2
 ```
 """))
-    exercises[28].append('''<article class="task case"><h3>Кейс о школьном портале</h3>
+    individual[28].append('''<article class="task case"><h3>Кейс о школьном портале</h3>
       <p>Портал на Python рассчитан на 500 пользователей. В проекте предложены SHA-256 с логином, одна соль для всех записей, общий JSON-файл и обмен между модулями без проверки целостности.</p>
       <ol><li>Опишите минимум четыре слабых места и их последствия.</li>
       <li>Спроектируйте регистрацию, вход и хранение данных.</li>
       <li>Предложите способ аутентификации сообщений между модулями.</li>
       <li>Составьте план проверки улучшенной схемы.</li></ol>
       <a class="button" href="case-28.html">Открыть итоговый кейс</a></article>''')
-    return exercises
+    return exercises, individual
 
 
 def questions(body, changes=None):
@@ -455,6 +508,7 @@ def page(title, body, number=None):
     lab_assets = (
         '  <link rel="stylesheet" href="../assets/lesson-theme.css">\n'
         '  <link rel="stylesheet" href="lab.css">\n  <script defer src="lab.js"></script>\n'
+        '  <script defer src="python-editor.js"></script>\n'
         if number is not None else ""
     )
     if number is None:
@@ -539,14 +593,15 @@ def previous_next(number):
     </nav>'''
 
 
-def lesson_page(number, theory, tasks, question_sets):
+def lesson_page(number, theory, tasks, individual, question_sets):
     title, lead = LESSONS[number]
     control = ""
     if number == 22:
         control = '''<section id="control" class="control"><h2>Текущий контроль</h2>
         <p>Проверьте материал занятий 15–22. Для каждого ответа можно открыть разбор и попробовать ещё раз.</p>''' + "".join(quiz(*item) for item in CONTROL) + '''
         <a class="button" href="lesson_23.html">Перейти к занятию 23 →</a></section>'''
-    chapter_links = [("theory", "Теория"), ("lab", "Лаборатория"), ("practice", "Практика"), ("check", "Самопроверка")]
+    chapter_links = [("theory", "Теория"), ("lab", "Лаборатория"), ("practice", "Тренажёры кода"),
+                     ("independent", "Самостоятельная работа"), ("check", "Самопроверка")]
     if number == 22:
         chapter_links.append(("control", "Текущий контроль"))
     if number == 15:
@@ -571,10 +626,13 @@ def lesson_page(number, theory, tasks, question_sets):
       <section id="lab" class="lab-section" data-lab="{number}">{stage(2, "Интерактивная лаборатория")}<div class="lab-content"></div>
         <noscript><p>Для интерактивного опыта включите JavaScript.</p></noscript>
       </section>
-      <section id="practice">{stage(3, "Практика")}
-      <p>Сначала решите задачу самостоятельно. В задачах на Python читайте входные данные с новой строки, если в условии указан отдельный параметр. Примеры можно запускать по одному.</p>
+      <section id="practice">{stage(3, "Тренажёры кода")}
+      <p>Вставьте свой код в редактор и запустите его с данными из условия. Готовое решение можно раскрыть и скопировать. При первом запуске редактор загружает Python.</p>
       {"".join(tasks)}</section>
-      <section id="check">{stage(4, "Самопроверка")}{quiz(*CHECKS[number])}{"".join(question_sets)}</section>
+      <section id="independent">{stage(4, "Самостоятельная работа")}
+        <p>Допишите заготовку и проверьте себя на примерах. Если застряли, откройте подсказку и сравните шаги с визуализатором.</p>
+        {"".join(individual)}</section>
+      <section id="check">{stage(5, "Самопроверка")}{quiz(*CHECKS[number])}{"".join(question_sets)}</section>
       {control}
       {video() if number == 15 else ""}
       <section id="materials"><h2>Материалы</h2>{material_links(number)}</section>
@@ -665,10 +723,10 @@ def index_page():
 
 def build():
     theory, parts = load_theory()
-    tasks = load_tasks(parts)
+    tasks, individual = load_tasks(parts)
     assessments = load_questions()
     for number in LESSONS:
-        html = lesson_page(number, theory[number], tasks[number], assessments.get(number, []))
+        html = lesson_page(number, theory[number], tasks[number], individual[number], assessments.get(number, []))
         # Collapse space-only template lines while keeping Python examples intact.
         html = re.sub(r"(?m)^[ \t]+$", "", html)
         (ROOT / f"lesson_{number}.html").write_text(html, encoding="utf-8", newline="\n")

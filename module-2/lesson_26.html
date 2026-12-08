@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="../assets/lesson-theme.css">
   <link rel="stylesheet" href="lab.css">
   <script defer src="lab.js"></script>
+  <script defer src="python-editor.js"></script>
 </head>
 <body class="lesson-page">
 <a class="skip" href="#content">Перейти к содержанию</a>
@@ -24,22 +25,69 @@
 
 <main class="container lesson" id="content">
   <div class="lesson-layout">
-    <aside><nav class="chapter-nav" aria-label="Разделы занятия"><a class="back-link" href="index.html">← Все занятия</a><a href="#theory"><span aria-hidden="true">01</span>Теория</a><a href="#lab"><span aria-hidden="true">02</span>Лаборатория</a><a href="#practice"><span aria-hidden="true">03</span>Практика</a><a href="#check"><span aria-hidden="true">04</span>Самопроверка</a><a href="#materials"><span aria-hidden="true">05</span>Материалы</a></nav></aside>
+    <aside><nav class="chapter-nav" aria-label="Разделы занятия"><a class="back-link" href="index.html">← Все занятия</a><a href="#theory"><span aria-hidden="true">01</span>Теория</a><a href="#lab"><span aria-hidden="true">02</span>Лаборатория</a><a href="#practice"><span aria-hidden="true">03</span>Тренажёры кода</a><a href="#independent"><span aria-hidden="true">04</span>Самостоятельная работа</a><a href="#check"><span aria-hidden="true">05</span>Самопроверка</a><a href="#materials"><span aria-hidden="true">06</span>Материалы</a></nav></aside>
     <div class="lesson-body">
       <header class="hero"><div class="hero-copy"><p class="kicker">Занятие 26 · Защита паролей</p><h1>Оценка защиты паролей</h1><p class="lead">Проверяем свойства учебных записей и планируем обновление параметров.</p><div class="actions"><a class="btn primary" href="#theory">К теории ↓</a><a class="btn ghost" href="#lab">Открыть визуализатор ↓</a></div></div><div class="lesson-art"><span class="diagram diagram-26" aria-hidden="true"><span>соль</span><span>параметры</span><span>оценка</span></span></div></header>
       <section id="theory"><h2 class="stage"><span aria-hidden="true">01</span>Теория</h2><p>Оцените три свойства независимо: индивидуальность соли, назначение алгоритма и стоимость проверки. Соль различает записи, а специализированная схема задаёт затраты на вычисление и, для Argon2id, на память. Упражнение ниже проверяет имя и наличие соли. Полный аудит также учитывает параметры и хранение базы.</p></section>
       <section id="lab" class="lab-section" data-lab="26"><h2 class="stage"><span aria-hidden="true">02</span>Интерактивная лаборатория</h2><div class="lab-content"></div>
         <noscript><p>Для интерактивного опыта включите JavaScript.</p></noscript>
       </section>
-      <section id="practice"><h2 class="stage"><span aria-hidden="true">03</span>Практика</h2>
-      <p>Сначала решите задачу самостоятельно. В задачах на Python читайте входные данные с новой строки, если в условии указан отдельный параметр. Примеры можно запускать по одному.</p>
-      <article class='task'><h3>Проверка алгоритма и маркера соли</h3><p>Вывести BETTER, если алгоритм отличен от MD5 и SHA1 и соль непустая и отлична от NONE. Иначе вывести WEAK.</p><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
+      <section id="practice"><h2 class="stage"><span aria-hidden="true">03</span>Тренажёры кода</h2>
+      <p>Вставьте свой код в редактор и запустите его с данными из условия. Готовое решение можно раскрыть и скопировать. При первом запуске редактор загружает Python.</p>
+      <article class='task'><h3>Проверка алгоритма и маркера соли</h3><p>Вывести BETTER, если алгоритм отличен от MD5 и SHA1 и соль непустая и отлична от NONE. Иначе вывести WEAK.</p><details class="python-workspace" data-examples="[]" hidden>
+      <summary>Открыть редактор Python</summary>
+      <div class="workspace-inputs">
+        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false"></textarea></label>
+        <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false"></textarea></label>
+      </div>
+      <div class="workspace-actions">
+        <button type="button" class="python-run">Запустить</button>
+
+        <button type="button" class="python-copy">Копировать код редактора</button>
+        <button type="button" class="python-stop" hidden>Остановить</button>
+      </div>
+      <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
+    </details><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
       <button class="copy" type="button" hidden>Копировать код</button></div>
       <pre><code>algorithm = input()
 salt = input()
 acceptable = algorithm not in {&quot;MD5&quot;, &quot;SHA1&quot;} and salt not in {&quot;&quot;, &quot;NONE&quot;}
 print(&quot;BETTER&quot; if acceptable else &quot;WEAK&quot;)</code></pre></div></details></article><article class='task'><h3>Запланируйте обновление параметров</h3><p>В существующей записи Argon2id параметры устарели. В какой момент можно пересоздать запись и какие тесты подтверждают правильность перехода?</p><details class='solution'><summary>Показать решение</summary><p>После успешной проверки введённого пароля библиотека может пересоздать запись с новой солью и параметрами. Проверьте, что верный пароль входит до и после обновления, неверный отклоняется, а неуспешная попытка не переписывает запись.</p></details></article></section>
-      <section id="check"><h2 class="stage"><span aria-hidden="true">04</span>Самопроверка</h2><form class="quiz" data-correct="2">
+      <section id="independent"><h2 class="stage"><span aria-hidden="true">04</span>Самостоятельная работа</h2>
+        <p>Допишите заготовку и проверьте себя на примерах. Если застряли, откройте подсказку и сравните шаги с визуализатором.</p>
+        <article class="task"><h3>План обновления записи</h3><p>Считайте имя алгоритма и целую версию профиля с одной строки. Для argon2id и версии не ниже 2 выведите KEEP, иначе REHASH. Сравнение имени без учёта регистра.</p>
+      <div class="table-scroll"><table><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody><tr><td><pre>Argon2id 2</pre></td><td><pre>KEEP</pre></td></tr><tr><td><pre>argon2id 1</pre></td><td><pre>REHASH</pre></td></tr><tr><td><pre>sha256 3</pre></td><td><pre>REHASH</pre></td></tr></tbody></table></div>
+      <details class="solution"><summary>Подсказка и визуализатор</summary>
+        <p>Сравните старый профиль Argon2id с текущим. Программа принимает решение о миграции после успешно проверенного входа. <a href="#lab">К визуализатору ↑</a></p>
+      </details>
+      <details class="python-workspace" data-examples="[[&quot;Argon2id 2&quot;, &quot;KEEP&quot;], [&quot;argon2id 1&quot;, &quot;REHASH&quot;], [&quot;sha256 3&quot;, &quot;REHASH&quot;]]" hidden>
+      <summary>Открыть редактор Python</summary>
+      <div class="workspace-inputs">
+        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false">algorithm, version = input().split()
+# Допишите решение здесь</textarea></label>
+        <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false">Argon2id 2</textarea></label>
+      </div>
+      <div class="workspace-actions">
+        <button type="button" class="python-run">Запустить</button>
+        <button type='button' class='python-test'>Проверить примеры</button>
+        <button type="button" class="python-copy">Копировать код редактора</button>
+        <button type="button" class="python-stop" hidden>Остановить</button>
+      </div>
+      <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
+    </details>
+      <details class='solution'><summary>Заготовка для копирования</summary><div class="code"><div class="code-tools"><span>Python</span>
+      <button class="copy" type="button" hidden>Копировать код</button></div>
+      <pre><code>algorithm, version = input().split()
+# Допишите решение здесь</code></pre></div></details>
+      <details class='solution'><summary>Решение на Python</summary><div class="code"><div class="code-tools"><span>Python</span>
+      <button class="copy" type="button" hidden>Копировать код</button></div>
+      <pre><code>algorithm, version = input().split()
+current = algorithm.lower() == &quot;argon2id&quot; and int(version) &gt;= 2
+print(&quot;KEEP&quot; if current else &quot;REHASH&quot;)</code></pre></div></details>
+    </article><article class='task'><h3>Задание для самостоятельной работы</h3><ol>
+<li>Что лежит в основе классической словарной атаки на пароли?</li>
+</ol><details class='solution'><summary>Показать решение</summary><p>Использование заранее подготовленного списка распространённых паролей</p></details></article></section>
+      <section id="check"><h2 class="stage"><span aria-hidden="true">05</span>Самопроверка</h2><form class="quiz" data-correct="2">
       <fieldset><legend>В записи указано SHA-256 и есть соль. Что проверить в первую очередь?</legend><label><input type="radio" name="answer" value="0"><span>Длину логина</span></label><label><input type="radio" name="answer" value="1"><span>Цвет индикатора GOOD</span></label><label><input type="radio" name="answer" value="2"><span>Используется ли специальная схема хранения паролей с настраиваемой стоимостью</span></label></fieldset>
       <button type="submit" hidden>Проверить</button>
       <p class="feedback" aria-live="polite"></p>

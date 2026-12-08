@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="../assets/lesson-theme.css">
   <link rel="stylesheet" href="lab.css">
   <script defer src="lab.js"></script>
+  <script defer src="python-editor.js"></script>
 </head>
 <body class="lesson-page">
 <a class="skip" href="#content">Перейти к содержанию</a>
@@ -24,7 +25,7 @@
 
 <main class="container lesson" id="content">
   <div class="lesson-layout">
-    <aside><nav class="chapter-nav" aria-label="Разделы занятия"><a class="back-link" href="index.html">← Все занятия</a><a href="#theory"><span aria-hidden="true">01</span>Теория</a><a href="#lab"><span aria-hidden="true">02</span>Лаборатория</a><a href="#practice"><span aria-hidden="true">03</span>Практика</a><a href="#check"><span aria-hidden="true">04</span>Самопроверка</a><a href="#materials"><span aria-hidden="true">05</span>Материалы</a></nav></aside>
+    <aside><nav class="chapter-nav" aria-label="Разделы занятия"><a class="back-link" href="index.html">← Все занятия</a><a href="#theory"><span aria-hidden="true">01</span>Теория</a><a href="#lab"><span aria-hidden="true">02</span>Лаборатория</a><a href="#practice"><span aria-hidden="true">03</span>Тренажёры кода</a><a href="#independent"><span aria-hidden="true">04</span>Самостоятельная работа</a><a href="#check"><span aria-hidden="true">05</span>Самопроверка</a><a href="#materials"><span aria-hidden="true">06</span>Материалы</a></nav></aside>
     <div class="lesson-body">
       <header class="hero"><div class="hero-copy"><p class="kicker">Занятие 27 · Сертификаты, подписи и аудит</p><h1>PKI, сертификаты и цифровые подписи</h1><p class="lead">Проверяем цепочку, имя узла и подпись документа.</p><div class="actions"><a class="btn primary" href="#theory">К теории ↓</a><a class="btn ghost" href="#lab">Открыть визуализатор ↓</a></div></div><div class="lesson-art"><span class="diagram diagram-27" aria-hidden="true"><span>корень</span><span>УЦ</span><span>сертификат</span></span></div></header>
       <section id="theory"><h2 class="stage"><span aria-hidden="true">01</span>Теория</h2><p>PKI связывает открытый ключ с субъектом через сертификат, подписанный удостоверяющим центром. Сертификат X.509 содержит сведения о владельце и издателе, открытый ключ, срок действия, серийный номер и подпись издателя. При проверке строят цепочку до доверенного корня, проверяют подписи, область применения, срок действия и сведения об отзыве. В TLS клиент также сопоставляет имя узла с сертификатом. Цифровую подпись создают закрытым ключом и проверяют открытым; в описании курса упомянуты RSA-PSS и ECDSA.</p>
@@ -36,22 +37,74 @@
       <section id="lab" class="lab-section" data-lab="27"><h2 class="stage"><span aria-hidden="true">02</span>Интерактивная лаборатория</h2><div class="lab-content"></div>
         <noscript><p>Для интерактивного опыта включите JavaScript.</p></noscript>
       </section>
-      <section id="practice"><h2 class="stage"><span aria-hidden="true">03</span>Практика</h2>
-      <p>Сначала решите задачу самостоятельно. В задачах на Python читайте входные данные с новой строки, если в условии указан отдельный параметр. Примеры можно запускать по одному.</p>
-      <article class='task'><h3>Статус сертификата</h3><p>Преобразовать статус сертификата VALID в TRUST, любой другой в REJECT.</p><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
+      <section id="practice"><h2 class="stage"><span aria-hidden="true">03</span>Тренажёры кода</h2>
+      <p>Вставьте свой код в редактор и запустите его с данными из условия. Готовое решение можно раскрыть и скопировать. При первом запуске редактор загружает Python.</p>
+      <article class='task'><h3>Статус сертификата</h3><p>Преобразовать статус сертификата VALID в TRUST, любой другой в REJECT.</p><details class="python-workspace" data-examples="[]" hidden>
+      <summary>Открыть редактор Python</summary>
+      <div class="workspace-inputs">
+        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false"></textarea></label>
+        <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false"></textarea></label>
+      </div>
+      <div class="workspace-actions">
+        <button type="button" class="python-run">Запустить</button>
+
+        <button type="button" class="python-copy">Копировать код редактора</button>
+        <button type="button" class="python-stop" hidden>Остановить</button>
+      </div>
+      <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
+    </details><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
       <button class="copy" type="button" hidden>Копировать код</button></div>
       <pre><code>status = input()
-print(&quot;TRUST&quot; if status == &quot;VALID&quot; else &quot;REJECT&quot;)</code></pre></div></details></article><article class='task'><h3>Точное совпадение строк</h3><p>Сравнить ожидаемую и фактическую строки с учётом всех пробелов и регистра. Вывести VERIFIED или INVALID.</p><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
+print(&quot;TRUST&quot; if status == &quot;VALID&quot; else &quot;REJECT&quot;)</code></pre></div></details></article><article class='task'><h3>Точное совпадение строк</h3><p>Сравнить ожидаемую и фактическую строки с учётом всех пробелов и регистра. Вывести VERIFIED или INVALID.</p><details class="python-workspace" data-examples="[]" hidden>
+      <summary>Открыть редактор Python</summary>
+      <div class="workspace-inputs">
+        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false"></textarea></label>
+        <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false"></textarea></label>
+      </div>
+      <div class="workspace-actions">
+        <button type="button" class="python-run">Запустить</button>
+
+        <button type="button" class="python-copy">Копировать код редактора</button>
+        <button type="button" class="python-stop" hidden>Остановить</button>
+      </div>
+      <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
+    </details><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
       <button class="copy" type="button" hidden>Копировать код</button></div>
       <pre><code>expected = input()
 actual = input()
-print(&quot;VERIFIED&quot; if expected == actual else &quot;INVALID&quot;)</code></pre></div></details></article><article class='task'><h3>Статусы цепочки</h3><p>Проверить все n статусов цепочки. При каждом статусе VALID вывести TRUSTED для всей цепочки, иначе UNTRUSTED.</p><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
+print(&quot;VERIFIED&quot; if expected == actual else &quot;INVALID&quot;)</code></pre></div></details></article><article class='task'><h3>Статусы цепочки</h3><p>Проверить все n статусов цепочки. При каждом статусе VALID вывести TRUSTED для всей цепочки, иначе UNTRUSTED.</p><details class="python-workspace" data-examples="[]" hidden>
+      <summary>Открыть редактор Python</summary>
+      <div class="workspace-inputs">
+        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false"></textarea></label>
+        <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false"></textarea></label>
+      </div>
+      <div class="workspace-actions">
+        <button type="button" class="python-run">Запустить</button>
+
+        <button type="button" class="python-copy">Копировать код редактора</button>
+        <button type="button" class="python-stop" hidden>Остановить</button>
+      </div>
+      <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
+    </details><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
       <button class="copy" type="button" hidden>Копировать код</button></div>
       <pre><code>trusted = True
 for _ in range(int(input())):
     if input() != &quot;VALID&quot;:
         trusted = False
-print(&quot;TRUSTED&quot; if trusted else &quot;UNTRUSTED&quot;)</code></pre></div></details></article><article class='task'><h3>Две проверки документа</h3><p>Для сочетания VALID и VERIFIED вывести DOCUMENT OK. Иначе вывести DOCUMENT FAIL.</p><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
+print(&quot;TRUSTED&quot; if trusted else &quot;UNTRUSTED&quot;)</code></pre></div></details></article><article class='task'><h3>Две проверки документа</h3><p>Для сочетания VALID и VERIFIED вывести DOCUMENT OK. Иначе вывести DOCUMENT FAIL.</p><details class="python-workspace" data-examples="[]" hidden>
+      <summary>Открыть редактор Python</summary>
+      <div class="workspace-inputs">
+        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false"></textarea></label>
+        <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false"></textarea></label>
+      </div>
+      <div class="workspace-actions">
+        <button type="button" class="python-run">Запустить</button>
+
+        <button type="button" class="python-copy">Копировать код редактора</button>
+        <button type="button" class="python-stop" hidden>Остановить</button>
+      </div>
+      <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
+    </details><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
       <button class="copy" type="button" hidden>Копировать код</button></div>
       <pre><code>certificate = input()
 signature = input()
@@ -63,7 +116,20 @@ site REVOKED
 </code></pre>
 <p><strong>Вывод</strong></p>
 <pre><code class="language-text">UNTRUSTED intermediate site
-</code></pre><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
+</code></pre><details class="python-workspace" data-examples="[]" hidden>
+      <summary>Открыть редактор Python</summary>
+      <div class="workspace-inputs">
+        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false"></textarea></label>
+        <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false"></textarea></label>
+      </div>
+      <div class="workspace-actions">
+        <button type="button" class="python-run">Запустить</button>
+
+        <button type="button" class="python-copy">Копировать код редактора</button>
+        <button type="button" class="python-stop" hidden>Остановить</button>
+      </div>
+      <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
+    </details><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
       <button class="copy" type="button" hidden>Копировать код</button></div>
       <pre><code>invalid_names = []
 for _ in range(int(input())):
@@ -84,13 +150,57 @@ invoice VALID INVALID
 <pre><code class="language-text">contract OK
 report FAIL
 invoice FAIL
-</code></pre><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
+</code></pre><details class="python-workspace" data-examples="[]" hidden>
+      <summary>Открыть редактор Python</summary>
+      <div class="workspace-inputs">
+        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false"></textarea></label>
+        <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false"></textarea></label>
+      </div>
+      <div class="workspace-actions">
+        <button type="button" class="python-run">Запустить</button>
+
+        <button type="button" class="python-copy">Копировать код редактора</button>
+        <button type="button" class="python-stop" hidden>Остановить</button>
+      </div>
+      <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
+    </details><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
       <button class="copy" type="button" hidden>Копировать код</button></div>
       <pre><code>for _ in range(int(input())):
     document, certificate, signature = input().split()
     verified = certificate == &quot;VALID&quot; and signature == &quot;VERIFIED&quot;
     print(document, &quot;OK&quot; if verified else &quot;FAIL&quot;)</code></pre></div></details></article><article class='task'><h3>Проверьте доверие к документу</h3><p>Предложенный документ имеет верную подпись, но промежуточный сертификат просрочен. Какое решение должен принять проверяющий? Что изменится, если сертификат действителен, но подпись не совпадает?</p><details class='solution'><summary>Показать решение</summary><p>В первом случае отклоните документ из-за проверки цепочки. Во втором — из-за проверки подписи. Для принятия документа требуются обе проверки.</p></details></article></section>
-      <section id="check"><h2 class="stage"><span aria-hidden="true">04</span>Самопроверка</h2><form class="quiz" data-correct="1">
+      <section id="independent"><h2 class="stage"><span aria-hidden="true">04</span>Самостоятельная работа</h2>
+        <p>Допишите заготовку и проверьте себя на примерах. Если застряли, откройте подсказку и сравните шаги с визуализатором.</p>
+        <article class="task"><h3>Соберите результат проверки документа</h3><p>Считайте три флага (0 или 1): доверен корень, действителен сертификат, верна подпись. Выведите TRUSTED только если подтверждены все три факта, иначе REJECT.</p>
+      <div class="table-scroll"><table><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody><tr><td><pre>1 1 1</pre></td><td><pre>TRUSTED</pre></td></tr><tr><td><pre>1 1 0</pre></td><td><pre>REJECT</pre></td></tr><tr><td><pre>0 1 1</pre></td><td><pre>REJECT</pre></td></tr></tbody></table></div>
+      <details class="solution"><summary>Подсказка и визуализатор</summary>
+        <p>В лаборатории недоверенный корень и изменённый документ останавливают проверку на разных этапах. Итоговое условие требует успеха на каждом. <a href="#lab">К визуализатору ↑</a></p>
+      </details>
+      <details class="python-workspace" data-examples="[[&quot;1 1 1&quot;, &quot;TRUSTED&quot;], [&quot;1 1 0&quot;, &quot;REJECT&quot;], [&quot;0 1 1&quot;, &quot;REJECT&quot;]]" hidden>
+      <summary>Открыть редактор Python</summary>
+      <div class="workspace-inputs">
+        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false">root, certificate, signature = map(int, input().split())
+# Допишите решение здесь</textarea></label>
+        <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false">1 1 1</textarea></label>
+      </div>
+      <div class="workspace-actions">
+        <button type="button" class="python-run">Запустить</button>
+        <button type='button' class='python-test'>Проверить примеры</button>
+        <button type="button" class="python-copy">Копировать код редактора</button>
+        <button type="button" class="python-stop" hidden>Остановить</button>
+      </div>
+      <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
+    </details>
+      <details class='solution'><summary>Заготовка для копирования</summary><div class="code"><div class="code-tools"><span>Python</span>
+      <button class="copy" type="button" hidden>Копировать код</button></div>
+      <pre><code>root, certificate, signature = map(int, input().split())
+# Допишите решение здесь</code></pre></div></details>
+      <details class='solution'><summary>Решение на Python</summary><div class="code"><div class="code-tools"><span>Python</span>
+      <button class="copy" type="button" hidden>Копировать код</button></div>
+      <pre><code>root, certificate, signature = map(int, input().split())
+print(&quot;TRUSTED&quot; if all((root, certificate, signature)) else &quot;REJECT&quot;)</code></pre></div></details>
+    </article></section>
+      <section id="check"><h2 class="stage"><span aria-hidden="true">05</span>Самопроверка</h2><form class="quiz" data-correct="1">
       <fieldset><legend>Подпись документа верна. Сертификат подписанта просрочен. Что следует из этих данных?</legend><label><input type="radio" name="answer" value="0"><span>Можно доверять документу без проверок</span></label><label><input type="radio" name="answer" value="1"><span>Подпись соответствует ключу, а проверка срока сертификата не пройдена</span></label><label><input type="radio" name="answer" value="2"><span>Подпись автоматически продлевает сертификат</span></label></fieldset>
       <button type="submit" hidden>Проверить</button>
       <p class="feedback" aria-live="polite"></p>
