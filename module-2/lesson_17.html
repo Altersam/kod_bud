@@ -34,8 +34,8 @@
         <noscript><p>Для интерактивного опыта включите JavaScript.</p></noscript>
       </section>
       <section id="practice"><h2 class="stage"><span aria-hidden="true">03</span>Тренажёры кода</h2>
-      <p>Вставьте свой код в редактор и запустите его с данными из условия. Готовое решение можно раскрыть и скопировать. При первом запуске редактор загружает Python.</p>
-      <article class='task'><h3>Степень по модулю</h3><p>Считать целые <code>a</code>, <code>b</code>, <code>m</code>, где <code>b ≥ 0</code>, <code>m &gt; 0</code>. С помощью трёхаргументной функции <code>pow</code> вычислить остаток от деления <code>a</code> в степени <code>b</code> на <code>m</code>. Вывести одно целое число.</p><p><strong>Примеры для проверки</strong></p>
+      <p>Под каждым условием приведён полный ответ. Скопируйте код или откройте редактор, чтобы запустить его с данными из условия.</p>
+      <article class='task'><h3>Степень по модулю</h3><p><a href="https://platforma-fa.ru/user/course/1460/22382/100853">Тренажер кода 1 на платформе ↗</a></p><p>Считать целые <code>a</code>, <code>b</code>, <code>m</code>, где <code>b ≥ 0</code>, <code>m &gt; 0</code>. С помощью трёхаргументной функции <code>pow</code> вычислить остаток от деления <code>a</code> в степени <code>b</code> на <code>m</code>. Вывести одно целое число.</p><p><strong>Примеры для проверки</strong></p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Таблица учебного материала"><table>
 <thead>
 <tr>
@@ -57,10 +57,18 @@
 <td><code>0</code></td>
 </tr>
 </tbody>
-</table></div><details class="python-workspace" data-examples="[[&quot;2\n10\n7&quot;, &quot;2&quot;], [&quot;5\n0\n11&quot;, &quot;1&quot;], [&quot;8\n2\n1&quot;, &quot;0&quot;]]" hidden>
+</table></div><h4>Ответ на Python</h4><div class="code"><div class="code-tools"><span>Python</span>
+      <button class="copy" type="button" hidden>Копировать код</button></div>
+      <pre><code>a = int(input())
+b = int(input())
+m = int(input())
+print(pow(a, b, m))</code></pre></div><details class="python-workspace" data-examples="[[&quot;2\n10\n7&quot;, &quot;2&quot;], [&quot;5\n0\n11&quot;, &quot;1&quot;], [&quot;8\n2\n1&quot;, &quot;0&quot;]]" hidden>
       <summary>Открыть редактор Python</summary>
       <div class="workspace-inputs">
-        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false"></textarea></label>
+        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false">a = int(input())
+b = int(input())
+m = int(input())
+print(pow(a, b, m))</textarea></label>
         <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false">2
 10
 7</textarea></label>
@@ -72,12 +80,7 @@
         <button type="button" class="python-stop" hidden>Остановить</button>
       </div>
       <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
-    </details><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
-      <button class="copy" type="button" hidden>Копировать код</button></div>
-      <pre><code>a = int(input())
-b = int(input())
-m = int(input())
-print(pow(a, b, m))</code></pre></div></details></article><article class='task'><h3>Алгоритм Евклида</h3><p>Считать два положительных целых числа. Найти их НОД с помощью цикла. На каждом шаге заменить пару <code>(a, b)</code> на <code>(b, a % b)</code>. Когда второй элемент станет нулём, вывести первый.</p><p><strong>Примеры для проверки</strong></p>
+    </details></article><article class='task'><h3>Алгоритм Евклида</h3><p><a href="https://platforma-fa.ru/user/course/1460/22382/100854">Тренажер кода 2 на платформе ↗</a></p><p>Считать два положительных целых числа. Найти их НОД с помощью цикла. На каждом шаге заменить пару <code>(a, b)</code> на <code>(b, a % b)</code>. Когда второй элемент станет нулём, вывести первый.</p><p><strong>Примеры для проверки</strong></p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Таблица учебного материала"><table>
 <thead>
 <tr>
@@ -99,10 +102,20 @@ print(pow(a, b, m))</code></pre></div></details></article><article class='task'>
 <td><code>19</code></td>
 </tr>
 </tbody>
-</table></div><details class="python-workspace" data-examples="[[&quot;48\n18&quot;, &quot;6&quot;], [&quot;10\n21&quot;, &quot;1&quot;], [&quot;19\n19&quot;, &quot;19&quot;]]" hidden>
+</table></div><h4>Ответ на Python</h4><div class="code"><div class="code-tools"><span>Python</span>
+      <button class="copy" type="button" hidden>Копировать код</button></div>
+      <pre><code>a = int(input())
+b = int(input())
+while b:
+    a, b = b, a % b
+print(a)</code></pre></div><details class="python-workspace" data-examples="[[&quot;48\n18&quot;, &quot;6&quot;], [&quot;10\n21&quot;, &quot;1&quot;], [&quot;19\n19&quot;, &quot;19&quot;]]" hidden>
       <summary>Открыть редактор Python</summary>
       <div class="workspace-inputs">
-        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false"></textarea></label>
+        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false">a = int(input())
+b = int(input())
+while b:
+    a, b = b, a % b
+print(a)</textarea></label>
         <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false">48
 18</textarea></label>
       </div>
@@ -113,25 +126,21 @@ print(pow(a, b, m))</code></pre></div></details></article><article class='task'>
         <button type="button" class="python-stop" hidden>Остановить</button>
       </div>
       <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
-    </details><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
-      <button class="copy" type="button" hidden>Копировать код</button></div>
-      <pre><code>a = int(input())
-b = int(input())
-while b:
-    a, b = b, a % b
-print(a)</code></pre></div></details></article><article class='task'><h3>Разложите показатель вручную</h3><p>Вычислите 3¹³ mod 17 через последовательное возведение в квадрат. Сверьте ответ с <code>pow</code>.</p><details class='solution'><summary>Показать решение</summary><p>Степени 1, 2, 4 и 8 дают 3, 9, 13 и 16. Поскольку 13 = 8 + 4 + 1, произведение 16 × 13 × 3 даёт остаток 12.</p></details></article></section>
+    </details></article><article class='task'><h3>Разложите показатель вручную</h3><p>Вычислите 3¹³ mod 17 через последовательное возведение в квадрат. Сверьте ответ с <code>pow</code>.</p><h4>Ответ</h4><p>Степени 1, 2, 4 и 8 дают 3, 9, 13 и 16. Поскольку 13 = 8 + 4 + 1, произведение 16 × 13 × 3 даёт остаток 12.</p></article></section>
       <section id="independent"><h2 class="stage"><span aria-hidden="true">04</span>Самостоятельная работа</h2>
-        <p>Допишите заготовку и проверьте себя на примерах. Если застряли, откройте подсказку и сравните шаги с визуализатором.</p>
+        <p>Решения приведены целиком. В редакторе можно проверить вывод на примерах, а пояснения связывают код с визуализатором.</p>
         <article class="task"><h3>Степень без больших промежуточных чисел</h3><p>Считайте целые a, k, m с одной строки: k ≥ 0, m &gt; 0. Выведите a в степени k по модулю m.</p>
       <div class="table-scroll"><table><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody><tr><td><pre>3 13 17</pre></td><td><pre>12</pre></td></tr><tr><td><pre>7 0 1</pre></td><td><pre>0</pre></td></tr></tbody></table></div>
-      <details class="solution"><summary>Подсказка и визуализатор</summary>
-        <p>В лаборатории показатель 13 раскладывается на 8 + 4 + 1. Третий параметр pow позволяет вычислять остаток сразу. <a href="#lab">К визуализатору ↑</a></p>
-      </details>
+      <h4>Ответ на Python</h4>
+      <div class="code"><div class="code-tools"><span>Python</span>
+      <button class="copy" type="button" hidden>Копировать код</button></div>
+      <pre><code>a, k, m = map(int, input().split())
+print(pow(a, k, m))</code></pre></div>
       <details class="python-workspace" data-examples="[[&quot;3 13 17&quot;, &quot;12&quot;], [&quot;7 0 1&quot;, &quot;0&quot;]]" hidden>
       <summary>Открыть редактор Python</summary>
       <div class="workspace-inputs">
         <label>Код Python<textarea class="python-source" rows="8" spellcheck="false">a, k, m = map(int, input().split())
-# Допишите решение здесь</textarea></label>
+print(pow(a, k, m))</textarea></label>
         <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false">3 13 17</textarea></label>
       </div>
       <div class="workspace-actions">
@@ -142,14 +151,9 @@ print(a)</code></pre></div></details></article><article class='task'><h3>Раз�
       </div>
       <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
     </details>
-      <details class='solution'><summary>Заготовка для копирования</summary><div class="code"><div class="code-tools"><span>Python</span>
-      <button class="copy" type="button" hidden>Копировать код</button></div>
-      <pre><code>a, k, m = map(int, input().split())
-# Допишите решение здесь</code></pre></div></details>
-      <details class='solution'><summary>Решение на Python</summary><div class="code"><div class="code-tools"><span>Python</span>
-      <button class="copy" type="button" hidden>Копировать код</button></div>
-      <pre><code>a, k, m = map(int, input().split())
-print(pow(a, k, m))</code></pre></div></details>
+      <details class="solution"><summary>Подсказка и визуализатор</summary>
+        <p>В лаборатории показатель 13 раскладывается на 8 + 4 + 1. Третий параметр pow позволяет вычислять остаток сразу. <a href="#lab">К визуализатору ↑</a></p>
+      </details>
     </article></section>
       <section id="check"><h2 class="stage"><span aria-hidden="true">05</span>Самопроверка</h2><form class="quiz" data-correct="2">
       <fieldset><legend>Когда число 6 обратимо по модулю m?</legend><label><input type="radio" name="answer" value="0"><span>При m = 9</span></label><label><input type="radio" name="answer" value="1"><span>При m = 10</span></label><label><input type="radio" name="answer" value="2"><span>При m = 11</span></label></fieldset>

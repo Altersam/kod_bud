@@ -33,11 +33,19 @@
         <noscript><p>Для интерактивного опыта включите JavaScript.</p></noscript>
       </section>
       <section id="practice"><h2 class="stage"><span aria-hidden="true">03</span>Тренажёры кода</h2>
-      <p>Вставьте свой код в редактор и запустите его с данными из условия. Готовое решение можно раскрыть и скопировать. При первом запуске редактор загружает Python.</p>
-      <article class='task'><h3>Проверка алгоритма и маркера соли</h3><p>Вывести BETTER, если алгоритм отличен от MD5 и SHA1 и соль непустая и отлична от NONE. Иначе вывести WEAK.</p><details class="python-workspace" data-examples="[]" hidden>
+      <p>Под каждым условием приведён полный ответ. Скопируйте код или откройте редактор, чтобы запустить его с данными из условия.</p>
+      <article class='task'><h3>Проверка алгоритма и маркера соли</h3><p><a href="https://platforma-fa.ru/user/course/1460/20106/100873">Тренажер кода на платформе ↗</a></p><p>Вывести BETTER, если алгоритм отличен от MD5 и SHA1 и соль непустая и отлична от NONE. Иначе вывести WEAK.</p><h4>Ответ на Python</h4><div class="code"><div class="code-tools"><span>Python</span>
+      <button class="copy" type="button" hidden>Копировать код</button></div>
+      <pre><code>algorithm = input()
+salt = input()
+acceptable = algorithm not in {&quot;MD5&quot;, &quot;SHA1&quot;} and salt not in {&quot;&quot;, &quot;NONE&quot;}
+print(&quot;BETTER&quot; if acceptable else &quot;WEAK&quot;)</code></pre></div><details class="python-workspace" data-examples="[]" hidden>
       <summary>Открыть редактор Python</summary>
       <div class="workspace-inputs">
-        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false"></textarea></label>
+        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false">algorithm = input()
+salt = input()
+acceptable = algorithm not in {&quot;MD5&quot;, &quot;SHA1&quot;} and salt not in {&quot;&quot;, &quot;NONE&quot;}
+print(&quot;BETTER&quot; if acceptable else &quot;WEAK&quot;)</textarea></label>
         <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false"></textarea></label>
       </div>
       <div class="workspace-actions">
@@ -47,24 +55,23 @@
         <button type="button" class="python-stop" hidden>Остановить</button>
       </div>
       <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
-    </details><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
-      <button class="copy" type="button" hidden>Копировать код</button></div>
-      <pre><code>algorithm = input()
-salt = input()
-acceptable = algorithm not in {&quot;MD5&quot;, &quot;SHA1&quot;} and salt not in {&quot;&quot;, &quot;NONE&quot;}
-print(&quot;BETTER&quot; if acceptable else &quot;WEAK&quot;)</code></pre></div></details></article><article class='task'><h3>Запланируйте обновление параметров</h3><p>В существующей записи Argon2id параметры устарели. В какой момент можно пересоздать запись и какие тесты подтверждают правильность перехода?</p><details class='solution'><summary>Показать решение</summary><p>После успешной проверки введённого пароля библиотека может пересоздать запись с новой солью и параметрами. Проверьте, что верный пароль входит до и после обновления, неверный отклоняется, а неуспешная попытка не переписывает запись.</p></details></article></section>
+    </details></article><article class='task'><h3>Запланируйте обновление параметров</h3><p>В существующей записи Argon2id параметры устарели. В какой момент можно пересоздать запись и какие тесты подтверждают правильность перехода?</p><h4>Ответ</h4><p>После успешной проверки введённого пароля библиотека может пересоздать запись с новой солью и параметрами. Проверьте, что верный пароль входит до и после обновления, неверный отклоняется, а неуспешная попытка не переписывает запись.</p></article></section>
       <section id="independent"><h2 class="stage"><span aria-hidden="true">04</span>Самостоятельная работа</h2>
-        <p>Допишите заготовку и проверьте себя на примерах. Если застряли, откройте подсказку и сравните шаги с визуализатором.</p>
+        <p>Решения приведены целиком. В редакторе можно проверить вывод на примерах, а пояснения связывают код с визуализатором.</p>
         <article class="task"><h3>План обновления записи</h3><p>Считайте имя алгоритма и целую версию профиля с одной строки. Для argon2id и версии не ниже 2 выведите KEEP, иначе REHASH. Сравнение имени без учёта регистра.</p>
       <div class="table-scroll"><table><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody><tr><td><pre>Argon2id 2</pre></td><td><pre>KEEP</pre></td></tr><tr><td><pre>argon2id 1</pre></td><td><pre>REHASH</pre></td></tr><tr><td><pre>sha256 3</pre></td><td><pre>REHASH</pre></td></tr></tbody></table></div>
-      <details class="solution"><summary>Подсказка и визуализатор</summary>
-        <p>Сравните старый профиль Argon2id с текущим. Программа принимает решение о миграции после успешно проверенного входа. <a href="#lab">К визуализатору ↑</a></p>
-      </details>
+      <h4>Ответ на Python</h4>
+      <div class="code"><div class="code-tools"><span>Python</span>
+      <button class="copy" type="button" hidden>Копировать код</button></div>
+      <pre><code>algorithm, version = input().split()
+current = algorithm.lower() == &quot;argon2id&quot; and int(version) &gt;= 2
+print(&quot;KEEP&quot; if current else &quot;REHASH&quot;)</code></pre></div>
       <details class="python-workspace" data-examples="[[&quot;Argon2id 2&quot;, &quot;KEEP&quot;], [&quot;argon2id 1&quot;, &quot;REHASH&quot;], [&quot;sha256 3&quot;, &quot;REHASH&quot;]]" hidden>
       <summary>Открыть редактор Python</summary>
       <div class="workspace-inputs">
         <label>Код Python<textarea class="python-source" rows="8" spellcheck="false">algorithm, version = input().split()
-# Допишите решение здесь</textarea></label>
+current = algorithm.lower() == &quot;argon2id&quot; and int(version) &gt;= 2
+print(&quot;KEEP&quot; if current else &quot;REHASH&quot;)</textarea></label>
         <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false">Argon2id 2</textarea></label>
       </div>
       <div class="workspace-actions">
@@ -75,18 +82,12 @@ print(&quot;BETTER&quot; if acceptable else &quot;WEAK&quot;)</code></pre></div>
       </div>
       <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
     </details>
-      <details class='solution'><summary>Заготовка для копирования</summary><div class="code"><div class="code-tools"><span>Python</span>
-      <button class="copy" type="button" hidden>Копировать код</button></div>
-      <pre><code>algorithm, version = input().split()
-# Допишите решение здесь</code></pre></div></details>
-      <details class='solution'><summary>Решение на Python</summary><div class="code"><div class="code-tools"><span>Python</span>
-      <button class="copy" type="button" hidden>Копировать код</button></div>
-      <pre><code>algorithm, version = input().split()
-current = algorithm.lower() == &quot;argon2id&quot; and int(version) &gt;= 2
-print(&quot;KEEP&quot; if current else &quot;REHASH&quot;)</code></pre></div></details>
+      <details class="solution"><summary>Подсказка и визуализатор</summary>
+        <p>Сравните старый профиль Argon2id с текущим. Программа принимает решение о миграции после успешно проверенного входа. <a href="#lab">К визуализатору ↑</a></p>
+      </details>
     </article><article class='task'><h3>Задание для самостоятельной работы</h3><ol>
 <li>Что лежит в основе классической словарной атаки на пароли?</li>
-</ol><details class='solution'><summary>Показать решение</summary><p>Использование заранее подготовленного списка распространённых паролей</p></details></article></section>
+</ol><h4>Ответ</h4><p>Использование заранее подготовленного списка распространённых паролей</p></article></section>
       <section id="check"><h2 class="stage"><span aria-hidden="true">05</span>Самопроверка</h2><form class="quiz" data-correct="2">
       <fieldset><legend>В записи указано SHA-256 и есть соль. Что проверить в первую очередь?</legend><label><input type="radio" name="answer" value="0"><span>Длину логина</span></label><label><input type="radio" name="answer" value="1"><span>Цвет индикатора GOOD</span></label><label><input type="radio" name="answer" value="2"><span>Используется ли специальная схема хранения паролей с настраиваемой стоимостью</span></label></fieldset>
       <button type="submit" hidden>Проверить</button>

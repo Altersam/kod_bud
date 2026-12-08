@@ -33,7 +33,7 @@
         <noscript><p>Для интерактивного опыта включите JavaScript.</p></noscript>
       </section>
       <section id="practice"><h2 class="stage"><span aria-hidden="true">03</span>Тренажёры кода</h2>
-      <p>Вставьте свой код в редактор и запустите его с данными из условия. Готовое решение можно раскрыть и скопировать. При первом запуске редактор загружает Python.</p>
+      <p>Под каждым условием приведён полный ответ. Скопируйте код или откройте редактор, чтобы запустить его с данными из условия.</p>
       <article class='task'><h3>Сводка по учебному журналу входа</h3><p>В первой строке задано число событий. Каждая следующая строка содержит учебный идентификатор пользователя и статус <code>OK</code> или <code>FAIL</code>, разделённые пробелом. Выведите в алфавитном порядке идентификаторы с тремя и более отказами, каждый на отдельной строке. Если таких записей нет, выведите <code>NONE</code>.</p>
 <p>Предскажите результат для приведённого журнала. Успешный вход не удаляет отказы из сводки за весь период. Журнал содержит только учебные идентификаторы и статусы.</p><p><strong>Пример ввода</strong></p>
 <pre><code class="language-text">6
@@ -46,10 +46,26 @@ user2 FAIL
 </code></pre>
 <p><strong>Пример вывода</strong></p>
 <pre><code class="language-text">user2
-</code></pre><details class="python-workspace" data-examples="[]" hidden>
+</code></pre><h4>Ответ на Python</h4><div class="code"><div class="code-tools"><span>Python</span>
+      <button class="copy" type="button" hidden>Копировать код</button></div>
+      <pre><code>failures = {}
+for _ in range(int(input())):
+    user, status = input().split()
+    if status == &quot;FAIL&quot;:
+        failures[user] = failures.get(user, 0) + 1
+
+flagged = sorted(user for user, count in failures.items() if count &gt;= 3)
+print(&quot;\n&quot;.join(flagged) if flagged else &quot;NONE&quot;)</code></pre></div><details class="python-workspace" data-examples="[]" hidden>
       <summary>Открыть редактор Python</summary>
       <div class="workspace-inputs">
-        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false"></textarea></label>
+        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false">failures = {}
+for _ in range(int(input())):
+    user, status = input().split()
+    if status == &quot;FAIL&quot;:
+        failures[user] = failures.get(user, 0) + 1
+
+flagged = sorted(user for user, count in failures.items() if count &gt;= 3)
+print(&quot;\n&quot;.join(flagged) if flagged else &quot;NONE&quot;)</textarea></label>
         <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false"></textarea></label>
       </div>
       <div class="workspace-actions">
@@ -59,30 +75,23 @@ user2 FAIL
         <button type="button" class="python-stop" hidden>Остановить</button>
       </div>
       <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
-    </details><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
-      <button class="copy" type="button" hidden>Копировать код</button></div>
-      <pre><code>failures = {}
-for _ in range(int(input())):
-    user, status = input().split()
-    if status == &quot;FAIL&quot;:
-        failures[user] = failures.get(user, 0) + 1
-
-flagged = sorted(user for user, count in failures.items() if count &gt;= 3)
-print(&quot;\n&quot;.join(flagged) if flagged else &quot;NONE&quot;)</code></pre></div></details></article></section>
+    </details></article></section>
       <section id="independent"><h2 class="stage"><span aria-hidden="true">04</span>Самостоятельная работа</h2>
-        <p>Допишите заготовку и проверьте себя на примерах. Если застряли, откройте подсказку и сравните шаги с визуализатором.</p>
+        <p>Решения приведены целиком. В редакторе можно проверить вывод на примерах, а пояснения связывают код с визуализатором.</p>
         <article class="task"><h3>Две заявки с одинаковым логином</h3><p>Считайте два учебных логина, каждый с новой строки. Выведите ACCEPT для разных логинов или DUPLICATE, если они совпадают с учётом регистра.</p>
       <div class="table-scroll"><table><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody><tr><td><pre>alice
 bob</pre></td><td><pre>ACCEPT</pre></td></tr><tr><td><pre>alice
 alice</pre></td><td><pre>DUPLICATE</pre></td></tr></tbody></table></div>
-      <details class="solution"><summary>Подсказка и визуализатор</summary>
-        <p>SQLite в лаборатории сохраняет две заявки с разными логинами. В приложении уникальность при параллельной записи обеспечивает ограничение UNIQUE в базе. <a href="#lab">К визуализатору ↑</a></p>
-      </details>
+      <h4>Ответ на Python</h4>
+      <div class="code"><div class="code-tools"><span>Python</span>
+      <button class="copy" type="button" hidden>Копировать код</button></div>
+      <pre><code>first, second = input(), input()
+print(&quot;ACCEPT&quot; if first != second else &quot;DUPLICATE&quot;)</code></pre></div>
       <details class="python-workspace" data-examples="[[&quot;alice\nbob&quot;, &quot;ACCEPT&quot;], [&quot;alice\nalice&quot;, &quot;DUPLICATE&quot;]]" hidden>
       <summary>Открыть редактор Python</summary>
       <div class="workspace-inputs">
         <label>Код Python<textarea class="python-source" rows="8" spellcheck="false">first, second = input(), input()
-# Допишите решение здесь</textarea></label>
+print(&quot;ACCEPT&quot; if first != second else &quot;DUPLICATE&quot;)</textarea></label>
         <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false">alice
 bob</textarea></label>
       </div>
@@ -94,14 +103,9 @@ bob</textarea></label>
       </div>
       <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
     </details>
-      <details class='solution'><summary>Заготовка для копирования</summary><div class="code"><div class="code-tools"><span>Python</span>
-      <button class="copy" type="button" hidden>Копировать код</button></div>
-      <pre><code>first, second = input(), input()
-# Допишите решение здесь</code></pre></div></details>
-      <details class='solution'><summary>Решение на Python</summary><div class="code"><div class="code-tools"><span>Python</span>
-      <button class="copy" type="button" hidden>Копировать код</button></div>
-      <pre><code>first, second = input(), input()
-print(&quot;ACCEPT&quot; if first != second else &quot;DUPLICATE&quot;)</code></pre></div></details>
+      <details class="solution"><summary>Подсказка и визуализатор</summary>
+        <p>SQLite в лаборатории сохраняет две заявки с разными логинами. В приложении уникальность при параллельной записи обеспечивает ограничение UNIQUE в базе. <a href="#lab">К визуализатору ↑</a></p>
+      </details>
     </article><article class="task case"><h3>Кейс о школьном портале</h3>
       <p>Портал на Python рассчитан на 500 пользователей. В проекте предложены SHA-256 с логином, одна соль для всех записей, общий JSON-файл и обмен между модулями без проверки целостности.</p>
       <ol><li>Опишите минимум четыре слабых места и их последствия.</li>

@@ -105,12 +105,12 @@ def python_code(code):
       <pre><code>{escape(code.strip())}</code></pre></div>'''
 
 
-def workspace(starter="", examples=()):
+def workspace(code, examples=()):
     data = escape(json.dumps(examples, ensure_ascii=False))
     return f'''<details class="python-workspace" data-examples="{data}" hidden>
       <summary>Открыть редактор Python</summary>
       <div class="workspace-inputs">
-        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false">{escape(starter)}</textarea></label>
+        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false">{escape(code)}</textarea></label>
         <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false">{escape(examples[0][0]) if examples else ""}</textarea></label>
       </div>
       <div class="workspace-actions">
@@ -125,7 +125,6 @@ def workspace(starter="", examples=()):
 
 def independent_task(number):
     title, prompt, explanation, setup, answer, examples = WORKS[number]
-    starter = setup + "\n# Допишите решение здесь"
     code = setup + "\n" + answer
     examples_html = "".join(
         f"<tr><td><pre>{escape(input_text)}</pre></td><td><pre>{escape(expected)}</pre></td></tr>"
@@ -133,16 +132,21 @@ def independent_task(number):
     )
     return f'''<article class="task"><h3>{escape(title)}</h3><p>{escape(prompt)}</p>
       <div class="table-scroll"><table><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>{examples_html}</tbody></table></div>
+      <h4>Ответ на Python</h4>
+      {python_code(code)}
+      {workspace(code, examples)}
       <details class="solution"><summary>Подсказка и визуализатор</summary>
         <p>{escape(explanation)} <a href="#lab">К визуализатору ↑</a></p>
       </details>
-      {workspace(starter, examples)}
-      {solution(python_code(starter), "Заготовка для копирования")}
-      {solution(python_code(code), "Решение на Python")}
     </article>'''
 
 
-def task(title, body):
+def task(title, body, source_title=None):
+    source = re.search(r"\[([^\]\n]+)\]\((https://platforma-fa\.ru/[^)]+)\)", body)
+    link = ""
+    if source:
+        label = source_title + " на платформе" if source_title else source[1]
+        link = f'<p><a href="{escape(source[2])}">{escape(label)} ↗</a></p>'
     body = remove_platform_links(body)
     before, after = body.split("```python", 1)
     code, examples = after.split("```", 1)
@@ -152,7 +156,8 @@ def task(title, body):
             r"(?m)^\|\s*(`[^`\n]+`(?:\s*(?:→|и)\s*`[^`\n]+`)*)\s*\|\s*`([^`\n]+)`\s*\|$", examples
         )
     ]
-    return f"<article class='task'><h3>{escape(title)}</h3>{md(before)}{md(examples)}{workspace(examples=checks)}{solution(python_code(code))}</article>"
+    code = code.strip()
+    return f"<article class='task'><h3>{escape(title)}</h3>{link}{md(before)}{md(examples)}<h4>Ответ на Python</h4>{python_code(code)}{workspace(code, checks)}</article>"
 
 
 def split_lesson(body):
@@ -161,7 +166,7 @@ def split_lesson(body):
 
 
 def exercise(title, prompt, answer):
-    return f"<article class='task'><h3>{title}</h3>{md(prompt)}{solution(md(answer))}</article>"
+    return f"<article class='task'><h3>{escape(title)}</h3>{md(prompt)}<h4>Ответ</h4>{md(answer)}</article>"
 
 
 def quiz(question, options, correct, explanation):
@@ -299,7 +304,7 @@ def load_tasks(parts):
         code_parts = [(source_title, body) for source_title, body in parts[number] if "```python" in body]
         for title, (source_title, body) in zip(titles, code_parts, strict=True):
             target = individual if "самостоятельной работы" in source_title else exercises
-            target[number].append(task(title, re.split(r"\n\*\*Проверка пример", body)[0]))
+            target[number].append(task(title, re.split(r"\n\*\*Проверка пример", body)[0], source_title))
     for number, items in parts.items():
         for source_title, body in items:
             if "самостоятельной работы" in source_title and "```python" not in body:
@@ -627,10 +632,10 @@ def lesson_page(number, theory, tasks, individual, question_sets):
         <noscript><p>Для интерактивного опыта включите JavaScript.</p></noscript>
       </section>
       <section id="practice">{stage(3, "Тренажёры кода")}
-      <p>Вставьте свой код в редактор и запустите его с данными из условия. Готовое решение можно раскрыть и скопировать. При первом запуске редактор загружает Python.</p>
+      <p>Под каждым условием приведён полный ответ. Скопируйте код или откройте редактор, чтобы запустить его с данными из условия.</p>
       {"".join(tasks)}</section>
       <section id="independent">{stage(4, "Самостоятельная работа")}
-        <p>Допишите заготовку и проверьте себя на примерах. Если застряли, откройте подсказку и сравните шаги с визуализатором.</p>
+        <p>Решения приведены целиком. В редакторе можно проверить вывод на примерах, а пояснения связывают код с визуализатором.</p>
         {"".join(individual)}</section>
       <section id="check">{stage(5, "Самопроверка")}{quiz(*CHECKS[number])}{"".join(question_sets)}</section>
       {control}

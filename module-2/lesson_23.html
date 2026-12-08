@@ -38,27 +38,15 @@
         <noscript><p>Для интерактивного опыта включите JavaScript.</p></noscript>
       </section>
       <section id="practice"><h2 class="stage"><span aria-hidden="true">03</span>Тренажёры кода</h2>
-      <p>Вставьте свой код в редактор и запустите его с данными из условия. Готовое решение можно раскрыть и скопировать. При первом запуске редактор загружает Python.</p>
-      <article class='task'><h3>Распознавание имени механизма</h3><p>Распознать точное название HMAC и вывести PROTECTED, иначе WEAK.</p><details class="python-workspace" data-examples="[]" hidden>
-      <summary>Открыть редактор Python</summary>
-      <div class="workspace-inputs">
-        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false"></textarea></label>
-        <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false"></textarea></label>
-      </div>
-      <div class="workspace-actions">
-        <button type="button" class="python-run">Запустить</button>
-
-        <button type="button" class="python-copy">Копировать код редактора</button>
-        <button type="button" class="python-stop" hidden>Остановить</button>
-      </div>
-      <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
-    </details><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
+      <p>Под каждым условием приведён полный ответ. Скопируйте код или откройте редактор, чтобы запустить его с данными из условия.</p>
+      <article class='task'><h3>Распознавание имени механизма</h3><p><a href="https://platforma-fa.ru/user/course/1460/20102/100865">Тренажер кода 1 на платформе ↗</a></p><p>Распознать точное название HMAC и вывести PROTECTED, иначе WEAK.</p><h4>Ответ на Python</h4><div class="code"><div class="code-tools"><span>Python</span>
       <button class="copy" type="button" hidden>Копировать код</button></div>
       <pre><code>method = input()
-print(&quot;PROTECTED&quot; if method == &quot;HMAC&quot; else &quot;WEAK&quot;)</code></pre></div></details></article><article class='task'><h3>Подсчёт статусов BAD</h3><p>Среди n пар «сообщение статус» подсчитать сообщения со статусом BAD.</p><details class="python-workspace" data-examples="[]" hidden>
+print(&quot;PROTECTED&quot; if method == &quot;HMAC&quot; else &quot;WEAK&quot;)</code></pre></div><details class="python-workspace" data-examples="[]" hidden>
       <summary>Открыть редактор Python</summary>
       <div class="workspace-inputs">
-        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false"></textarea></label>
+        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false">method = input()
+print(&quot;PROTECTED&quot; if method == &quot;HMAC&quot; else &quot;WEAK&quot;)</textarea></label>
         <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false"></textarea></label>
       </div>
       <div class="workspace-actions">
@@ -68,13 +56,30 @@ print(&quot;PROTECTED&quot; if method == &quot;HMAC&quot; else &quot;WEAK&quot;)
         <button type="button" class="python-stop" hidden>Остановить</button>
       </div>
       <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
-    </details><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
+    </details></article><article class='task'><h3>Подсчёт статусов BAD</h3><p><a href="https://platforma-fa.ru/user/course/1460/20102/100866">Тренажер кода 2 на платформе ↗</a></p><p>Среди n пар «сообщение статус» подсчитать сообщения со статусом BAD.</p><h4>Ответ на Python</h4><div class="code"><div class="code-tools"><span>Python</span>
       <button class="copy" type="button" hidden>Копировать код</button></div>
       <pre><code>total = 0
 for _ in range(int(input())):
     message, status = input().split()
     total += status == &quot;BAD&quot;
-print(total)</code></pre></div></details></article><article class='task'><h3>Контрольная сумма события</h3><p>После числа записей идут пары «имя события и целая контрольная сумма». Для каждой записи сложите коды символов имени и возьмите остаток по модулю 256. При совпадении выведите <code>OK</code>, иначе <code>TAMPERED</code>. Эта учебная сумма позволяет проверить вычисление, но любой участник может пересчитать её после изменения записи.</p><p><strong>Ввод</strong></p>
+print(total)</code></pre></div><details class="python-workspace" data-examples="[]" hidden>
+      <summary>Открыть редактор Python</summary>
+      <div class="workspace-inputs">
+        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false">total = 0
+for _ in range(int(input())):
+    message, status = input().split()
+    total += status == &quot;BAD&quot;
+print(total)</textarea></label>
+        <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false"></textarea></label>
+      </div>
+      <div class="workspace-actions">
+        <button type="button" class="python-run">Запустить</button>
+
+        <button type="button" class="python-copy">Копировать код редактора</button>
+        <button type="button" class="python-stop" hidden>Остановить</button>
+      </div>
+      <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
+    </details></article><article class='task'><h3>Контрольная сумма события</h3><p><a href="https://platforma-fa.ru/user/course/1460/20102/105929">Практическая презентация, слайды 10–11 ↗</a></p><p>После числа записей идут пары «имя события и целая контрольная сумма». Для каждой записи сложите коды символов имени и возьмите остаток по модулю 256. При совпадении выведите <code>OK</code>, иначе <code>TAMPERED</code>. Эта учебная сумма позволяет проверить вычисление, но любой участник может пересчитать её после изменения записи.</p><p><strong>Ввод</strong></p>
 <pre><code class="language-text">3
 login 527
 logout 100
@@ -84,29 +89,18 @@ logout 154
 <pre><code class="language-text">TAMPERED
 TAMPERED
 OK
-</code></pre><details class="python-workspace" data-examples="[]" hidden>
-      <summary>Открыть редактор Python</summary>
-      <div class="workspace-inputs">
-        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false"></textarea></label>
-        <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false"></textarea></label>
-      </div>
-      <div class="workspace-actions">
-        <button type="button" class="python-run">Запустить</button>
-
-        <button type="button" class="python-copy">Копировать код редактора</button>
-        <button type="button" class="python-stop" hidden>Остановить</button>
-      </div>
-      <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
-    </details><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
+</code></pre><h4>Ответ на Python</h4><div class="code"><div class="code-tools"><span>Python</span>
       <button class="copy" type="button" hidden>Копировать код</button></div>
       <pre><code>for _ in range(int(input())):
     event, received = input().split()
     expected = sum(ord(char) for char in event) % 256
-    print(&quot;OK&quot; if expected == int(received) else &quot;TAMPERED&quot;)</code></pre></div></details></article><article class='task'><h3>Проверьте тег библиотекой</h3><p>Вычислите тег для сообщения <code>b'event=login'</code> через <code>hmac.digest</code> и проверьте тег для исходного и изменённого тела через <code>hmac.compare_digest</code>.</p>
-<p>Ожидаемый вывод — <code>True</code>, затем <code>False</code>.</p><details class="python-workspace" data-examples="[]" hidden>
+    print(&quot;OK&quot; if expected == int(received) else &quot;TAMPERED&quot;)</code></pre></div><details class="python-workspace" data-examples="[]" hidden>
       <summary>Открыть редактор Python</summary>
       <div class="workspace-inputs">
-        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false"></textarea></label>
+        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false">for _ in range(int(input())):
+    event, received = input().split()
+    expected = sum(ord(char) for char in event) % 256
+    print(&quot;OK&quot; if expected == int(received) else &quot;TAMPERED&quot;)</textarea></label>
         <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false"></textarea></label>
       </div>
       <div class="workspace-actions">
@@ -116,7 +110,8 @@ OK
         <button type="button" class="python-stop" hidden>Остановить</button>
       </div>
       <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
-    </details><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
+    </details></article><article class='task'><h3>Проверьте тег библиотекой</h3><p>Вычислите тег для сообщения <code>b'event=login'</code> через <code>hmac.digest</code> и проверьте тег для исходного и изменённого тела через <code>hmac.compare_digest</code>.</p>
+<p>Ожидаемый вывод — <code>True</code>, затем <code>False</code>.</p><h4>Ответ на Python</h4><div class="code"><div class="code-tools"><span>Python</span>
       <button class="copy" type="button" hidden>Копировать код</button></div>
       <pre><code>import hmac
 import secrets
@@ -127,23 +122,53 @@ tag = hmac.digest(key, message, &quot;sha256&quot;)
 
 for body in (message, b&quot;event=logout&quot;):
     expected = hmac.digest(key, body, &quot;sha256&quot;)
-    print(hmac.compare_digest(expected, tag))</code></pre></div></details></article></section>
+    print(hmac.compare_digest(expected, tag))</code></pre></div><details class="python-workspace" data-examples="[]" hidden>
+      <summary>Открыть редактор Python</summary>
+      <div class="workspace-inputs">
+        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false">import hmac
+import secrets
+
+key = secrets.token_bytes(32)
+message = b&quot;event=login&quot;
+tag = hmac.digest(key, message, &quot;sha256&quot;)
+
+for body in (message, b&quot;event=logout&quot;):
+    expected = hmac.digest(key, body, &quot;sha256&quot;)
+    print(hmac.compare_digest(expected, tag))</textarea></label>
+        <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false"></textarea></label>
+      </div>
+      <div class="workspace-actions">
+        <button type="button" class="python-run">Запустить</button>
+
+        <button type="button" class="python-copy">Копировать код редактора</button>
+        <button type="button" class="python-stop" hidden>Остановить</button>
+      </div>
+      <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
+    </details></article></section>
       <section id="independent"><h2 class="stage"><span aria-hidden="true">04</span>Самостоятельная работа</h2>
-        <p>Допишите заготовку и проверьте себя на примерах. Если застряли, откройте подсказку и сравните шаги с визуализатором.</p>
+        <p>Решения приведены целиком. В редакторе можно проверить вывод на примерах, а пояснения связывают код с визуализатором.</p>
         <article class="task"><h3>Проверка HMAC на двух сообщениях</h3><p>Считайте две строки UTF-8. Вычислите HMAC-SHA256 первой строки с учебным ключом demo-key, затем пересчитайте тег для второй. Выведите OK при совпадении тегов, иначе FAIL.</p>
       <div class="table-scroll"><table><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody><tr><td><pre>score=10
 score=10</pre></td><td><pre>OK</pre></td></tr><tr><td><pre>score=10
 score=11</pre></td><td><pre>FAIL</pre></td></tr></tbody></table></div>
-      <details class="solution"><summary>Подсказка и визуализатор</summary>
-        <p>Переключите на схеме score=10 и score=11. В программе сравниваются полные теги через compare_digest. <a href="#lab">К визуализатору ↑</a></p>
-      </details>
+      <h4>Ответ на Python</h4>
+      <div class="code"><div class="code-tools"><span>Python</span>
+      <button class="copy" type="button" hidden>Копировать код</button></div>
+      <pre><code>import hmac
+key = b&quot;demo-key&quot;
+sent, received = input().encode(), input().encode()
+expected = hmac.digest(key, sent, &quot;sha256&quot;)
+actual = hmac.digest(key, received, &quot;sha256&quot;)
+print(&quot;OK&quot; if hmac.compare_digest(expected, actual) else &quot;FAIL&quot;)</code></pre></div>
       <details class="python-workspace" data-examples="[[&quot;score=10\nscore=10&quot;, &quot;OK&quot;], [&quot;score=10\nscore=11&quot;, &quot;FAIL&quot;]]" hidden>
       <summary>Открыть редактор Python</summary>
       <div class="workspace-inputs">
         <label>Код Python<textarea class="python-source" rows="8" spellcheck="false">import hmac
 key = b&quot;demo-key&quot;
 sent, received = input().encode(), input().encode()
-# Допишите решение здесь</textarea></label>
+expected = hmac.digest(key, sent, &quot;sha256&quot;)
+actual = hmac.digest(key, received, &quot;sha256&quot;)
+print(&quot;OK&quot; if hmac.compare_digest(expected, actual) else &quot;FAIL&quot;)</textarea></label>
         <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false">score=10
 score=10</textarea></label>
       </div>
@@ -155,20 +180,9 @@ score=10</textarea></label>
       </div>
       <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
     </details>
-      <details class='solution'><summary>Заготовка для копирования</summary><div class="code"><div class="code-tools"><span>Python</span>
-      <button class="copy" type="button" hidden>Копировать код</button></div>
-      <pre><code>import hmac
-key = b&quot;demo-key&quot;
-sent, received = input().encode(), input().encode()
-# Допишите решение здесь</code></pre></div></details>
-      <details class='solution'><summary>Решение на Python</summary><div class="code"><div class="code-tools"><span>Python</span>
-      <button class="copy" type="button" hidden>Копировать код</button></div>
-      <pre><code>import hmac
-key = b&quot;demo-key&quot;
-sent, received = input().encode(), input().encode()
-expected = hmac.digest(key, sent, &quot;sha256&quot;)
-actual = hmac.digest(key, received, &quot;sha256&quot;)
-print(&quot;OK&quot; if hmac.compare_digest(expected, actual) else &quot;FAIL&quot;)</code></pre></div></details>
+      <details class="solution"><summary>Подсказка и визуализатор</summary>
+        <p>Переключите на схеме score=10 и score=11. В программе сравниваются полные теги через compare_digest. <a href="#lab">К визуализатору ↑</a></p>
+      </details>
     </article></section>
       <section id="check"><h2 class="stage"><span aria-hidden="true">05</span>Самопроверка</h2><form class="quiz" data-correct="1">
       <fieldset><legend>Каким свойством обладает сообщение с корректным HMAC в открытом канале?</legend><label><input type="radio" name="answer" value="0"><span>Текст становится нечитаемым</span></label><label><input type="radio" name="answer" value="1"><span>Получатель может проверить целостность и знание общего секрета</span></label><label><input type="radio" name="answer" value="2"><span>Устанавливается личность каждого владельца ключа</span></label></fieldset>

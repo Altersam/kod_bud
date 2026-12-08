@@ -41,8 +41,8 @@
         <noscript><p>Для интерактивного опыта включите JavaScript.</p></noscript>
       </section>
       <section id="practice"><h2 class="stage"><span aria-hidden="true">03</span>Тренажёры кода</h2>
-      <p>Вставьте свой код в редактор и запустите его с данными из условия. Готовое решение можно раскрыть и скопировать. При первом запуске редактор загружает Python.</p>
-      <article class='task'><h3>Шифрование числа в учебной модели RSA</h3><p>Считать сообщение <code>m</code>, открытую экспоненту <code>e</code> и модуль <code>n</code>, где <code>0 ≤ m &lt; n</code>, <code>e &gt; 0</code>, <code>n &gt; 1</code>. Вычислить <code>c = mᵉ mod n</code> через <code>pow(m, e, n)</code> и вывести шифртекст одним числом.</p><p><strong>Примеры для проверки</strong></p>
+      <p>Под каждым условием приведён полный ответ. Скопируйте код или откройте редактор, чтобы запустить его с данными из условия.</p>
+      <article class='task'><h3>Шифрование числа в учебной модели RSA</h3><p><a href="https://platforma-fa.ru/user/course/1460/20095/100858">Тренажер кода 1 на платформе ↗</a></p><p>Считать сообщение <code>m</code>, открытую экспоненту <code>e</code> и модуль <code>n</code>, где <code>0 ≤ m &lt; n</code>, <code>e &gt; 0</code>, <code>n &gt; 1</code>. Вычислить <code>c = mᵉ mod n</code> через <code>pow(m, e, n)</code> и вывести шифртекст одним числом.</p><p><strong>Примеры для проверки</strong></p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Таблица учебного материала"><table>
 <thead>
 <tr>
@@ -64,10 +64,20 @@
 <td><code>14</code></td>
 </tr>
 </tbody>
-</table></div><details class="python-workspace" data-examples="[[&quot;7\n3\n33&quot;, &quot;13&quot;], [&quot;0\n3\n33&quot;, &quot;0&quot;], [&quot;9\n3\n55&quot;, &quot;14&quot;]]" hidden>
+</table></div><h4>Ответ на Python</h4><div class="code"><div class="code-tools"><span>Python</span>
+      <button class="copy" type="button" hidden>Копировать код</button></div>
+      <pre><code>m = int(input())
+e = int(input())
+n = int(input())
+c = pow(m, e, n)
+print(c)</code></pre></div><details class="python-workspace" data-examples="[[&quot;7\n3\n33&quot;, &quot;13&quot;], [&quot;0\n3\n33&quot;, &quot;0&quot;], [&quot;9\n3\n55&quot;, &quot;14&quot;]]" hidden>
       <summary>Открыть редактор Python</summary>
       <div class="workspace-inputs">
-        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false"></textarea></label>
+        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false">m = int(input())
+e = int(input())
+n = int(input())
+c = pow(m, e, n)
+print(c)</textarea></label>
         <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false">7
 3
 33</textarea></label>
@@ -79,13 +89,7 @@
         <button type="button" class="python-stop" hidden>Остановить</button>
       </div>
       <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
-    </details><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
-      <button class="copy" type="button" hidden>Копировать код</button></div>
-      <pre><code>m = int(input())
-e = int(input())
-n = int(input())
-c = pow(m, e, n)
-print(c)</code></pre></div></details></article><article class='task'><h3>Расшифрование числа в учебной модели RSA</h3><p>Считать шифртекст <code>c</code>, закрытый показатель <code>d</code> и модуль <code>n</code>. Условия ввода: <code>0 ≤ c &lt; n</code>, <code>d &gt; 0</code>, <code>n &gt; 1</code>. Вывести число <code>m = cᵈ mod n</code>, используя <code>pow(c, d, n)</code>.</p><p><strong>Примеры для проверки</strong></p>
+    </details></article><article class='task'><h3>Расшифрование числа в учебной модели RSA</h3><p><a href="https://platforma-fa.ru/user/course/1460/20095/100859">Тренажер кода 2 на платформе ↗</a></p><p>Считать шифртекст <code>c</code>, закрытый показатель <code>d</code> и модуль <code>n</code>. Условия ввода: <code>0 ≤ c &lt; n</code>, <code>d &gt; 0</code>, <code>n &gt; 1</code>. Вывести число <code>m = cᵈ mod n</code>, используя <code>pow(c, d, n)</code>.</p><p><strong>Примеры для проверки</strong></p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Таблица учебного материала"><table>
 <thead>
 <tr>
@@ -107,10 +111,20 @@ print(c)</code></pre></div></details></article><article class='task'><h3>Рас�
 <td><code>1</code></td>
 </tr>
 </tbody>
-</table></div><details class="python-workspace" data-examples="[[&quot;13\n7\n33&quot;, &quot;7&quot;], [&quot;0\n7\n33&quot;, &quot;0&quot;], [&quot;1\n7\n33&quot;, &quot;1&quot;]]" hidden>
+</table></div><h4>Ответ на Python</h4><div class="code"><div class="code-tools"><span>Python</span>
+      <button class="copy" type="button" hidden>Копировать код</button></div>
+      <pre><code>c = int(input())
+d = int(input())
+n = int(input())
+m = pow(c, d, n)
+print(m)</code></pre></div><details class="python-workspace" data-examples="[[&quot;13\n7\n33&quot;, &quot;7&quot;], [&quot;0\n7\n33&quot;, &quot;0&quot;], [&quot;1\n7\n33&quot;, &quot;1&quot;]]" hidden>
       <summary>Открыть редактор Python</summary>
       <div class="workspace-inputs">
-        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false"></textarea></label>
+        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false">c = int(input())
+d = int(input())
+n = int(input())
+m = pow(c, d, n)
+print(m)</textarea></label>
         <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false">13
 7
 33</textarea></label>
@@ -122,13 +136,7 @@ print(c)</code></pre></div></details></article><article class='task'><h3>Рас�
         <button type="button" class="python-stop" hidden>Остановить</button>
       </div>
       <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
-    </details><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
-      <button class="copy" type="button" hidden>Копировать код</button></div>
-      <pre><code>c = int(input())
-d = int(input())
-n = int(input())
-m = pow(c, d, n)
-print(m)</code></pre></div></details></article><article class='task'><h3>Допустимая открытая экспонента</h3><p>Считать целые <code>e</code> и <code>phi</code>, где <code>phi &gt; 1</code>. По принятому в упражнении правилу вывести <code>VALID</code>, если одновременно выполнены <code>1 &lt; e &lt; phi</code> и <code>gcd(e, phi) = 1</code>. В остальных случаях вывести <code>INVALID</code>.</p><p><strong>Примеры для проверки</strong></p>
+    </details></article><article class='task'><h3>Допустимая открытая экспонента</h3><p><a href="https://platforma-fa.ru/user/course/1460/20095/100860">Тренажер кода 3 на платформе ↗</a></p><p>Считать целые <code>e</code> и <code>phi</code>, где <code>phi &gt; 1</code>. По принятому в упражнении правилу вывести <code>VALID</code>, если одновременно выполнены <code>1 &lt; e &lt; phi</code> и <code>gcd(e, phi) = 1</code>. В остальных случаях вывести <code>INVALID</code>.</p><p><strong>Примеры для проверки</strong></p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Таблица учебного материала"><table>
 <thead>
 <tr>
@@ -154,10 +162,24 @@ print(m)</code></pre></div></details></article><article class='task'><h3>Доп�
 <td><code>INVALID</code></td>
 </tr>
 </tbody>
-</table></div><details class="python-workspace" data-examples="[[&quot;3\n40&quot;, &quot;VALID&quot;], [&quot;1\n40&quot;, &quot;INVALID&quot;], [&quot;8\n40&quot;, &quot;INVALID&quot;], [&quot;41\n40&quot;, &quot;INVALID&quot;]]" hidden>
+</table></div><h4>Ответ на Python</h4><div class="code"><div class="code-tools"><span>Python</span>
+      <button class="copy" type="button" hidden>Копировать код</button></div>
+      <pre><code>e = int(input())
+phi = int(input())
+x, y = e, phi
+while y:
+    x, y = y, x % y
+valid = 1 &lt; e &lt; phi and x == 1
+print(&quot;VALID&quot; if valid else &quot;INVALID&quot;)</code></pre></div><details class="python-workspace" data-examples="[[&quot;3\n40&quot;, &quot;VALID&quot;], [&quot;1\n40&quot;, &quot;INVALID&quot;], [&quot;8\n40&quot;, &quot;INVALID&quot;], [&quot;41\n40&quot;, &quot;INVALID&quot;]]" hidden>
       <summary>Открыть редактор Python</summary>
       <div class="workspace-inputs">
-        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false"></textarea></label>
+        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false">e = int(input())
+phi = int(input())
+x, y = e, phi
+while y:
+    x, y = y, x % y
+valid = 1 &lt; e &lt; phi and x == 1
+print(&quot;VALID&quot; if valid else &quot;INVALID&quot;)</textarea></label>
         <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false">3
 40</textarea></label>
       </div>
@@ -168,28 +190,7 @@ print(m)</code></pre></div></details></article><article class='task'><h3>Доп�
         <button type="button" class="python-stop" hidden>Остановить</button>
       </div>
       <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
-    </details><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
-      <button class="copy" type="button" hidden>Копировать код</button></div>
-      <pre><code>e = int(input())
-phi = int(input())
-x, y = e, phi
-while y:
-    x, y = y, x % y
-valid = 1 &lt; e &lt; phi and x == 1
-print(&quot;VALID&quot; if valid else &quot;INVALID&quot;)</code></pre></div></details></article><article class='task'><h3>Разбор с практических слайдов</h3><p>Реализуйте функцию получения параметров для различных простых p, q и допустимого e и функцию для прямого и обратного преобразования. Для p = 11, q = 13, e = 7, m = 9 ожидаются числа 48 и 9.</p><details class="python-workspace" data-examples="[]" hidden>
-      <summary>Открыть редактор Python</summary>
-      <div class="workspace-inputs">
-        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false"></textarea></label>
-        <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false"></textarea></label>
-      </div>
-      <div class="workspace-actions">
-        <button type="button" class="python-run">Запустить</button>
-
-        <button type="button" class="python-copy">Копировать код редактора</button>
-        <button type="button" class="python-stop" hidden>Остановить</button>
-      </div>
-      <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
-    </details><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
+    </details></article><article class='task'><h3>Разбор с практических слайдов</h3><p>Реализуйте функцию получения параметров для различных простых p, q и допустимого e и функцию для прямого и обратного преобразования. Для p = 11, q = 13, e = 7, m = 9 ожидаются числа 48 и 9.</p><h4>Ответ на Python</h4><div class="code"><div class="code-tools"><span>Python</span>
       <button class="copy" type="button" hidden>Копировать код</button></div>
       <pre><code>from math import gcd
 
@@ -210,19 +211,55 @@ def rsa_round_trip(p, q, e, message):
 
 assert rsa_parameters(11, 13, 7) == (143, 120, 103)
 assert rsa_parameters(11, 13, 6) is None
-assert rsa_round_trip(11, 13, 7, 9) == (48, 9)</code></pre></div></details></article><article class='task'><h3>Соберите учебную пару ключей</h3><p>Возьмите p = 11, q = 13, e = 7. Найдите n, φ(n), d, затем зашифруйте и расшифруйте целое сообщение 9.</p><details class='solution'><summary>Показать решение</summary><p>n = 143, φ(n) = 120, d = 103, поскольку 7 × 103 = 721. <code>pow(9, 7, 143)</code> даёт 48, а <code>pow(48, 103, 143)</code> возвращает 9.</p></details></article></section>
+assert rsa_round_trip(11, 13, 7, 9) == (48, 9)</code></pre></div><details class="python-workspace" data-examples="[]" hidden>
+      <summary>Открыть редактор Python</summary>
+      <div class="workspace-inputs">
+        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false">from math import gcd
+
+
+def rsa_parameters(p, q, e):
+    n = p * q
+    phi = (p - 1) * (q - 1)
+    if not (1 &lt; e &lt; phi and gcd(e, phi) == 1):
+        return None
+    return n, phi, pow(e, -1, phi)
+
+
+def rsa_round_trip(p, q, e, message):
+    n, _, d = rsa_parameters(p, q, e)
+    ciphertext = pow(message, e, n)
+    return ciphertext, pow(ciphertext, d, n)
+
+
+assert rsa_parameters(11, 13, 7) == (143, 120, 103)
+assert rsa_parameters(11, 13, 6) is None
+assert rsa_round_trip(11, 13, 7, 9) == (48, 9)</textarea></label>
+        <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false"></textarea></label>
+      </div>
+      <div class="workspace-actions">
+        <button type="button" class="python-run">Запустить</button>
+
+        <button type="button" class="python-copy">Копировать код редактора</button>
+        <button type="button" class="python-stop" hidden>Остановить</button>
+      </div>
+      <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
+    </details></article><article class='task'><h3>Соберите учебную пару ключей</h3><p>Возьмите p = 11, q = 13, e = 7. Найдите n, φ(n), d, затем зашифруйте и расшифруйте целое сообщение 9.</p><h4>Ответ</h4><p>n = 143, φ(n) = 120, d = 103, поскольку 7 × 103 = 721. <code>pow(9, 7, 143)</code> даёт 48, а <code>pow(48, 103, 143)</code> возвращает 9.</p></article></section>
       <section id="independent"><h2 class="stage"><span aria-hidden="true">04</span>Самостоятельная работа</h2>
-        <p>Допишите заготовку и проверьте себя на примерах. Если застряли, откройте подсказку и сравните шаги с визуализатором.</p>
+        <p>Решения приведены целиком. В редакторе можно проверить вывод на примерах, а пояснения связывают код с визуализатором.</p>
         <article class="task"><h3>Пара показателей RSA</h3><p>Считайте p, q, e. Известно, что p и q — разные простые числа, а e взаимно прост с φ(n). Выведите n и минимальный положительный закрытый показатель d через пробел.</p>
       <div class="table-scroll"><table><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody><tr><td><pre>5 11 3</pre></td><td><pre>55 27</pre></td></tr><tr><td><pre>7 13 5</pre></td><td><pre>91 29</pre></td></tr></tbody></table></div>
-      <details class="solution"><summary>Подсказка и визуализатор</summary>
-        <p>Сравните шаги с лабораторией: сначала вычисляем n и φ(n), затем находим обратный элемент e по модулю φ(n). <a href="#lab">К визуализатору ↑</a></p>
-      </details>
+      <h4>Ответ на Python</h4>
+      <div class="code"><div class="code-tools"><span>Python</span>
+      <button class="copy" type="button" hidden>Копировать код</button></div>
+      <pre><code>p, q, e = map(int, input().split())
+phi = (p - 1) * (q - 1)
+print(p * q, pow(e, -1, phi))</code></pre></div>
       <details class="python-workspace" data-examples="[[&quot;5 11 3&quot;, &quot;55 27&quot;], [&quot;7 13 5&quot;, &quot;91 29&quot;]]" hidden>
       <summary>Открыть редактор Python</summary>
       <div class="workspace-inputs">
         <label>Код Python<textarea class="python-source" rows="8" spellcheck="false">p, q, e = map(int, input().split())
-# Допишите решение здесь</textarea></label>
+phi = (p - 1) * (q - 1)
+print(p * q, pow(e, -1, phi))</textarea></label>
         <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false">5 11 3</textarea></label>
       </div>
       <div class="workspace-actions">
@@ -233,15 +270,9 @@ assert rsa_round_trip(11, 13, 7, 9) == (48, 9)</code></pre></div></details></art
       </div>
       <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
     </details>
-      <details class='solution'><summary>Заготовка для копирования</summary><div class="code"><div class="code-tools"><span>Python</span>
-      <button class="copy" type="button" hidden>Копировать код</button></div>
-      <pre><code>p, q, e = map(int, input().split())
-# Допишите решение здесь</code></pre></div></details>
-      <details class='solution'><summary>Решение на Python</summary><div class="code"><div class="code-tools"><span>Python</span>
-      <button class="copy" type="button" hidden>Копировать код</button></div>
-      <pre><code>p, q, e = map(int, input().split())
-phi = (p - 1) * (q - 1)
-print(p * q, pow(e, -1, phi))</code></pre></div></details>
+      <details class="solution"><summary>Подсказка и визуализатор</summary>
+        <p>Сравните шаги с лабораторией: сначала вычисляем n и φ(n), затем находим обратный элемент e по модулю φ(n). <a href="#lab">К визуализатору ↑</a></p>
+      </details>
     </article></section>
       <section id="check"><h2 class="stage"><span aria-hidden="true">05</span>Самопроверка</h2><form class="quiz" data-correct="2">
       <fieldset><legend>Какие два числа образуют открытый ключ учебного RSA?</legend><label><input type="radio" name="answer" value="0"><span>n и d</span></label><label><input type="radio" name="answer" value="1"><span>p и q</span></label><label><input type="radio" name="answer" value="2"><span>n и e</span></label></fieldset>

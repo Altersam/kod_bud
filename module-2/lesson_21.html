@@ -63,27 +63,15 @@
         <noscript><p>Для интерактивного опыта включите JavaScript.</p></noscript>
       </section>
       <section id="practice"><h2 class="stage"><span aria-hidden="true">03</span>Тренажёры кода</h2>
-      <p>Вставьте свой код в редактор и запустите его с данными из условия. Готовое решение можно раскрыть и скопировать. При первом запуске редактор загружает Python.</p>
-      <article class='task'><h3>Классификация режима AES</h3><p>Классифицировать режим с учётом регистра. Для ECB вывести WEAK, для GCM — SECURE, для остальных — CHECK.</p><details class="python-workspace" data-examples="[]" hidden>
-      <summary>Открыть редактор Python</summary>
-      <div class="workspace-inputs">
-        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false"></textarea></label>
-        <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false"></textarea></label>
-      </div>
-      <div class="workspace-actions">
-        <button type="button" class="python-run">Запустить</button>
-
-        <button type="button" class="python-copy">Копировать код редактора</button>
-        <button type="button" class="python-stop" hidden>Остановить</button>
-      </div>
-      <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
-    </details><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
+      <p>Под каждым условием приведён полный ответ. Скопируйте код или откройте редактор, чтобы запустить его с данными из условия.</p>
+      <article class='task'><h3>Классификация режима AES</h3><p><a href="https://platforma-fa.ru/user/course/1460/20098/107008">Тренажер кода 1 на платформе ↗</a></p><p>Классифицировать режим с учётом регистра. Для ECB вывести WEAK, для GCM — SECURE, для остальных — CHECK.</p><h4>Ответ на Python</h4><div class="code"><div class="code-tools"><span>Python</span>
       <button class="copy" type="button" hidden>Копировать код</button></div>
       <pre><code>mode = input()
-print({&quot;ECB&quot;: &quot;WEAK&quot;, &quot;GCM&quot;: &quot;SECURE&quot;}.get(mode, &quot;CHECK&quot;))</code></pre></div></details></article><article class='task'><h3>Сколько блоков покрывают данные?</h3><p>По длине сообщения в байтах найти количество 16-байтовых блоков, округлив вверх. Нулевой длине соответствует ноль блоков.</p><details class="python-workspace" data-examples="[]" hidden>
+print({&quot;ECB&quot;: &quot;WEAK&quot;, &quot;GCM&quot;: &quot;SECURE&quot;}.get(mode, &quot;CHECK&quot;))</code></pre></div><details class="python-workspace" data-examples="[]" hidden>
       <summary>Открыть редактор Python</summary>
       <div class="workspace-inputs">
-        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false"></textarea></label>
+        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false">mode = input()
+print({&quot;ECB&quot;: &quot;WEAK&quot;, &quot;GCM&quot;: &quot;SECURE&quot;}.get(mode, &quot;CHECK&quot;))</textarea></label>
         <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false"></textarea></label>
       </div>
       <div class="workspace-actions">
@@ -93,10 +81,24 @@ print({&quot;ECB&quot;: &quot;WEAK&quot;, &quot;GCM&quot;: &quot;SECURE&quot;}.g
         <button type="button" class="python-stop" hidden>Остановить</button>
       </div>
       <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
-    </details><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
+    </details></article><article class='task'><h3>Сколько блоков покрывают данные?</h3><p><a href="https://platforma-fa.ru/user/course/1460/20098/107009">Тренажер кода 2 на платформе ↗</a></p><p>По длине сообщения в байтах найти количество 16-байтовых блоков, округлив вверх. Нулевой длине соответствует ноль блоков.</p><h4>Ответ на Python</h4><div class="code"><div class="code-tools"><span>Python</span>
       <button class="copy" type="button" hidden>Копировать код</button></div>
       <pre><code>length = int(input())
-print((length + 15) // 16)</code></pre></div></details></article><article class='task'><h3>Режим и аутентификация для списка конфигураций</h3><p>Первая строка содержит число конфигураций. В следующих строках указаны режим и признак аутентификации. Выведите для каждой строки <code>BEST</code>, если указаны <code>GCM YES</code>, <code>WEAK</code> для любого <code>ECB</code> и <code>REVIEW</code> во всех остальных случаях.</p><p><strong>Ввод</strong></p>
+print((length + 15) // 16)</code></pre></div><details class="python-workspace" data-examples="[]" hidden>
+      <summary>Открыть редактор Python</summary>
+      <div class="workspace-inputs">
+        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false">length = int(input())
+print((length + 15) // 16)</textarea></label>
+        <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false"></textarea></label>
+      </div>
+      <div class="workspace-actions">
+        <button type="button" class="python-run">Запустить</button>
+
+        <button type="button" class="python-copy">Копировать код редактора</button>
+        <button type="button" class="python-stop" hidden>Остановить</button>
+      </div>
+      <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
+    </details></article><article class='task'><h3>Режим и аутентификация для списка конфигураций</h3><p><a href="https://platforma-fa.ru/user/course/1460/20098/105926">Практическая презентация, слайды 8–9 ↗</a></p><p>Первая строка содержит число конфигураций. В следующих строках указаны режим и признак аутентификации. Выведите для каждой строки <code>BEST</code>, если указаны <code>GCM YES</code>, <code>WEAK</code> для любого <code>ECB</code> и <code>REVIEW</code> во всех остальных случаях.</p><p><strong>Ввод</strong></p>
 <pre><code class="language-text">4
 GCM YES
 ECB YES
@@ -108,20 +110,7 @@ GCM NO
 WEAK
 REVIEW
 REVIEW
-</code></pre><details class="python-workspace" data-examples="[]" hidden>
-      <summary>Открыть редактор Python</summary>
-      <div class="workspace-inputs">
-        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false"></textarea></label>
-        <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false"></textarea></label>
-      </div>
-      <div class="workspace-actions">
-        <button type="button" class="python-run">Запустить</button>
-
-        <button type="button" class="python-copy">Копировать код редактора</button>
-        <button type="button" class="python-stop" hidden>Остановить</button>
-      </div>
-      <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
-    </details><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
+</code></pre><h4>Ответ на Python</h4><div class="code"><div class="code-tools"><span>Python</span>
       <button class="copy" type="button" hidden>Копировать код</button></div>
       <pre><code>for _ in range(int(input())):
     mode, auth = input().split()
@@ -130,15 +119,17 @@ REVIEW
     elif mode == &quot;GCM&quot; and auth == &quot;YES&quot;:
         print(&quot;BEST&quot;)
     else:
-        print(&quot;REVIEW&quot;)</code></pre></div></details></article><article class='task'><h3>Число блоков и длина шифротекста CBC</h3><p>Введите длину сообщения в байтах. Блок AES вмещает 16 байтов. С дополнением PKCS#7 даже сообщение длиной 0 или 16 байтов получает целый блок дополнения. Выведите число блоков и длину шифротекста без IV.</p><p><strong>Ввод</strong></p>
-<pre><code class="language-text">32
-</code></pre>
-<p><strong>Вывод</strong></p>
-<pre><code class="language-text">3 48
-</code></pre><details class="python-workspace" data-examples="[]" hidden>
+        print(&quot;REVIEW&quot;)</code></pre></div><details class="python-workspace" data-examples="[]" hidden>
       <summary>Открыть редактор Python</summary>
       <div class="workspace-inputs">
-        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false"></textarea></label>
+        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false">for _ in range(int(input())):
+    mode, auth = input().split()
+    if mode == &quot;ECB&quot;:
+        print(&quot;WEAK&quot;)
+    elif mode == &quot;GCM&quot; and auth == &quot;YES&quot;:
+        print(&quot;BEST&quot;)
+    else:
+        print(&quot;REVIEW&quot;)</textarea></label>
         <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false"></textarea></label>
       </div>
       <div class="workspace-actions">
@@ -148,24 +139,49 @@ REVIEW
         <button type="button" class="python-stop" hidden>Остановить</button>
       </div>
       <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
-    </details><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
+    </details></article><article class='task'><h3>Число блоков и длина шифротекста CBC</h3><p><a href="https://platforma-fa.ru/user/course/1460/20098/105926">Практическая презентация, слайды 10–11 ↗</a></p><p>Введите длину сообщения в байтах. Блок AES вмещает 16 байтов. С дополнением PKCS#7 даже сообщение длиной 0 или 16 байтов получает целый блок дополнения. Выведите число блоков и длину шифротекста без IV.</p><p><strong>Ввод</strong></p>
+<pre><code class="language-text">32
+</code></pre>
+<p><strong>Вывод</strong></p>
+<pre><code class="language-text">3 48
+</code></pre><h4>Ответ на Python</h4><div class="code"><div class="code-tools"><span>Python</span>
       <button class="copy" type="button" hidden>Копировать код</button></div>
       <pre><code>length = int(input())
 block_size = 16
 blocks = length // block_size + 1
-print(blocks, blocks * block_size)</code></pre></div></details></article><article class='task'><h3>Сравните размеры</h3><p>Для 0, 16 и 17 байтов вычислите число блоков исходных данных и длину шифртекста CBC с PKCS#7 без IV.</p><details class='solution'><summary>Показать решение</summary><p>Блоков исходных данных 0, 1 и 2. После дополнения шифртекст занимает соответственно 16, 32 и 32 байта.</p></details></article></section>
+print(blocks, blocks * block_size)</code></pre></div><details class="python-workspace" data-examples="[]" hidden>
+      <summary>Открыть редактор Python</summary>
+      <div class="workspace-inputs">
+        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false">length = int(input())
+block_size = 16
+blocks = length // block_size + 1
+print(blocks, blocks * block_size)</textarea></label>
+        <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false"></textarea></label>
+      </div>
+      <div class="workspace-actions">
+        <button type="button" class="python-run">Запустить</button>
+
+        <button type="button" class="python-copy">Копировать код редактора</button>
+        <button type="button" class="python-stop" hidden>Остановить</button>
+      </div>
+      <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
+    </details></article><article class='task'><h3>Сравните размеры</h3><p>Для 0, 16 и 17 байтов вычислите число блоков исходных данных и длину шифртекста CBC с PKCS#7 без IV.</p><h4>Ответ</h4><p>Блоков исходных данных 0, 1 и 2. После дополнения шифртекст занимает соответственно 16, 32 и 32 байта.</p></article></section>
       <section id="independent"><h2 class="stage"><span aria-hidden="true">04</span>Самостоятельная работа</h2>
-        <p>Допишите заготовку и проверьте себя на примерах. Если застряли, откройте подсказку и сравните шаги с визуализатором.</p>
+        <p>Решения приведены целиком. В редакторе можно проверить вывод на примерах, а пояснения связывают код с визуализатором.</p>
         <article class="task"><h3>Учёт дополнения PKCS#7</h3><p>Считайте длину сообщения n ≥ 0. Выведите число байтов после дополнения PKCS#7 до блока 16 байтов.</p>
       <div class="table-scroll"><table><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody><tr><td><pre>16</pre></td><td><pre>32</pre></td></tr><tr><td><pre>17</pre></td><td><pre>32</pre></td></tr><tr><td><pre>0</pre></td><td><pre>16</pre></td></tr></tbody></table></div>
-      <details class="solution"><summary>Подсказка и визуализатор</summary>
-        <p>Сравните в визуализаторе 16 и 17 байтов. PKCS#7 добавляет как минимум один байт, поэтому к ровно 16 байтам добавляется целый блок. <a href="#lab">К визуализатору ↑</a></p>
-      </details>
+      <h4>Ответ на Python</h4>
+      <div class="code"><div class="code-tools"><span>Python</span>
+      <button class="copy" type="button" hidden>Копировать код</button></div>
+      <pre><code>size = int(input())
+padding = 16 - size % 16
+print(size + padding)</code></pre></div>
       <details class="python-workspace" data-examples="[[&quot;16&quot;, &quot;32&quot;], [&quot;17&quot;, &quot;32&quot;], [&quot;0&quot;, &quot;16&quot;]]" hidden>
       <summary>Открыть редактор Python</summary>
       <div class="workspace-inputs">
         <label>Код Python<textarea class="python-source" rows="8" spellcheck="false">size = int(input())
-# Допишите решение здесь</textarea></label>
+padding = 16 - size % 16
+print(size + padding)</textarea></label>
         <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false">16</textarea></label>
       </div>
       <div class="workspace-actions">
@@ -176,15 +192,9 @@ print(blocks, blocks * block_size)</code></pre></div></details></article><articl
       </div>
       <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
     </details>
-      <details class='solution'><summary>Заготовка для копирования</summary><div class="code"><div class="code-tools"><span>Python</span>
-      <button class="copy" type="button" hidden>Копировать код</button></div>
-      <pre><code>size = int(input())
-# Допишите решение здесь</code></pre></div></details>
-      <details class='solution'><summary>Решение на Python</summary><div class="code"><div class="code-tools"><span>Python</span>
-      <button class="copy" type="button" hidden>Копировать код</button></div>
-      <pre><code>size = int(input())
-padding = 16 - size % 16
-print(size + padding)</code></pre></div></details>
+      <details class="solution"><summary>Подсказка и визуализатор</summary>
+        <p>Сравните в визуализаторе 16 и 17 байтов. PKCS#7 добавляет как минимум один байт, поэтому к ровно 16 байтам добавляется целый блок. <a href="#lab">К визуализатору ↑</a></p>
+      </details>
     </article></section>
       <section id="check"><h2 class="stage"><span aria-hidden="true">05</span>Самопроверка</h2><form class="quiz" data-correct="1">
       <fieldset><legend>Сколько байтов занимает шифртекст CBC для сообщения длиной 16 байтов с PKCS#7, без IV?</legend><label><input type="radio" name="answer" value="0"><span>16</span></label><label><input type="radio" name="answer" value="1"><span>32</span></label><label><input type="radio" name="answer" value="2"><span>48</span></label></fieldset>
