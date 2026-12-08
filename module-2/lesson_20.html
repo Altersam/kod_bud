@@ -6,12 +6,12 @@
   <title>Проверка ключей и вычислений RSA · Код будущего</title>
   <meta name="theme-color" content="#071621">
   <link rel="stylesheet" href="../assets/catalog.css">
-  <link rel="stylesheet" href="module.css">
+  <link rel="stylesheet" href="module.css?v=2">
   <script defer src="module.js"></script>
   <link rel="stylesheet" href="../assets/lesson-theme.css">
   <link rel="stylesheet" href="lab.css">
   <script defer src="lab.js"></script>
-  <script defer src="python-editor.js"></script>
+  <script defer src="python-editor.js?v=2"></script>
 </head>
 <body class="lesson-page">
 <a class="skip" href="#content">Перейти к содержанию</a>
@@ -33,31 +33,25 @@
         <noscript><p>Для интерактивного опыта включите JavaScript.</p></noscript>
       </section>
       <section id="practice"><h2 class="stage"><span aria-hidden="true">03</span>Тренажёры кода</h2>
-      <p>Под каждым условием приведён полный ответ. Скопируйте код или откройте редактор, чтобы запустить его с данными из условия.</p>
-      <article class='task'><h3>Учебное шифрование числа</h3><p><a href="https://platforma-fa.ru/user/course/1460/20096/100861">Тренажер кода 1 на платформе ↗</a></p><p>Считать m, e и n по одному на строку. Вывести зашифрованное число при 0 ≤ m &lt; n.</p><h4>Ответ на Python</h4><div class="code"><div class="code-tools"><span>Python</span>
-      <button class="copy" type="button" hidden>Копировать код</button></div>
-      <pre><code>m = int(input())
+      <p>Код под условием можно сразу скопировать, изменить или запустить с данными из задачи.</p>
+      <article class='task'><h3>Учебное шифрование числа</h3><p><a href="https://platforma-fa.ru/user/course/1460/20096/100861">Тренажер кода 1 на платформе ↗</a></p><p>Считать m, e и n по одному на строку. Вывести зашифрованное число при 0 ≤ m &lt; n.</p><div class="python-workspace" data-examples="[]">
+      <div class="code-tools"><strong>Ответ на Python</strong>
+        <button type="button" class="python-copy" hidden>Копировать код</button></div>
+      <textarea class="python-source" rows="4" aria-label="Ответ на Python" spellcheck="false">m = int(input())
 e = int(input())
 n = int(input())
-print(pow(m, e, n))</code></pre></div><details class="python-workspace" data-examples="[]" hidden>
-      <summary>Открыть редактор Python</summary>
-      <div class="workspace-inputs">
-        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false">m = int(input())
-e = int(input())
-n = int(input())
-print(pow(m, e, n))</textarea></label>
-        <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false"></textarea></label>
-      </div>
-      <div class="workspace-actions">
+print(pow(m, e, n))</textarea>
+      <div class="workspace-actions" hidden>
+        <label>Входные данные<textarea class="python-input" rows="2" spellcheck="false" placeholder="По условию задачи"></textarea></label>
         <button type="button" class="python-run">Запустить</button>
 
-        <button type="button" class="python-copy">Копировать код редактора</button>
         <button type="button" class="python-stop" hidden>Остановить</button>
       </div>
       <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
-    </details></article><article class='task'><h3>Пороговое правило для журнала</h3><p><a href="https://platforma-fa.ru/user/course/1460/20096/100862">Тренажер кода 2 на платформе ↗</a></p><p>Исправить подсчёт подозрительных адресов. Каждому из n адресов соответствует число неудачных входов. Учитывать только записи, в которых оно строго больше порога.</p><h4>Ответ на Python</h4><div class="code"><div class="code-tools"><span>Python</span>
-      <button class="copy" type="button" hidden>Копировать код</button></div>
-      <pre><code>def count_suspicious(logs, threshold):
+    </div></article><article class='task'><h3>Пороговое правило для журнала</h3><p><a href="https://platforma-fa.ru/user/course/1460/20096/100862">Тренажер кода 2 на платформе ↗</a></p><p>Исправить подсчёт подозрительных адресов. Каждому из n адресов соответствует число неудачных входов. Учитывать только записи, в которых оно строго больше порога.</p><div class="python-workspace" data-examples="[]">
+      <div class="code-tools"><strong>Ответ на Python</strong>
+        <button type="button" class="python-copy" hidden>Копировать код</button></div>
+      <textarea class="python-source" rows="9" aria-label="Ответ на Python" spellcheck="false">def count_suspicious(logs, threshold):
     return sum(attempts &gt; threshold for ip, attempts in logs)
 
 
@@ -65,80 +59,50 @@ logs = []
 for _ in range(int(input())):
     ip, attempts = input().split()
     logs.append((ip, int(attempts)))
-print(count_suspicious(logs, int(input())))</code></pre></div><details class="python-workspace" data-examples="[]" hidden>
-      <summary>Открыть редактор Python</summary>
-      <div class="workspace-inputs">
-        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false">def count_suspicious(logs, threshold):
-    return sum(attempts &gt; threshold for ip, attempts in logs)
-
-
-logs = []
-for _ in range(int(input())):
-    ip, attempts = input().split()
-    logs.append((ip, int(attempts)))
-print(count_suspicious(logs, int(input())))</textarea></label>
-        <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false"></textarea></label>
-      </div>
-      <div class="workspace-actions">
+print(count_suspicious(logs, int(input())))</textarea>
+      <div class="workspace-actions" hidden>
+        <label>Входные данные<textarea class="python-input" rows="2" spellcheck="false" placeholder="По условию задачи"></textarea></label>
         <button type="button" class="python-run">Запустить</button>
 
-        <button type="button" class="python-copy">Копировать код редактора</button>
         <button type="button" class="python-stop" hidden>Остановить</button>
       </div>
       <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
-    </details></article><article class='task'><h3>Взаимная простота показателя</h3><p><a href="https://platforma-fa.ru/user/course/1460/20096/100863">Тренажер кода 3.1 на платформе ↗</a></p><p>По простым p, q и показателю e вывести n и φ(n), затем VALID при взаимной простоте e и φ(n), иначе INVALID.</p><h4>Ответ на Python</h4><div class="code"><div class="code-tools"><span>Python</span>
-      <button class="copy" type="button" hidden>Копировать код</button></div>
-      <pre><code>from math import gcd
+    </div></article><article class='task'><h3>Взаимная простота показателя</h3><p><a href="https://platforma-fa.ru/user/course/1460/20096/100863">Тренажер кода 3.1 на платформе ↗</a></p><p>По простым p, q и показателю e вывести n и φ(n), затем VALID при взаимной простоте e и φ(n), иначе INVALID.</p><div class="python-workspace" data-examples="[]">
+      <div class="code-tools"><strong>Ответ на Python</strong>
+        <button type="button" class="python-copy" hidden>Копировать код</button></div>
+      <textarea class="python-source" rows="8" aria-label="Ответ на Python" spellcheck="false">from math import gcd
 
 p = int(input())
 q = int(input())
 e = int(input())
 phi = (p - 1) * (q - 1)
 print(p * q, phi)
-print(&quot;VALID&quot; if gcd(e, phi) == 1 else &quot;INVALID&quot;)</code></pre></div><details class="python-workspace" data-examples="[]" hidden>
-      <summary>Открыть редактор Python</summary>
-      <div class="workspace-inputs">
-        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false">from math import gcd
-
-p = int(input())
-q = int(input())
-e = int(input())
-phi = (p - 1) * (q - 1)
-print(p * q, phi)
-print(&quot;VALID&quot; if gcd(e, phi) == 1 else &quot;INVALID&quot;)</textarea></label>
-        <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false"></textarea></label>
-      </div>
-      <div class="workspace-actions">
+print(&quot;VALID&quot; if gcd(e, phi) == 1 else &quot;INVALID&quot;)</textarea>
+      <div class="workspace-actions" hidden>
+        <label>Входные данные<textarea class="python-input" rows="2" spellcheck="false" placeholder="По условию задачи"></textarea></label>
         <button type="button" class="python-run">Запустить</button>
 
-        <button type="button" class="python-copy">Копировать код редактора</button>
         <button type="button" class="python-stop" hidden>Остановить</button>
       </div>
       <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
-    </details></article><article class='task'><h3>Повторение формулы шифрования</h3><p><a href="https://platforma-fa.ru/user/course/1460/20096/100864">Тренажер кода 3.2 на платформе ↗</a></p><p>Считать сообщение, открытую экспоненту и модуль. Вывести шифртекст одним числом.</p><h4>Ответ на Python</h4><div class="code"><div class="code-tools"><span>Python</span>
-      <button class="copy" type="button" hidden>Копировать код</button></div>
-      <pre><code>m = int(input())
+    </div></article><article class='task'><h3>Повторение формулы шифрования</h3><p><a href="https://platforma-fa.ru/user/course/1460/20096/100864">Тренажер кода 3.2 на платформе ↗</a></p><p>Считать сообщение, открытую экспоненту и модуль. Вывести шифртекст одним числом.</p><div class="python-workspace" data-examples="[]">
+      <div class="code-tools"><strong>Ответ на Python</strong>
+        <button type="button" class="python-copy" hidden>Копировать код</button></div>
+      <textarea class="python-source" rows="4" aria-label="Ответ на Python" spellcheck="false">m = int(input())
 e = int(input())
 n = int(input())
-print(pow(m, e, n))</code></pre></div><details class="python-workspace" data-examples="[]" hidden>
-      <summary>Открыть редактор Python</summary>
-      <div class="workspace-inputs">
-        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false">m = int(input())
-e = int(input())
-n = int(input())
-print(pow(m, e, n))</textarea></label>
-        <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false"></textarea></label>
-      </div>
-      <div class="workspace-actions">
+print(pow(m, e, n))</textarea>
+      <div class="workspace-actions" hidden>
+        <label>Входные данные<textarea class="python-input" rows="2" spellcheck="false" placeholder="По условию задачи"></textarea></label>
         <button type="button" class="python-run">Запустить</button>
 
-        <button type="button" class="python-copy">Копировать код редактора</button>
         <button type="button" class="python-stop" hidden>Остановить</button>
       </div>
       <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
-    </details></article><article class='task'><h3>Проверка цикла шифрования</h3><p><a href="https://platforma-fa.ru/user/course/1460/20096/107005">Задание для самоконтроля/самопроверки 1 на платформе ↗</a></p><p>Написать функции шифрования и расшифрования. Проверить возврат к заданному сообщению для n, e, d и m, вывести статус и при успехе шифртекст.</p><h4>Ответ на Python</h4><div class="code"><div class="code-tools"><span>Python</span>
-      <button class="copy" type="button" hidden>Копировать код</button></div>
-      <pre><code>def rsa_encrypt(m, e, n):
+    </div></article><article class='task'><h3>Проверка цикла шифрования</h3><p><a href="https://platforma-fa.ru/user/course/1460/20096/107005">Задание для самоконтроля/самопроверки 1 на платформе ↗</a></p><p>Написать функции шифрования и расшифрования. Проверить возврат к заданному сообщению для n, e, d и m, вывести статус и при успехе шифртекст.</p><div class="python-workspace" data-examples="[]">
+      <div class="code-tools"><strong>Ответ на Python</strong>
+        <button type="button" class="python-copy" hidden>Копировать код</button></div>
+      <textarea class="python-source" rows="18" aria-label="Ответ на Python" spellcheck="false">def rsa_encrypt(m, e, n):
     return pow(m, e, n)
 
 
@@ -155,88 +119,49 @@ if rsa_decrypt(c, d, n) == m:
     print(&quot;Ключи корректны&quot;)
     print(c)
 else:
-    print(&quot;Ошибка: ключи не подходят&quot;)</code></pre></div><details class="python-workspace" data-examples="[]" hidden>
-      <summary>Открыть редактор Python</summary>
-      <div class="workspace-inputs">
-        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false">def rsa_encrypt(m, e, n):
-    return pow(m, e, n)
-
-
-def rsa_decrypt(c, d, n):
-    return pow(c, d, n)
-
-
-n = int(input())
-e = int(input())
-d = int(input())
-m = int(input())
-c = rsa_encrypt(m, e, n)
-if rsa_decrypt(c, d, n) == m:
-    print(&quot;Ключи корректны&quot;)
-    print(c)
-else:
-    print(&quot;Ошибка: ключи не подходят&quot;)</textarea></label>
-        <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false"></textarea></label>
-      </div>
-      <div class="workspace-actions">
+    print(&quot;Ошибка: ключи не подходят&quot;)</textarea>
+      <div class="workspace-actions" hidden>
+        <label>Входные данные<textarea class="python-input" rows="2" spellcheck="false" placeholder="По условию задачи"></textarea></label>
         <button type="button" class="python-run">Запустить</button>
 
-        <button type="button" class="python-copy">Копировать код редактора</button>
         <button type="button" class="python-stop" hidden>Остановить</button>
       </div>
       <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
-    </details></article><article class='task'><h3>Проверьте показатель и границы</h3><p>Для p = 5 и q = 11 сравните показатели 3 и 10. У допустимой пары проверьте сообщения 0, 9 и 54. Какие значения выходят за пределы модели?</p><h4>Ответ</h4><p>φ(n) = 40. НОД(3, 40) = 1 и d = 27. НОД(10, 40) = 10. Для e = 3 шифртексты равны 0, 14 и 54, обратное преобразование возвращает исходные числа. Сообщение 55 и отрицательные числа выходят за диапазон 0…54.</p></article></section>
+    </div></article><article class='task'><h3>Проверьте показатель и границы</h3><p>Для p = 5 и q = 11 сравните показатели 3 и 10. У допустимой пары проверьте сообщения 0, 9 и 54. Какие значения выходят за пределы модели?</p><h4>Ответ</h4><p>φ(n) = 40. НОД(3, 40) = 1 и d = 27. НОД(10, 40) = 10. Для e = 3 шифртексты равны 0, 14 и 54, обратное преобразование возвращает исходные числа. Сообщение 55 и отрицательные числа выходят за диапазон 0…54.</p></article></section>
       <section id="independent"><h2 class="stage"><span aria-hidden="true">04</span>Самостоятельная работа</h2>
         <p>Решения приведены целиком. В редакторе можно проверить вывод на примерах, а пояснения связывают код с визуализатором.</p>
         <article class="task"><h3>Проверка учебного преобразования RSA</h3><p>Считайте четыре целых числа n, e, d, m с одной строки, где n &gt; 1, e и d положительны, 0 ≤ m &lt; n. Выведите шифртекст и результат обратного преобразования через пробел.</p>
       <div class="table-scroll"><table><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody><tr><td><pre>55 3 27 9</pre></td><td><pre>14 9</pre></td></tr><tr><td><pre>55 3 3 9</pre></td><td><pre>14 49</pre></td></tr></tbody></table></div>
-      <h4>Ответ на Python</h4>
-      <div class="code"><div class="code-tools"><span>Python</span>
-      <button class="copy" type="button" hidden>Копировать код</button></div>
-      <pre><code>n, e, d, m = map(int, input().split())
+      <div class="python-workspace" data-examples="[[&quot;55 3 27 9&quot;, &quot;14 9&quot;], [&quot;55 3 3 9&quot;, &quot;14 49&quot;]]">
+      <div class="code-tools"><strong>Ответ на Python</strong>
+        <button type="button" class="python-copy" hidden>Копировать код</button></div>
+      <textarea class="python-source" rows="3" aria-label="Ответ на Python" spellcheck="false">n, e, d, m = map(int, input().split())
 ciphertext = pow(m, e, n)
-print(ciphertext, pow(ciphertext, d, n))</code></pre></div>
-      <details class="python-workspace" data-examples="[[&quot;55 3 27 9&quot;, &quot;14 9&quot;], [&quot;55 3 3 9&quot;, &quot;14 49&quot;]]" hidden>
-      <summary>Открыть редактор Python</summary>
-      <div class="workspace-inputs">
-        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false">n, e, d, m = map(int, input().split())
-ciphertext = pow(m, e, n)
-print(ciphertext, pow(ciphertext, d, n))</textarea></label>
-        <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false">55 3 27 9</textarea></label>
-      </div>
-      <div class="workspace-actions">
+print(ciphertext, pow(ciphertext, d, n))</textarea>
+      <div class="workspace-actions" hidden>
+        <label>Входные данные<textarea class="python-input" rows="2" spellcheck="false" placeholder="По условию задачи">55 3 27 9</textarea></label>
         <button type="button" class="python-run">Запустить</button>
         <button type='button' class='python-test'>Проверить примеры</button>
-        <button type="button" class="python-copy">Копировать код редактора</button>
         <button type="button" class="python-stop" hidden>Остановить</button>
       </div>
       <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
-    </details>
-      <details class="solution"><summary>Подсказка и визуализатор</summary>
-        <p>Сравните результаты для d = 27 и d = 3 на схеме. Сначала считается остаток для открытого показателя, потом для закрытого. <a href="#lab">К визуализатору ↑</a></p>
-      </details>
-    </article><article class='task'><h3>Порядок входных параметров</h3><p><a href="https://platforma-fa.ru/user/course/1460/20096/107004">Задание для самостоятельной работы 2 на платформе ↗</a></p><p>Считать n, e и m именно в таком порядке и вывести результат учебного шифрования.</p><h4>Ответ на Python</h4><div class="code"><div class="code-tools"><span>Python</span>
-      <button class="copy" type="button" hidden>Копировать код</button></div>
-      <pre><code>n = int(input())
+    </div>
+      <p class="task-explanation">Сравните результаты для d = 27 и d = 3 на схеме. Сначала считается остаток для открытого показателя, потом для закрытого. <a href="#lab">Открыть визуализатор ↑</a></p>
+    </article><article class='task'><h3>Порядок входных параметров</h3><p><a href="https://platforma-fa.ru/user/course/1460/20096/107004">Задание для самостоятельной работы 2 на платформе ↗</a></p><p>Считать n, e и m именно в таком порядке и вывести результат учебного шифрования.</p><div class="python-workspace" data-examples="[]">
+      <div class="code-tools"><strong>Ответ на Python</strong>
+        <button type="button" class="python-copy" hidden>Копировать код</button></div>
+      <textarea class="python-source" rows="4" aria-label="Ответ на Python" spellcheck="false">n = int(input())
 e = int(input())
 m = int(input())
-print(pow(m, e, n))</code></pre></div><details class="python-workspace" data-examples="[]" hidden>
-      <summary>Открыть редактор Python</summary>
-      <div class="workspace-inputs">
-        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false">n = int(input())
-e = int(input())
-m = int(input())
-print(pow(m, e, n))</textarea></label>
-        <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false"></textarea></label>
-      </div>
-      <div class="workspace-actions">
+print(pow(m, e, n))</textarea>
+      <div class="workspace-actions" hidden>
+        <label>Входные данные<textarea class="python-input" rows="2" spellcheck="false" placeholder="По условию задачи"></textarea></label>
         <button type="button" class="python-run">Запустить</button>
 
-        <button type="button" class="python-copy">Копировать код редактора</button>
         <button type="button" class="python-stop" hidden>Остановить</button>
       </div>
       <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
-    </details></article><article class='task'><h3>Задание для самостоятельной работы 1</h3><ol>
+    </div></article><article class='task'><h3>Задание для самостоятельной работы 1</h3><ol>
 <li>Какой шаг является отправной точкой при ручной реализации RSA?</li>
 </ol><h4>Ответ</h4><p>Выбор двух больших простых чисел p и q</p></article></section>
       <section id="check"><h2 class="stage"><span aria-hidden="true">05</span>Самопроверка</h2><form class="quiz" data-correct="1">

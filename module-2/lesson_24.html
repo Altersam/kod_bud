@@ -6,12 +6,12 @@
   <title>Теги и защита запросов от повтора · Код будущего</title>
   <meta name="theme-color" content="#071621">
   <link rel="stylesheet" href="../assets/catalog.css">
-  <link rel="stylesheet" href="module.css">
+  <link rel="stylesheet" href="module.css?v=2">
   <script defer src="module.js"></script>
   <link rel="stylesheet" href="../assets/lesson-theme.css">
   <link rel="stylesheet" href="lab.css">
   <script defer src="lab.js"></script>
-  <script defer src="python-editor.js"></script>
+  <script defer src="python-editor.js?v=2"></script>
 </head>
 <body class="lesson-page">
 <a class="skip" href="#content">Перейти к содержанию</a>
@@ -33,73 +33,53 @@
         <noscript><p>Для интерактивного опыта включите JavaScript.</p></noscript>
       </section>
       <section id="practice"><h2 class="stage"><span aria-hidden="true">03</span>Тренажёры кода</h2>
-      <p>Под каждым условием приведён полный ответ. Скопируйте код или откройте редактор, чтобы запустить его с данными из условия.</p>
-      <article class='task'><h3>Проверка двух признаков</h3><p><a href="https://platforma-fa.ru/user/course/1460/20103/100867">Тренажер кода 1 на платформе ↗</a></p><p>По двум признакам YES проверить наличие HMAC и допустимость временной метки. Вывести SAFE или UNSAFE.</p><h4>Ответ на Python</h4><div class="code"><div class="code-tools"><span>Python</span>
-      <button class="copy" type="button" hidden>Копировать код</button></div>
-      <pre><code>has_hmac = input()
+      <p>Код под условием можно сразу скопировать, изменить или запустить с данными из задачи.</p>
+      <article class='task'><h3>Проверка двух признаков</h3><p><a href="https://platforma-fa.ru/user/course/1460/20103/100867">Тренажер кода 1 на платформе ↗</a></p><p>По двум признакам YES проверить наличие HMAC и допустимость временной метки. Вывести SAFE или UNSAFE.</p><div class="python-workspace" data-examples="[]">
+      <div class="code-tools"><strong>Ответ на Python</strong>
+        <button type="button" class="python-copy" hidden>Копировать код</button></div>
+      <textarea class="python-source" rows="3" aria-label="Ответ на Python" spellcheck="false">has_hmac = input()
 timestamp_ok = input()
-print(&quot;SAFE&quot; if has_hmac == &quot;YES&quot; and timestamp_ok == &quot;YES&quot; else &quot;UNSAFE&quot;)</code></pre></div><details class="python-workspace" data-examples="[]" hidden>
-      <summary>Открыть редактор Python</summary>
-      <div class="workspace-inputs">
-        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false">has_hmac = input()
-timestamp_ok = input()
-print(&quot;SAFE&quot; if has_hmac == &quot;YES&quot; and timestamp_ok == &quot;YES&quot; else &quot;UNSAFE&quot;)</textarea></label>
-        <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false"></textarea></label>
-      </div>
-      <div class="workspace-actions">
+print(&quot;SAFE&quot; if has_hmac == &quot;YES&quot; and timestamp_ok == &quot;YES&quot; else &quot;UNSAFE&quot;)</textarea>
+      <div class="workspace-actions" hidden>
+        <label>Входные данные<textarea class="python-input" rows="2" spellcheck="false" placeholder="По условию задачи"></textarea></label>
         <button type="button" class="python-run">Запустить</button>
 
-        <button type="button" class="python-copy">Копировать код редактора</button>
         <button type="button" class="python-stop" hidden>Остановить</button>
       </div>
       <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
-    </details></article><article class='task'><h3>Учебная сумма по модулю 1000</h3><p><a href="https://platforma-fa.ru/user/course/1460/20103/100868">Тренажер кода 2.1 на платформе ↗</a></p><p>Считать сообщение и ключ. Вывести сумму кодов их символов по модулю 1000. Это учебная контрольная сумма.</p><h4>Ответ на Python</h4><div class="code"><div class="code-tools"><span>Python</span>
-      <button class="copy" type="button" hidden>Копировать код</button></div>
-      <pre><code>message = input()
+    </div></article><article class='task'><h3>Учебная сумма по модулю 1000</h3><p><a href="https://platforma-fa.ru/user/course/1460/20103/100868">Тренажер кода 2.1 на платформе ↗</a></p><p>Считать сообщение и ключ. Вывести сумму кодов их символов по модулю 1000. Это учебная контрольная сумма.</p><div class="python-workspace" data-examples="[]">
+      <div class="code-tools"><strong>Ответ на Python</strong>
+        <button type="button" class="python-copy" hidden>Копировать код</button></div>
+      <textarea class="python-source" rows="4" aria-label="Ответ на Python" spellcheck="false">message = input()
 key = input()
 tag = sum(map(ord, message + key)) % 1000
-print(tag)</code></pre></div><details class="python-workspace" data-examples="[]" hidden>
-      <summary>Открыть редактор Python</summary>
-      <div class="workspace-inputs">
-        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false">message = input()
-key = input()
-tag = sum(map(ord, message + key)) % 1000
-print(tag)</textarea></label>
-        <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false"></textarea></label>
-      </div>
-      <div class="workspace-actions">
+print(tag)</textarea>
+      <div class="workspace-actions" hidden>
+        <label>Входные данные<textarea class="python-input" rows="2" spellcheck="false" placeholder="По условию задачи"></textarea></label>
         <button type="button" class="python-run">Запустить</button>
 
-        <button type="button" class="python-copy">Копировать код редактора</button>
         <button type="button" class="python-stop" hidden>Остановить</button>
       </div>
       <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
-    </details></article><article class='task'><h3>Сравнение учебной суммы</h3><p><a href="https://platforma-fa.ru/user/course/1460/20103/100869">Тренажер кода 2.2 на платформе ↗</a></p><p>Сравнить вычисленную учебную сумму по модулю 1000 с переданным целым тегом. Вывести INTACT или TAMPERED.</p><h4>Ответ на Python</h4><div class="code"><div class="code-tools"><span>Python</span>
-      <button class="copy" type="button" hidden>Копировать код</button></div>
-      <pre><code>message = input()
+    </div></article><article class='task'><h3>Сравнение учебной суммы</h3><p><a href="https://platforma-fa.ru/user/course/1460/20103/100869">Тренажер кода 2.2 на платформе ↗</a></p><p>Сравнить вычисленную учебную сумму по модулю 1000 с переданным целым тегом. Вывести INTACT или TAMPERED.</p><div class="python-workspace" data-examples="[]">
+      <div class="code-tools"><strong>Ответ на Python</strong>
+        <button type="button" class="python-copy" hidden>Копировать код</button></div>
+      <textarea class="python-source" rows="5" aria-label="Ответ на Python" spellcheck="false">message = input()
 key = input()
 received_tag = int(input())
 tag = sum(map(ord, message + key)) % 1000
-print(&quot;INTACT&quot; if tag == received_tag else &quot;TAMPERED&quot;)</code></pre></div><details class="python-workspace" data-examples="[]" hidden>
-      <summary>Открыть редактор Python</summary>
-      <div class="workspace-inputs">
-        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false">message = input()
-key = input()
-received_tag = int(input())
-tag = sum(map(ord, message + key)) % 1000
-print(&quot;INTACT&quot; if tag == received_tag else &quot;TAMPERED&quot;)</textarea></label>
-        <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false"></textarea></label>
-      </div>
-      <div class="workspace-actions">
+print(&quot;INTACT&quot; if tag == received_tag else &quot;TAMPERED&quot;)</textarea>
+      <div class="workspace-actions" hidden>
+        <label>Входные данные<textarea class="python-input" rows="2" spellcheck="false" placeholder="По условию задачи"></textarea></label>
         <button type="button" class="python-run">Запустить</button>
 
-        <button type="button" class="python-copy">Копировать код редактора</button>
         <button type="button" class="python-stop" hidden>Остановить</button>
       </div>
       <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
-    </details></article><article class='task'><h3>Сумма кодов без остатка</h3><p><a href="https://platforma-fa.ru/user/course/1460/20103/107144">Задание для самоконтроля/самопроверки 1 на платформе ↗</a></p><p>Реализовать simple_hmac(key, message) как сумму кодов символов без взятия остатка. Сравнить результат с полученным целым числом.</p><h4>Ответ на Python</h4><div class="code"><div class="code-tools"><span>Python</span>
-      <button class="copy" type="button" hidden>Копировать код</button></div>
-      <pre><code>def simple_hmac(key, message):
+    </div></article><article class='task'><h3>Сумма кодов без остатка</h3><p><a href="https://platforma-fa.ru/user/course/1460/20103/107144">Задание для самоконтроля/самопроверки 1 на платформе ↗</a></p><p>Реализовать simple_hmac(key, message) как сумму кодов символов без взятия остатка. Сравнить результат с полученным целым числом.</p><div class="python-workspace" data-examples="[]">
+      <div class="code-tools"><strong>Ответ на Python</strong>
+        <button type="button" class="python-copy" hidden>Копировать код</button></div>
+      <textarea class="python-source" rows="16" aria-label="Ответ на Python" spellcheck="false">def simple_hmac(key, message):
     full = key + message
     total = 0
     for char in full:
@@ -114,37 +94,18 @@ mac_calc = simple_hmac(key, message)
 if mac_calc == mac_received:
     print(&quot;Сообщение целостно&quot;)
 else:
-    print(&quot;Предупреждение: данные изменены&quot;)</code></pre></div><details class="python-workspace" data-examples="[]" hidden>
-      <summary>Открыть редактор Python</summary>
-      <div class="workspace-inputs">
-        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false">def simple_hmac(key, message):
-    full = key + message
-    total = 0
-    for char in full:
-        total += ord(char)
-    return total
-
-
-key = input()
-message = input()
-mac_received = int(input())
-mac_calc = simple_hmac(key, message)
-if mac_calc == mac_received:
-    print(&quot;Сообщение целостно&quot;)
-else:
-    print(&quot;Предупреждение: данные изменены&quot;)</textarea></label>
-        <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false"></textarea></label>
-      </div>
-      <div class="workspace-actions">
+    print(&quot;Предупреждение: данные изменены&quot;)</textarea>
+      <div class="workspace-actions" hidden>
+        <label>Входные данные<textarea class="python-input" rows="2" spellcheck="false" placeholder="По условию задачи"></textarea></label>
         <button type="button" class="python-run">Запустить</button>
 
-        <button type="button" class="python-copy">Копировать код редактора</button>
         <button type="button" class="python-stop" hidden>Остановить</button>
       </div>
       <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
-    </details></article><article class='task'><h3>Функция проверки учебной суммы</h3><p><a href="https://platforma-fa.ru/user/course/1460/20103/107143">Задание для самоконтроля/самопроверки 3 на платформе ↗</a></p><p>Считать ключ, сообщение и целый тег. Вычислить сумму кодов и вернуть результат сравнения функцией check_mac.</p><h4>Ответ на Python</h4><div class="code"><div class="code-tools"><span>Python</span>
-      <button class="copy" type="button" hidden>Копировать код</button></div>
-      <pre><code>def check_mac(expected_mac, received_mac):
+    </div></article><article class='task'><h3>Функция проверки учебной суммы</h3><p><a href="https://platforma-fa.ru/user/course/1460/20103/107143">Задание для самоконтроля/самопроверки 3 на платформе ↗</a></p><p>Считать ключ, сообщение и целый тег. Вычислить сумму кодов и вернуть результат сравнения функцией check_mac.</p><div class="python-workspace" data-examples="[]">
+      <div class="code-tools"><strong>Ответ на Python</strong>
+        <button type="button" class="python-copy" hidden>Копировать код</button></div>
+      <textarea class="python-source" rows="11" aria-label="Ответ на Python" spellcheck="false">def check_mac(expected_mac, received_mac):
     if expected_mac == received_mac:
         return &quot;Целостность подтверждена&quot;
     return &quot;Предупреждение: возможна подделка&quot;
@@ -154,30 +115,15 @@ key = input()
 message = input()
 received_mac = int(input())
 expected_mac = sum(ord(char) for char in key + message)
-print(check_mac(expected_mac, received_mac))</code></pre></div><details class="python-workspace" data-examples="[]" hidden>
-      <summary>Открыть редактор Python</summary>
-      <div class="workspace-inputs">
-        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false">def check_mac(expected_mac, received_mac):
-    if expected_mac == received_mac:
-        return &quot;Целостность подтверждена&quot;
-    return &quot;Предупреждение: возможна подделка&quot;
-
-
-key = input()
-message = input()
-received_mac = int(input())
-expected_mac = sum(ord(char) for char in key + message)
-print(check_mac(expected_mac, received_mac))</textarea></label>
-        <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false"></textarea></label>
-      </div>
-      <div class="workspace-actions">
+print(check_mac(expected_mac, received_mac))</textarea>
+      <div class="workspace-actions" hidden>
+        <label>Входные данные<textarea class="python-input" rows="2" spellcheck="false" placeholder="По условию задачи"></textarea></label>
         <button type="button" class="python-run">Запустить</button>
 
-        <button type="button" class="python-copy">Копировать код редактора</button>
         <button type="button" class="python-stop" hidden>Остановить</button>
       </div>
       <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
-    </details></article><article class='task'><h3>Проверьте три состояния</h3><p>В журнале есть уже принятый идентификатор 12. Объясните реакцию получателя на свежий запрос с ID 13 и верным тегом, повтор с ID 12 и верным тегом, изменённое тело с прежним тегом.</p><h4>Ответ</h4><p>Свежий запрос с новым ID проходит эти проверки. Запрос 12 отклоняется как повтор. Изменённое тело отклоняется при проверке тега. Учёт обработанных ID и операция должны быть согласованы, чтобы два одновременных запроса с одним ID не прошли оба.</p></article></section>
+    </div></article><article class='task'><h3>Проверьте три состояния</h3><p>В журнале есть уже принятый идентификатор 12. Объясните реакцию получателя на свежий запрос с ID 13 и верным тегом, повтор с ID 12 и верным тегом, изменённое тело с прежним тегом.</p><h4>Ответ</h4><p>Свежий запрос с новым ID проходит эти проверки. Запрос 12 отклоняется как повтор. Изменённое тело отклоняется при проверке тега. Учёт обработанных ID и операция должны быть согласованы, чтобы два одновременных запроса с одним ID не прошли оба.</p></article></section>
       <section id="independent"><h2 class="stage"><span aria-hidden="true">04</span>Самостоятельная работа</h2>
         <p>Решения приведены целиком. В редакторе можно проверить вывод на примерах, а пояснения связывают код с визуализатором.</p>
         <article class="task"><h3>Одно выполнение на идентификатор</h3><p>Считайте количество уже принятых идентификаторов, затем каждый идентификатор с новой строки и идентификатор нового аутентифицированного запроса. Выведите REPEAT или ACCEPT.</p>
@@ -186,56 +132,39 @@ A
 B
 A</pre></td><td><pre>REPEAT</pre></td></tr><tr><td><pre>0
 A</pre></td><td><pre>ACCEPT</pre></td></tr></tbody></table></div>
-      <h4>Ответ на Python</h4>
-      <div class="code"><div class="code-tools"><span>Python</span>
-      <button class="copy" type="button" hidden>Копировать код</button></div>
-      <pre><code>count = int(input())
+      <div class="python-workspace" data-examples="[[&quot;2\nA\nB\nA&quot;, &quot;REPEAT&quot;], [&quot;0\nA&quot;, &quot;ACCEPT&quot;]]">
+      <div class="code-tools"><strong>Ответ на Python</strong>
+        <button type="button" class="python-copy" hidden>Копировать код</button></div>
+      <textarea class="python-source" rows="4" aria-label="Ответ на Python" spellcheck="false">count = int(input())
 seen = {input() for _ in range(count)}
 request_id = input()
-print(&quot;REPEAT&quot; if request_id in seen else &quot;ACCEPT&quot;)</code></pre></div>
-      <details class="python-workspace" data-examples="[[&quot;2\nA\nB\nA&quot;, &quot;REPEAT&quot;], [&quot;0\nA&quot;, &quot;ACCEPT&quot;]]" hidden>
-      <summary>Открыть редактор Python</summary>
-      <div class="workspace-inputs">
-        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false">count = int(input())
-seen = {input() for _ in range(count)}
-request_id = input()
-print(&quot;REPEAT&quot; if request_id in seen else &quot;ACCEPT&quot;)</textarea></label>
-        <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false">2
+print(&quot;REPEAT&quot; if request_id in seen else &quot;ACCEPT&quot;)</textarea>
+      <div class="workspace-actions" hidden>
+        <label>Входные данные<textarea class="python-input" rows="2" spellcheck="false" placeholder="По условию задачи">2
 A
 B
 A</textarea></label>
-      </div>
-      <div class="workspace-actions">
         <button type="button" class="python-run">Запустить</button>
         <button type='button' class='python-test'>Проверить примеры</button>
-        <button type="button" class="python-copy">Копировать код редактора</button>
         <button type="button" class="python-stop" hidden>Остановить</button>
       </div>
       <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
-    </details>
-      <details class="solution"><summary>Подсказка и визуализатор</summary>
-        <p>Выберите в лаборатории повтор подлинного запроса. После проверки подлинности нужно отдельно проверить, встречался ли идентификатор. <a href="#lab">К визуализатору ↑</a></p>
-      </details>
-    </article><article class='task'><h3>Сравнение строк</h3><p><a href="https://platforma-fa.ru/user/course/1460/20103/107104">Задание для самостоятельной работы 2 на платформе ↗</a></p><p>Сравнить строки expected и received с учётом регистра. Вывести OK или FAIL.</p><h4>Ответ на Python</h4><div class="code"><div class="code-tools"><span>Python</span>
-      <button class="copy" type="button" hidden>Копировать код</button></div>
-      <pre><code>expected = input()
+    </div>
+      <p class="task-explanation">Выберите в лаборатории повтор подлинного запроса. После проверки подлинности нужно отдельно проверить, встречался ли идентификатор. <a href="#lab">Открыть визуализатор ↑</a></p>
+    </article><article class='task'><h3>Сравнение строк</h3><p><a href="https://platforma-fa.ru/user/course/1460/20103/107104">Задание для самостоятельной работы 2 на платформе ↗</a></p><p>Сравнить строки expected и received с учётом регистра. Вывести OK или FAIL.</p><div class="python-workspace" data-examples="[]">
+      <div class="code-tools"><strong>Ответ на Python</strong>
+        <button type="button" class="python-copy" hidden>Копировать код</button></div>
+      <textarea class="python-source" rows="3" aria-label="Ответ на Python" spellcheck="false">expected = input()
 received = input()
-print(&quot;OK&quot; if expected == received else &quot;FAIL&quot;)</code></pre></div><details class="python-workspace" data-examples="[]" hidden>
-      <summary>Открыть редактор Python</summary>
-      <div class="workspace-inputs">
-        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false">expected = input()
-received = input()
-print(&quot;OK&quot; if expected == received else &quot;FAIL&quot;)</textarea></label>
-        <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false"></textarea></label>
-      </div>
-      <div class="workspace-actions">
+print(&quot;OK&quot; if expected == received else &quot;FAIL&quot;)</textarea>
+      <div class="workspace-actions" hidden>
+        <label>Входные данные<textarea class="python-input" rows="2" spellcheck="false" placeholder="По условию задачи"></textarea></label>
         <button type="button" class="python-run">Запустить</button>
 
-        <button type="button" class="python-copy">Копировать код редактора</button>
         <button type="button" class="python-stop" hidden>Остановить</button>
       </div>
       <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
-    </details></article><article class='task'><h3>Задание для самостоятельной работы 1</h3><ol>
+    </div></article><article class='task'><h3>Задание для самостоятельной работы 1</h3><ol>
 <li>Что является ключевым отличием HMAC от простой хеш-функции?</li>
 </ol><h4>Ответ</h4><p>HMAC использует секретный ключ вместе с хеш-функцией</p></article></section>
       <section id="check"><h2 class="stage"><span aria-hidden="true">05</span>Самопроверка</h2><form class="quiz" data-correct="2">

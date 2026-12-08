@@ -99,28 +99,21 @@ def solution(body, label="Показать решение"):
     return f"<details class='solution'><summary>{label}</summary>{body}</details>"
 
 
-def python_code(code):
-    return f'''<div class="code"><div class="code-tools"><span>Python</span>
-      <button class="copy" type="button" hidden>Копировать код</button></div>
-      <pre><code>{escape(code.strip())}</code></pre></div>'''
-
-
 def workspace(code, examples=()):
     data = escape(json.dumps(examples, ensure_ascii=False))
-    return f'''<details class="python-workspace" data-examples="{data}" hidden>
-      <summary>Открыть редактор Python</summary>
-      <div class="workspace-inputs">
-        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false">{escape(code)}</textarea></label>
-        <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false">{escape(examples[0][0]) if examples else ""}</textarea></label>
-      </div>
-      <div class="workspace-actions">
+    rows = max(2, len(code.splitlines()))
+    return f'''<div class="python-workspace" data-examples="{data}">
+      <div class="code-tools"><strong>Ответ на Python</strong>
+        <button type="button" class="python-copy" hidden>Копировать код</button></div>
+      <textarea class="python-source" rows="{rows}" aria-label="Ответ на Python" spellcheck="false">{escape(code)}</textarea>
+      <div class="workspace-actions" hidden>
+        <label>Входные данные<textarea class="python-input" rows="2" spellcheck="false" placeholder="По условию задачи">{escape(examples[0][0]) if examples else ""}</textarea></label>
         <button type="button" class="python-run">Запустить</button>
         {"<button type='button' class='python-test'>Проверить примеры</button>" if examples else ""}
-        <button type="button" class="python-copy">Копировать код редактора</button>
         <button type="button" class="python-stop" hidden>Остановить</button>
       </div>
       <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
-    </details>'''
+    </div>'''
 
 
 def independent_task(number):
@@ -132,12 +125,8 @@ def independent_task(number):
     )
     return f'''<article class="task"><h3>{escape(title)}</h3><p>{escape(prompt)}</p>
       <div class="table-scroll"><table><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>{examples_html}</tbody></table></div>
-      <h4>Ответ на Python</h4>
-      {python_code(code)}
       {workspace(code, examples)}
-      <details class="solution"><summary>Подсказка и визуализатор</summary>
-        <p>{escape(explanation)} <a href="#lab">К визуализатору ↑</a></p>
-      </details>
+      <p class="task-explanation">{escape(explanation)} <a href="#lab">Открыть визуализатор ↑</a></p>
     </article>'''
 
 
@@ -157,7 +146,7 @@ def task(title, body, source_title=None):
         )
     ]
     code = code.strip()
-    return f"<article class='task'><h3>{escape(title)}</h3>{link}{md(before)}{md(examples)}<h4>Ответ на Python</h4>{python_code(code)}{workspace(code, checks)}</article>"
+    return f"<article class='task'><h3>{escape(title)}</h3>{link}{md(before)}{md(examples)}{workspace(code, checks)}</article>"
 
 
 def split_lesson(body):
@@ -513,7 +502,7 @@ def page(title, body, number=None):
     lab_assets = (
         '  <link rel="stylesheet" href="../assets/lesson-theme.css">\n'
         '  <link rel="stylesheet" href="lab.css">\n  <script defer src="lab.js"></script>\n'
-        '  <script defer src="python-editor.js"></script>\n'
+        '  <script defer src="python-editor.js?v=2"></script>\n'
         if number is not None else ""
     )
     if number is None:
@@ -540,7 +529,7 @@ def page(title, body, number=None):
   <title>{escape(title)} · Код будущего</title>
   <meta name="theme-color" content="#071621">
   <link rel="stylesheet" href="../assets/catalog.css">
-  <link rel="stylesheet" href="module.css">
+  <link rel="stylesheet" href="module.css?v=2">
   <script defer src="module.js"></script>
 {lab_assets}</head>
 <body class="{'lesson-page' if number is not None else 'catalog-page'}">
@@ -632,7 +621,7 @@ def lesson_page(number, theory, tasks, individual, question_sets):
         <noscript><p>Для интерактивного опыта включите JavaScript.</p></noscript>
       </section>
       <section id="practice">{stage(3, "Тренажёры кода")}
-      <p>Под каждым условием приведён полный ответ. Скопируйте код или откройте редактор, чтобы запустить его с данными из условия.</p>
+      <p>Код под условием можно сразу скопировать, изменить или запустить с данными из задачи.</p>
       {"".join(tasks)}</section>
       <section id="independent">{stage(4, "Самостоятельная работа")}
         <p>Решения приведены целиком. В редакторе можно проверить вывод на примерах, а пояснения связывают код с визуализатором.</p>

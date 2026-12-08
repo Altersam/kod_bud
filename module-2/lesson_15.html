@@ -6,12 +6,12 @@
   <title>Арифметика остатков · Код будущего</title>
   <meta name="theme-color" content="#071621">
   <link rel="stylesheet" href="../assets/catalog.css">
-  <link rel="stylesheet" href="module.css">
+  <link rel="stylesheet" href="module.css?v=2">
   <script defer src="module.js"></script>
   <link rel="stylesheet" href="../assets/lesson-theme.css">
   <link rel="stylesheet" href="lab.css">
   <script defer src="lab.js"></script>
-  <script defer src="python-editor.js"></script>
+  <script defer src="python-editor.js?v=2"></script>
 </head>
 <body class="lesson-page">
 <a class="skip" href="#content">Перейти к содержанию</a>
@@ -41,7 +41,7 @@
         <noscript><p>Для интерактивного опыта включите JavaScript.</p></noscript>
       </section>
       <section id="practice"><h2 class="stage"><span aria-hidden="true">03</span>Тренажёры кода</h2>
-      <p>Под каждым условием приведён полный ответ. Скопируйте код или откройте редактор, чтобы запустить его с данными из условия.</p>
+      <p>Код под условием можно сразу скопировать, изменить или запустить с данными из задачи.</p>
       <article class='task'><h3>Часы, НОД и обратный элемент</h3><p>Вычислите (10 + 5) mod 12. Найдите НОД(84, 30) алгоритмом Евклида и обратный элемент к 7 по модулю 10.</p><h4>Ответ</h4><p>(10 + 5) mod 12 = 3. Остатки для НОД — 24, 6 и 0, ответ 6. Обратный элемент равен 3, потому что 7 × 3 = 21.</p></article><article class='task'><h3>Шаги по кругу</h3><p>На круге с позициями от 0 до 11 фишка стоит на позиции <code>a</code>. Затем она делает <code>b</code> шагов. Отрицательное число шагов означает движение назад. Прочитайте два целых числа, по одному на строке, и выведите конечную позицию.</p>
 <p>Сначала предскажите результат для позиции 2 и шага −5. Затем проверьте расчёт на Python.</p><div class="table-scroll" tabindex="0" role="region" aria-label="Таблица учебного материала"><table>
 <thead>
@@ -60,54 +60,39 @@
 <td><code>0</code></td>
 </tr>
 </tbody>
-</table></div><h4>Ответ на Python</h4><div class="code"><div class="code-tools"><span>Python</span>
-      <button class="copy" type="button" hidden>Копировать код</button></div>
-      <pre><code>position = int(input())
+</table></div><div class="python-workspace" data-examples="[[&quot;2\n-5&quot;, &quot;9&quot;], [&quot;11\n1&quot;, &quot;0&quot;]]">
+      <div class="code-tools"><strong>Ответ на Python</strong>
+        <button type="button" class="python-copy" hidden>Копировать код</button></div>
+      <textarea class="python-source" rows="3" aria-label="Ответ на Python" spellcheck="false">position = int(input())
 steps = int(input())
-print((position + steps) % 12)</code></pre></div><details class="python-workspace" data-examples="[[&quot;2\n-5&quot;, &quot;9&quot;], [&quot;11\n1&quot;, &quot;0&quot;]]" hidden>
-      <summary>Открыть редактор Python</summary>
-      <div class="workspace-inputs">
-        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false">position = int(input())
-steps = int(input())
-print((position + steps) % 12)</textarea></label>
-        <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false">2
+print((position + steps) % 12)</textarea>
+      <div class="workspace-actions" hidden>
+        <label>Входные данные<textarea class="python-input" rows="2" spellcheck="false" placeholder="По условию задачи">2
 -5</textarea></label>
-      </div>
-      <div class="workspace-actions">
         <button type="button" class="python-run">Запустить</button>
         <button type='button' class='python-test'>Проверить примеры</button>
-        <button type="button" class="python-copy">Копировать код редактора</button>
         <button type="button" class="python-stop" hidden>Остановить</button>
       </div>
       <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
-    </details></article></section>
+    </div></article></section>
       <section id="independent"><h2 class="stage"><span aria-hidden="true">04</span>Самостоятельная работа</h2>
         <p>Решения приведены целиком. В редакторе можно проверить вывод на примерах, а пояснения связывают код с визуализатором.</p>
         <article class="task"><h3>Часы с обратным ходом</h3><p>Считайте позицию и число шагов с одной строки. Выведите конечную позицию на 12-часовом циферблате (0–11). Шаги могут быть отрицательными.</p>
       <div class="table-scroll"><table><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody><tr><td><pre>10 5</pre></td><td><pre>3</pre></td></tr><tr><td><pre>2 -5</pre></td><td><pre>9</pre></td></tr></tbody></table></div>
-      <h4>Ответ на Python</h4>
-      <div class="code"><div class="code-tools"><span>Python</span>
-      <button class="copy" type="button" hidden>Копировать код</button></div>
-      <pre><code>position, steps = map(int, input().split())
-print((position + steps) % 12)</code></pre></div>
-      <details class="python-workspace" data-examples="[[&quot;10 5&quot;, &quot;3&quot;], [&quot;2 -5&quot;, &quot;9&quot;]]" hidden>
-      <summary>Открыть редактор Python</summary>
-      <div class="workspace-inputs">
-        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false">position, steps = map(int, input().split())
-print((position + steps) % 12)</textarea></label>
-        <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false">10 5</textarea></label>
-      </div>
-      <div class="workspace-actions">
+      <div class="python-workspace" data-examples="[[&quot;10 5&quot;, &quot;3&quot;], [&quot;2 -5&quot;, &quot;9&quot;]]">
+      <div class="code-tools"><strong>Ответ на Python</strong>
+        <button type="button" class="python-copy" hidden>Копировать код</button></div>
+      <textarea class="python-source" rows="2" aria-label="Ответ на Python" spellcheck="false">position, steps = map(int, input().split())
+print((position + steps) % 12)</textarea>
+      <div class="workspace-actions" hidden>
+        <label>Входные данные<textarea class="python-input" rows="2" spellcheck="false" placeholder="По условию задачи">10 5</textarea></label>
         <button type="button" class="python-run">Запустить</button>
         <button type='button' class='python-test'>Проверить примеры</button>
-        <button type="button" class="python-copy">Копировать код редактора</button>
         <button type="button" class="python-stop" hidden>Остановить</button>
       </div>
       <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
-    </details>
-      <details class="solution"><summary>Подсказка и визуализатор</summary>
-        <p>На схеме начните с 10. Через два шага виден переход с 11 на 0. В коде % 12 выполняет такой переход за одну операцию. <a href="#lab">К визуализатору ↑</a></p>
-      </details>
+    </div>
+      <p class="task-explanation">На схеме начните с 10. Через два шага виден переход с 11 на 0. В коде % 12 выполняет такой переход за одну операцию. <a href="#lab">Открыть визуализатор ↑</a></p>
     </article></section>
       <section id="check"><h2 class="stage"><span aria-hidden="true">05</span>Самопроверка</h2><form class="quiz" data-correct="1">
       <fieldset><legend>Чему равен остаток от −3 по модулю 10?</legend><label><input type="radio" name="answer" value="0"><span>−3</span></label><label><input type="radio" name="answer" value="1"><span>7</span></label><label><input type="radio" name="answer" value="2"><span>3</span></label></fieldset>

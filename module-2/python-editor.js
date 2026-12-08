@@ -81,7 +81,8 @@
   }
 
   for (const editor of editors) {
-    editor.hidden = false;
+    editor.querySelector(".python-copy").hidden = false;
+    editor.querySelector(".workspace-actions").hidden = false;
     editor.addEventListener("click", async event => {
       const button = event.target.closest("button");
       if (!button) return;

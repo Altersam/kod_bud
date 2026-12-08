@@ -6,12 +6,12 @@
   <title>Проверка конфигураций AES · Код будущего</title>
   <meta name="theme-color" content="#071621">
   <link rel="stylesheet" href="../assets/catalog.css">
-  <link rel="stylesheet" href="module.css">
+  <link rel="stylesheet" href="module.css?v=2">
   <script defer src="module.js"></script>
   <link rel="stylesheet" href="../assets/lesson-theme.css">
   <link rel="stylesheet" href="lab.css">
   <script defer src="lab.js"></script>
-  <script defer src="python-editor.js"></script>
+  <script defer src="python-editor.js?v=2"></script>
 </head>
 <body class="lesson-page">
 <a class="skip" href="#content">Перейти к содержанию</a>
@@ -33,113 +33,78 @@
         <noscript><p>Для интерактивного опыта включите JavaScript.</p></noscript>
       </section>
       <section id="practice"><h2 class="stage"><span aria-hidden="true">03</span>Тренажёры кода</h2>
-      <p>Под каждым условием приведён полный ответ. Скопируйте код или откройте редактор, чтобы запустить его с данными из условия.</p>
-      <article class='task'><h3>Классификация режима</h3><p><a href="https://platforma-fa.ru/user/course/1460/20099/107010">Тренажер кода 1 на платформе ↗</a></p><p>Вывести SAFE только для сочетания GCM и YES, в остальных случаях UNSAFE.</p><h4>Ответ на Python</h4><div class="code"><div class="code-tools"><span>Python</span>
-      <button class="copy" type="button" hidden>Копировать код</button></div>
-      <pre><code>mode = input()
+      <p>Код под условием можно сразу скопировать, изменить или запустить с данными из задачи.</p>
+      <article class='task'><h3>Классификация режима</h3><p><a href="https://platforma-fa.ru/user/course/1460/20099/107010">Тренажер кода 1 на платформе ↗</a></p><p>Вывести SAFE только для сочетания GCM и YES, в остальных случаях UNSAFE.</p><div class="python-workspace" data-examples="[]">
+      <div class="code-tools"><strong>Ответ на Python</strong>
+        <button type="button" class="python-copy" hidden>Копировать код</button></div>
+      <textarea class="python-source" rows="3" aria-label="Ответ на Python" spellcheck="false">mode = input()
 auth = input()
-print(&quot;SAFE&quot; if mode == &quot;GCM&quot; and auth == &quot;YES&quot; else &quot;UNSAFE&quot;)</code></pre></div><details class="python-workspace" data-examples="[]" hidden>
-      <summary>Открыть редактор Python</summary>
-      <div class="workspace-inputs">
-        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false">mode = input()
-auth = input()
-print(&quot;SAFE&quot; if mode == &quot;GCM&quot; and auth == &quot;YES&quot; else &quot;UNSAFE&quot;)</textarea></label>
-        <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false"></textarea></label>
-      </div>
-      <div class="workspace-actions">
+print(&quot;SAFE&quot; if mode == &quot;GCM&quot; and auth == &quot;YES&quot; else &quot;UNSAFE&quot;)</textarea>
+      <div class="workspace-actions" hidden>
+        <label>Входные данные<textarea class="python-input" rows="2" spellcheck="false" placeholder="По условию задачи"></textarea></label>
         <button type="button" class="python-run">Запустить</button>
 
-        <button type="button" class="python-copy">Копировать код редактора</button>
         <button type="button" class="python-stop" hidden>Остановить</button>
       </div>
       <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
-    </details></article><article class='task'><h3>Подсчёт конфигураций ECB</h3><p><a href="https://platforma-fa.ru/user/course/1460/20099/107011">Тренажер кода 2 на платформе ↗</a></p><p>Подсчитать точные совпадения с ECB среди n режимов.</p><h4>Ответ на Python</h4><div class="code"><div class="code-tools"><span>Python</span>
-      <button class="copy" type="button" hidden>Копировать код</button></div>
-      <pre><code>count = int(input())
-print(sum(input() == &quot;ECB&quot; for _ in range(count)))</code></pre></div><details class="python-workspace" data-examples="[]" hidden>
-      <summary>Открыть редактор Python</summary>
-      <div class="workspace-inputs">
-        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false">count = int(input())
-print(sum(input() == &quot;ECB&quot; for _ in range(count)))</textarea></label>
-        <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false"></textarea></label>
-      </div>
-      <div class="workspace-actions">
+    </div></article><article class='task'><h3>Подсчёт конфигураций ECB</h3><p><a href="https://platforma-fa.ru/user/course/1460/20099/107011">Тренажер кода 2 на платформе ↗</a></p><p>Подсчитать точные совпадения с ECB среди n режимов.</p><div class="python-workspace" data-examples="[]">
+      <div class="code-tools"><strong>Ответ на Python</strong>
+        <button type="button" class="python-copy" hidden>Копировать код</button></div>
+      <textarea class="python-source" rows="2" aria-label="Ответ на Python" spellcheck="false">count = int(input())
+print(sum(input() == &quot;ECB&quot; for _ in range(count)))</textarea>
+      <div class="workspace-actions" hidden>
+        <label>Входные данные<textarea class="python-input" rows="2" spellcheck="false" placeholder="По условию задачи"></textarea></label>
         <button type="button" class="python-run">Запустить</button>
 
-        <button type="button" class="python-copy">Копировать код редактора</button>
         <button type="button" class="python-stop" hidden>Остановить</button>
       </div>
       <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
-    </details></article><article class='task'><h3>Условие учебного валидатора</h3><p><a href="https://platforma-fa.ru/user/course/1460/20099/107012">Тренажер кода 3 на платформе ↗</a></p><p>Исправить логические ошибки в проверке паролей. Для каждого пароля вывести YES, если длина не меньше восьми символов и есть цифра и заглавная буква, иначе NO.</p><h4>Ответ на Python</h4><div class="code"><div class="code-tools"><span>Python</span>
-      <button class="copy" type="button" hidden>Копировать код</button></div>
-      <pre><code>def is_strong(password):
+    </div></article><article class='task'><h3>Условие учебного валидатора</h3><p><a href="https://platforma-fa.ru/user/course/1460/20099/107012">Тренажер кода 3 на платформе ↗</a></p><p>Исправить логические ошибки в проверке паролей. Для каждого пароля вывести YES, если длина не меньше восьми символов и есть цифра и заглавная буква, иначе NO.</p><div class="python-workspace" data-examples="[]">
+      <div class="code-tools"><strong>Ответ на Python</strong>
+        <button type="button" class="python-copy" hidden>Копировать код</button></div>
+      <textarea class="python-source" rows="8" aria-label="Ответ на Python" spellcheck="false">def is_strong(password):
     has_digit = any(char.isdigit() for char in password)
     has_upper = any(char.isupper() for char in password)
     return len(password) &gt;= 8 and has_digit and has_upper
 
 
 for _ in range(int(input())):
-    print(&quot;YES&quot; if is_strong(input()) else &quot;NO&quot;)</code></pre></div><details class="python-workspace" data-examples="[]" hidden>
-      <summary>Открыть редактор Python</summary>
-      <div class="workspace-inputs">
-        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false">def is_strong(password):
-    has_digit = any(char.isdigit() for char in password)
-    has_upper = any(char.isupper() for char in password)
-    return len(password) &gt;= 8 and has_digit and has_upper
-
-
-for _ in range(int(input())):
-    print(&quot;YES&quot; if is_strong(input()) else &quot;NO&quot;)</textarea></label>
-        <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false"></textarea></label>
-      </div>
-      <div class="workspace-actions">
+    print(&quot;YES&quot; if is_strong(input()) else &quot;NO&quot;)</textarea>
+      <div class="workspace-actions" hidden>
+        <label>Входные данные<textarea class="python-input" rows="2" spellcheck="false" placeholder="По условию задачи"></textarea></label>
         <button type="button" class="python-run">Запустить</button>
 
-        <button type="button" class="python-copy">Копировать код редактора</button>
         <button type="button" class="python-stop" hidden>Остановить</button>
       </div>
       <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
-    </details></article><article class='task'><h3>Что скрывает метка OK?</h3><p>В учебной задаче CBC, CTR и GCM получают OK. Предложите минимум две дополнительные проверки для каждой конфигурации.</p><h4>Ответ</h4><p>Для CBC проверьте свежий непредсказуемый IV и аутентификацию IV и шифртекста. Для CTR — отсутствие повторов значений счётчика под ключом и отдельную аутентификацию. Для GCM — уникальность nonce и отказ при ошибке проверки тега.</p></article></section>
+    </div></article><article class='task'><h3>Что скрывает метка OK?</h3><p>В учебной задаче CBC, CTR и GCM получают OK. Предложите минимум две дополнительные проверки для каждой конфигурации.</p><h4>Ответ</h4><p>Для CBC проверьте свежий непредсказуемый IV и аутентификацию IV и шифртекста. Для CTR — отсутствие повторов значений счётчика под ключом и отдельную аутентификацию. Для GCM — уникальность nonce и отказ при ошибке проверки тега.</p></article></section>
       <section id="independent"><h2 class="stage"><span aria-hidden="true">04</span>Самостоятельная работа</h2>
         <p>Решения приведены целиком. В редакторе можно проверить вывод на примерах, а пояснения связывают код с визуализатором.</p>
         <article class="task"><h3>Контроль условий AES-GCM</h3><p>Считайте два флага (0 или 1) с одной строки: повтор nonce под тем же ключом и подтверждение тега. Выведите NONCE, если был повтор, TAG, если тег не подтверждён, или ACCEPT.</p>
       <div class="table-scroll"><table><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody><tr><td><pre>1 1</pre></td><td><pre>NONCE</pre></td></tr><tr><td><pre>0 0</pre></td><td><pre>TAG</pre></td></tr><tr><td><pre>0 1</pre></td><td><pre>ACCEPT</pre></td></tr></tbody></table></div>
-      <h4>Ответ на Python</h4>
-      <div class="code"><div class="code-tools"><span>Python</span>
-      <button class="copy" type="button" hidden>Копировать код</button></div>
-      <pre><code>repeated, valid_tag = map(int, input().split())
+      <div class="python-workspace" data-examples="[[&quot;1 1&quot;, &quot;NONCE&quot;], [&quot;0 0&quot;, &quot;TAG&quot;], [&quot;0 1&quot;, &quot;ACCEPT&quot;]]">
+      <div class="code-tools"><strong>Ответ на Python</strong>
+        <button type="button" class="python-copy" hidden>Копировать код</button></div>
+      <textarea class="python-source" rows="7" aria-label="Ответ на Python" spellcheck="false">repeated, valid_tag = map(int, input().split())
 if repeated:
     print(&quot;NONCE&quot;)
 elif not valid_tag:
     print(&quot;TAG&quot;)
 else:
-    print(&quot;ACCEPT&quot;)</code></pre></div>
-      <details class="python-workspace" data-examples="[[&quot;1 1&quot;, &quot;NONCE&quot;], [&quot;0 0&quot;, &quot;TAG&quot;], [&quot;0 1&quot;, &quot;ACCEPT&quot;]]" hidden>
-      <summary>Открыть редактор Python</summary>
-      <div class="workspace-inputs">
-        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false">repeated, valid_tag = map(int, input().split())
-if repeated:
-    print(&quot;NONCE&quot;)
-elif not valid_tag:
-    print(&quot;TAG&quot;)
-else:
-    print(&quot;ACCEPT&quot;)</textarea></label>
-        <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false">1 1</textarea></label>
-      </div>
-      <div class="workspace-actions">
+    print(&quot;ACCEPT&quot;)</textarea>
+      <div class="workspace-actions" hidden>
+        <label>Входные данные<textarea class="python-input" rows="2" spellcheck="false" placeholder="По условию задачи">1 1</textarea></label>
         <button type="button" class="python-run">Запустить</button>
         <button type='button' class='python-test'>Проверить примеры</button>
-        <button type="button" class="python-copy">Копировать код редактора</button>
         <button type="button" class="python-stop" hidden>Остановить</button>
       </div>
       <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
-    </details>
-      <details class="solution"><summary>Подсказка и визуализатор</summary>
-        <p>Сопоставьте флаги с лабораторией. Повтор nonce останавливает шифрование, а проверка тега относится к стороне получателя. <a href="#lab">К визуализатору ↑</a></p>
-      </details>
-    </article><article class='task'><h3>Регистр в имени режима</h3><p><a href="https://platforma-fa.ru/user/course/1460/20099/107013">Задание для самостоятельной работы на платформе ↗</a></p><p>Реализовать is_secure_mode без учёта регистра. Для CBC, CTR и GCM вернуть OK, для ECB — INSECURE, иначе UNKNOWN.</p><h4>Ответ на Python</h4><div class="code"><div class="code-tools"><span>Python</span>
-      <button class="copy" type="button" hidden>Копировать код</button></div>
-      <pre><code>def is_secure_mode(mode_name):
+    </div>
+      <p class="task-explanation">Сопоставьте флаги с лабораторией. Повтор nonce останавливает шифрование, а проверка тега относится к стороне получателя. <a href="#lab">Открыть визуализатор ↑</a></p>
+    </article><article class='task'><h3>Регистр в имени режима</h3><p><a href="https://platforma-fa.ru/user/course/1460/20099/107013">Задание для самостоятельной работы на платформе ↗</a></p><p>Реализовать is_secure_mode без учёта регистра. Для CBC, CTR и GCM вернуть OK, для ECB — INSECURE, иначе UNKNOWN.</p><div class="python-workspace" data-examples="[]">
+      <div class="code-tools"><strong>Ответ на Python</strong>
+        <button type="button" class="python-copy" hidden>Копировать код</button></div>
+      <textarea class="python-source" rows="10" aria-label="Ответ на Python" spellcheck="false">def is_secure_mode(mode_name):
     mode = mode_name.upper()
     if mode in {&quot;CBC&quot;, &quot;CTR&quot;, &quot;GCM&quot;}:
         return &quot;OK&quot;
@@ -148,29 +113,15 @@ else:
     return &quot;UNKNOWN&quot;
 
 
-print(is_secure_mode(input()))</code></pre></div><details class="python-workspace" data-examples="[]" hidden>
-      <summary>Открыть редактор Python</summary>
-      <div class="workspace-inputs">
-        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false">def is_secure_mode(mode_name):
-    mode = mode_name.upper()
-    if mode in {&quot;CBC&quot;, &quot;CTR&quot;, &quot;GCM&quot;}:
-        return &quot;OK&quot;
-    if mode == &quot;ECB&quot;:
-        return &quot;INSECURE&quot;
-    return &quot;UNKNOWN&quot;
-
-
-print(is_secure_mode(input()))</textarea></label>
-        <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false"></textarea></label>
-      </div>
-      <div class="workspace-actions">
+print(is_secure_mode(input()))</textarea>
+      <div class="workspace-actions" hidden>
+        <label>Входные данные<textarea class="python-input" rows="2" spellcheck="false" placeholder="По условию задачи"></textarea></label>
         <button type="button" class="python-run">Запустить</button>
 
-        <button type="button" class="python-copy">Копировать код редактора</button>
         <button type="button" class="python-stop" hidden>Остановить</button>
       </div>
       <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
-    </details></article></section>
+    </div></article></section>
       <section id="check"><h2 class="stage"><span aria-hidden="true">05</span>Самопроверка</h2><form class="quiz" data-correct="0">
       <fieldset><legend>Два процесса шифруют AES-GCM под одним ключом. Какое требование действует для их nonce?</legend><label><input type="radio" name="answer" value="0"><span>Уникальность среди всех сообщений под этим ключом</span></label><label><input type="radio" name="answer" value="1"><span>Уникальность внутри каждого процесса</span></label><label><input type="radio" name="answer" value="2"><span>Достаточно скрывать nonce от получателя</span></label></fieldset>
       <button type="submit" hidden>Проверить</button>

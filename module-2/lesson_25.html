@@ -6,12 +6,12 @@
   <title>Хранение паролей и случайная соль · Код будущего</title>
   <meta name="theme-color" content="#071621">
   <link rel="stylesheet" href="../assets/catalog.css">
-  <link rel="stylesheet" href="module.css">
+  <link rel="stylesheet" href="module.css?v=2">
   <script defer src="module.js"></script>
   <link rel="stylesheet" href="../assets/lesson-theme.css">
   <link rel="stylesheet" href="lab.css">
   <script defer src="lab.js"></script>
-  <script defer src="python-editor.js"></script>
+  <script defer src="python-editor.js?v=2"></script>
 </head>
 <body class="lesson-page">
 <a class="skip" href="#content">Перейти к содержанию</a>
@@ -36,31 +36,23 @@
         <noscript><p>Для интерактивного опыта включите JavaScript.</p></noscript>
       </section>
       <section id="practice"><h2 class="stage"><span aria-hidden="true">03</span>Тренажёры кода</h2>
-      <p>Под каждым условием приведён полный ответ. Скопируйте код или откройте редактор, чтобы запустить его с данными из условия.</p>
-      <article class='task'><h3>Поиск записей без соли</h3><p><a href="https://platforma-fa.ru/user/course/1460/20105/100872">Тренажер кода на платформе ↗</a></p><p>Среди n записей вида login salt подсчитать записи с маркером отсутствующей соли NONE.</p><h4>Ответ на Python</h4><div class="code"><div class="code-tools"><span>Python</span>
-      <button class="copy" type="button" hidden>Копировать код</button></div>
-      <pre><code>missing = 0
+      <p>Код под условием можно сразу скопировать, изменить или запустить с данными из задачи.</p>
+      <article class='task'><h3>Поиск записей без соли</h3><p><a href="https://platforma-fa.ru/user/course/1460/20105/100872">Тренажер кода на платформе ↗</a></p><p>Среди n записей вида login salt подсчитать записи с маркером отсутствующей соли NONE.</p><div class="python-workspace" data-examples="[]">
+      <div class="code-tools"><strong>Ответ на Python</strong>
+        <button type="button" class="python-copy" hidden>Копировать код</button></div>
+      <textarea class="python-source" rows="5" aria-label="Ответ на Python" spellcheck="false">missing = 0
 for _ in range(int(input())):
     login, salt = input().split()
     missing += salt == &quot;NONE&quot;
-print(missing)</code></pre></div><details class="python-workspace" data-examples="[]" hidden>
-      <summary>Открыть редактор Python</summary>
-      <div class="workspace-inputs">
-        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false">missing = 0
-for _ in range(int(input())):
-    login, salt = input().split()
-    missing += salt == &quot;NONE&quot;
-print(missing)</textarea></label>
-        <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false"></textarea></label>
-      </div>
-      <div class="workspace-actions">
+print(missing)</textarea>
+      <div class="workspace-actions" hidden>
+        <label>Входные данные<textarea class="python-input" rows="2" spellcheck="false" placeholder="По условию задачи"></textarea></label>
         <button type="button" class="python-run">Запустить</button>
 
-        <button type="button" class="python-copy">Копировать код редактора</button>
         <button type="button" class="python-stop" hidden>Остановить</button>
       </div>
       <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
-    </details></article><article class='task'><h3>Оценка каждой записи о пароле</h3><p><a href="https://platforma-fa.ru/user/course/1460/20105/105930">Практическая презентация, слайды 10–11 ↗</a></p><p>После количества записей идут тройки <code>login algo salt</code>. Для MD5 и SHA1 вывести <code>WEAK</code> при любом значении соли. Для прочих алгоритмов маркер <code>NONE</code> даёт <code>MEDIUM</code>, любая другая соль — <code>GOOD</code>. По правилам задачи выводится только оценка.</p><p><strong>Ввод</strong></p>
+    </div></article><article class='task'><h3>Оценка каждой записи о пароле</h3><p><a href="https://platforma-fa.ru/user/course/1460/20105/105930">Практическая презентация, слайды 10–11 ↗</a></p><p>После количества записей идут тройки <code>login algo salt</code>. Для MD5 и SHA1 вывести <code>WEAK</code> при любом значении соли. Для прочих алгоритмов маркер <code>NONE</code> даёт <code>MEDIUM</code>, любая другая соль — <code>GOOD</code>. По правилам задачи выводится только оценка.</p><p><strong>Ввод</strong></p>
 <pre><code class="language-text">3
 alice bcrypt abc123
 bob SHA1 xyz
@@ -70,78 +62,57 @@ ivan SHA256 NONE
 <pre><code class="language-text">GOOD
 WEAK
 MEDIUM
-</code></pre><h4>Ответ на Python</h4><div class="code"><div class="code-tools"><span>Python</span>
-      <button class="copy" type="button" hidden>Копировать код</button></div>
-      <pre><code>for _ in range(int(input())):
+</code></pre><div class="python-workspace" data-examples="[]">
+      <div class="code-tools"><strong>Ответ на Python</strong>
+        <button type="button" class="python-copy" hidden>Копировать код</button></div>
+      <textarea class="python-source" rows="8" aria-label="Ответ на Python" spellcheck="false">for _ in range(int(input())):
     login, algorithm, salt = input().split()
     if algorithm in {&quot;MD5&quot;, &quot;SHA1&quot;}:
         print(&quot;WEAK&quot;)
     elif salt == &quot;NONE&quot;:
         print(&quot;MEDIUM&quot;)
     else:
-        print(&quot;GOOD&quot;)</code></pre></div><details class="python-workspace" data-examples="[]" hidden>
-      <summary>Открыть редактор Python</summary>
-      <div class="workspace-inputs">
-        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false">for _ in range(int(input())):
-    login, algorithm, salt = input().split()
-    if algorithm in {&quot;MD5&quot;, &quot;SHA1&quot;}:
-        print(&quot;WEAK&quot;)
-    elif salt == &quot;NONE&quot;:
-        print(&quot;MEDIUM&quot;)
-    else:
-        print(&quot;GOOD&quot;)</textarea></label>
-        <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false"></textarea></label>
-      </div>
-      <div class="workspace-actions">
+        print(&quot;GOOD&quot;)</textarea>
+      <div class="workspace-actions" hidden>
+        <label>Входные данные<textarea class="python-input" rows="2" spellcheck="false" placeholder="По условию задачи"></textarea></label>
         <button type="button" class="python-run">Запустить</button>
 
-        <button type="button" class="python-copy">Копировать код редактора</button>
         <button type="button" class="python-stop" hidden>Остановить</button>
       </div>
       <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
-    </details></article><article class='task'><h3>Есть ли в строке соль</h3><p><a href="https://platforma-fa.ru/user/course/1460/20105/105930">Практическая презентация, слайд 12 ↗</a></p><p>Программа получает одну строку. Для пустой строки выведите <code>NO SALT</code>, для непустой — <code>SALTED</code>. В этой задаче «пустая» означает длину 0.</p><p><strong>Ввод</strong> — одна пустая строка (нажмите Enter).</p>
+    </div></article><article class='task'><h3>Есть ли в строке соль</h3><p><a href="https://platforma-fa.ru/user/course/1460/20105/105930">Практическая презентация, слайд 12 ↗</a></p><p>Программа получает одну строку. Для пустой строки выведите <code>NO SALT</code>, для непустой — <code>SALTED</code>. В этой задаче «пустая» означает длину 0.</p><p><strong>Ввод</strong> — одна пустая строка (нажмите Enter).</p>
 <p><strong>Вывод</strong></p>
 <pre><code class="language-text">NO SALT
-</code></pre><h4>Ответ на Python</h4><div class="code"><div class="code-tools"><span>Python</span>
-      <button class="copy" type="button" hidden>Копировать код</button></div>
-      <pre><code>salt = input()
-print(&quot;SALTED&quot; if salt else &quot;NO SALT&quot;)</code></pre></div><details class="python-workspace" data-examples="[]" hidden>
-      <summary>Открыть редактор Python</summary>
-      <div class="workspace-inputs">
-        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false">salt = input()
-print(&quot;SALTED&quot; if salt else &quot;NO SALT&quot;)</textarea></label>
-        <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false"></textarea></label>
-      </div>
-      <div class="workspace-actions">
+</code></pre><div class="python-workspace" data-examples="[]">
+      <div class="code-tools"><strong>Ответ на Python</strong>
+        <button type="button" class="python-copy" hidden>Копировать код</button></div>
+      <textarea class="python-source" rows="2" aria-label="Ответ на Python" spellcheck="false">salt = input()
+print(&quot;SALTED&quot; if salt else &quot;NO SALT&quot;)</textarea>
+      <div class="workspace-actions" hidden>
+        <label>Входные данные<textarea class="python-input" rows="2" spellcheck="false" placeholder="По условию задачи"></textarea></label>
         <button type="button" class="python-run">Запустить</button>
 
-        <button type="button" class="python-copy">Копировать код редактора</button>
         <button type="button" class="python-stop" hidden>Остановить</button>
       </div>
       <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
-    </details></article><article class='task'><h3>Классификация имени алгоритма</h3><p><a href="https://platforma-fa.ru/user/course/1460/20105/105930">Практическая презентация, слайд 13 ↗</a></p><p>По одному названию алгоритма выведите <code>WEAK</code> для <code>MD5</code> и <code>SHA1</code>. В остальных случаях ответ <code>CHECK</code> означает, что требуется дополнительная проверка.</p><p><strong>Ввод</strong></p>
+    </div></article><article class='task'><h3>Классификация имени алгоритма</h3><p><a href="https://platforma-fa.ru/user/course/1460/20105/105930">Практическая презентация, слайд 13 ↗</a></p><p>По одному названию алгоритма выведите <code>WEAK</code> для <code>MD5</code> и <code>SHA1</code>. В остальных случаях ответ <code>CHECK</code> означает, что требуется дополнительная проверка.</p><p><strong>Ввод</strong></p>
 <pre><code class="language-text">SHA1
 </code></pre>
 <p><strong>Вывод</strong></p>
 <pre><code class="language-text">WEAK
-</code></pre><h4>Ответ на Python</h4><div class="code"><div class="code-tools"><span>Python</span>
-      <button class="copy" type="button" hidden>Копировать код</button></div>
-      <pre><code>algorithm = input()
-print(&quot;WEAK&quot; if algorithm in {&quot;MD5&quot;, &quot;SHA1&quot;} else &quot;CHECK&quot;)</code></pre></div><details class="python-workspace" data-examples="[]" hidden>
-      <summary>Открыть редактор Python</summary>
-      <div class="workspace-inputs">
-        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false">algorithm = input()
-print(&quot;WEAK&quot; if algorithm in {&quot;MD5&quot;, &quot;SHA1&quot;} else &quot;CHECK&quot;)</textarea></label>
-        <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false"></textarea></label>
-      </div>
-      <div class="workspace-actions">
+</code></pre><div class="python-workspace" data-examples="[]">
+      <div class="code-tools"><strong>Ответ на Python</strong>
+        <button type="button" class="python-copy" hidden>Копировать код</button></div>
+      <textarea class="python-source" rows="2" aria-label="Ответ на Python" spellcheck="false">algorithm = input()
+print(&quot;WEAK&quot; if algorithm in {&quot;MD5&quot;, &quot;SHA1&quot;} else &quot;CHECK&quot;)</textarea>
+      <div class="workspace-actions" hidden>
+        <label>Входные данные<textarea class="python-input" rows="2" spellcheck="false" placeholder="По условию задачи"></textarea></label>
         <button type="button" class="python-run">Запустить</button>
 
-        <button type="button" class="python-copy">Копировать код редактора</button>
         <button type="button" class="python-stop" hidden>Остановить</button>
       </div>
       <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
-    </details></article><article class='task'><h3>Разберите запись Argon2id</h3><p>Какие части протокол проверки должен получить из записи вида <code>$argon2id$v=19$m=…,t=…,p=…$соль$верификатор</code>? Почему два одинаковых тестовых пароля должны давать разные записи?</p><h4>Ответ</h4><p>Алгоритм, версия, параметры памяти, проходов и параллелизма, соль и верификатор. Библиотека при регистрации создаёт отдельную случайную соль для каждой записи. При входе она использует соль и параметры сохранённой записи.</p></article></section>
+    </div></article><article class='task'><h3>Разберите запись Argon2id</h3><p>Какие части протокол проверки должен получить из записи вида <code>$argon2id$v=19$m=…,t=…,p=…$соль$верификатор</code>? Почему два одинаковых тестовых пароля должны давать разные записи?</p><h4>Ответ</h4><p>Алгоритм, версия, параметры памяти, проходов и параллелизма, соль и верификатор. Библиотека при регистрации создаёт отдельную случайную соль для каждой записи. При входе она использует соль и параметры сохранённой записи.</p></article></section>
       <section id="independent"><h2 class="stage"><span aria-hidden="true">04</span>Самостоятельная работа</h2>
         <p>Решения приведены целиком. В редакторе можно проверить вывод на примерах, а пояснения связывают код с визуализатором.</p>
         <article class="task"><h3>Аудит уникальности солей</h3><p>Считайте число учебных записей, затем по одной условной соли на строку. Выведите число повторов сверх первого появления каждой соли.</p>
@@ -152,35 +123,25 @@ a4
 a4</pre></td><td><pre>2</pre></td></tr><tr><td><pre>2
 a4
 b7</pre></td><td><pre>0</pre></td></tr></tbody></table></div>
-      <h4>Ответ на Python</h4>
-      <div class="code"><div class="code-tools"><span>Python</span>
-      <button class="copy" type="button" hidden>Копировать код</button></div>
-      <pre><code>count = int(input())
+      <div class="python-workspace" data-examples="[[&quot;4\na4\nb7\na4\na4&quot;, &quot;2&quot;], [&quot;2\na4\nb7&quot;, &quot;0&quot;]]">
+      <div class="code-tools"><strong>Ответ на Python</strong>
+        <button type="button" class="python-copy" hidden>Копировать код</button></div>
+      <textarea class="python-source" rows="3" aria-label="Ответ на Python" spellcheck="false">count = int(input())
 salts = [input() for _ in range(count)]
-print(count - len(set(salts)))</code></pre></div>
-      <details class="python-workspace" data-examples="[[&quot;4\na4\nb7\na4\na4&quot;, &quot;2&quot;], [&quot;2\na4\nb7&quot;, &quot;0&quot;]]" hidden>
-      <summary>Открыть редактор Python</summary>
-      <div class="workspace-inputs">
-        <label>Код Python<textarea class="python-source" rows="8" spellcheck="false">count = int(input())
-salts = [input() for _ in range(count)]
-print(count - len(set(salts)))</textarea></label>
-        <label>Входные данные<textarea class="python-input" rows="4" spellcheck="false">4
+print(count - len(set(salts)))</textarea>
+      <div class="workspace-actions" hidden>
+        <label>Входные данные<textarea class="python-input" rows="2" spellcheck="false" placeholder="По условию задачи">4
 a4
 b7
 a4
 a4</textarea></label>
-      </div>
-      <div class="workspace-actions">
         <button type="button" class="python-run">Запустить</button>
         <button type='button' class='python-test'>Проверить примеры</button>
-        <button type="button" class="python-copy">Копировать код редактора</button>
         <button type="button" class="python-stop" hidden>Остановить</button>
       </div>
       <p class="python-status" role="status"></p><pre class="python-output" hidden></pre>
-    </details>
-      <details class="solution"><summary>Подсказка и визуализатор</summary>
-        <p>Сравните варианты с разными и одинаковыми солями. Размер множества показывает число уникальных значений. <a href="#lab">К визуализатору ↑</a></p>
-      </details>
+    </div>
+      <p class="task-explanation">Сравните варианты с разными и одинаковыми солями. Размер множества показывает число уникальных значений. <a href="#lab">Открыть визуализатор ↑</a></p>
     </article></section>
       <section id="check"><h2 class="stage"><span aria-hidden="true">05</span>Самопроверка</h2><form class="quiz" data-correct="0">
       <fieldset><legend>Где можно хранить случайную соль записи пароля?</legend><label><input type="radio" name="answer" value="0"><span>Рядом с верификатором и параметрами</span></label><label><input type="radio" name="answer" value="1"><span>Только в оперативной памяти</span></label><label><input type="radio" name="answer" value="2"><span>Только на устройстве пользователя</span></label></fieldset>
