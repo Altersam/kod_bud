@@ -6,25 +6,31 @@
   <title>PKI, сертификаты и цифровые подписи · Код будущего</title>
   <link rel="stylesheet" href="module.css">
   <script defer src="module.js"></script>
+  <link rel="stylesheet" href="lab.css">
+  <script defer src="lab.js"></script>
 </head>
 <body>
 <a class="skip" href="#content">Перейти к содержанию</a>
 <header class="top"><nav class="wrap" aria-label="Навигация курса">
-  <a href="../index.html">Код будущего</a><a href="index.html">Модуль II</a>
+  <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">⌁</span> Код будущего</a>
+  <a class="top-module" href="index.html">Модуль II <span aria-hidden="true">↗</span></a>
 </nav></header>
 
-<main class="wrap" id="content">
-  <header class="hero"><p class="kicker">Модуль II / Занятие 27</p><h1>PKI, сертификаты и цифровые подписи</h1><p class="lead">Проверяем цепочку, имя узла и подпись документа.</p></header>
+<main class="wrap lesson" id="content">
+  <header class="hero pki"><div class="hero-copy"><p class="kicker">Занятие 27 · Сертификаты, подписи и аудит</p><h1>PKI, сертификаты и цифровые подписи</h1><p class="lead">Проверяем цепочку, имя узла и подпись документа.</p></div><div class="lesson-art" aria-hidden="true"><span class="lesson-number">27</span><span class="diagram diagram-27" aria-hidden="true"><span>корень</span><span>УЦ</span><span>сертификат</span></span></div></header>
   <div class="lesson-layout">
-    <aside><nav class="chapter-nav" aria-label="Разделы занятия"><a href="#theory">Теория</a><a href="#practice">Практика</a><a href="#check">Самопроверка</a><a href="#materials">Материалы</a></nav></aside>
+    <aside><nav class="chapter-nav" aria-label="Разделы занятия"><a class="back-link" href="index.html">← Все занятия</a><a href="#theory"><span aria-hidden="true">01</span>Теория</a><a href="#lab"><span aria-hidden="true">02</span>Лаборатория</a><a href="#practice"><span aria-hidden="true">03</span>Практика</a><a href="#check"><span aria-hidden="true">04</span>Самопроверка</a><a href="#materials"><span aria-hidden="true">05</span>Материалы</a></nav></aside>
     <div class="lesson-body">
-      <section id="theory"><h2>Теория</h2><p>PKI связывает открытый ключ с субъектом через сертификат, подписанный удостоверяющим центром. Сертификат X.509 содержит сведения о владельце и издателе, открытый ключ, срок действия, серийный номер и подпись издателя. При проверке строят цепочку до доверенного корня, проверяют подписи, область применения, срок действия и сведения об отзыве. В TLS клиент также сопоставляет имя узла с сертификатом. Цифровую подпись создают закрытым ключом и проверяют открытым; в описании курса упомянуты RSA-PSS и ECDSA.</p>
+      <section id="theory"><h2 class="stage"><span aria-hidden="true">01</span>Теория</h2><p>PKI связывает открытый ключ с субъектом через сертификат, подписанный удостоверяющим центром. Сертификат X.509 содержит сведения о владельце и издателе, открытый ключ, срок действия, серийный номер и подпись издателя. При проверке строят цепочку до доверенного корня, проверяют подписи, область применения, срок действия и сведения об отзыве. В TLS клиент также сопоставляет имя узла с сертификатом. Цифровую подпись создают закрытым ключом и проверяют открытым; в описании курса упомянуты RSA-PSS и ECDSA.</p>
 <h3>По слайдам</h3>
 <p><strong>Лекция, слайды 3–8.</strong> Когда браузер получает открытый ключ сервера, для установления личности ему нужно доказательство связи ключа с доменом. В PKI эту связь удостоверяет сертификат X.509, подписанный центром сертификации. Для разбора сертификата нужны владелец, издатель, открытый ключ, серийный номер, сроки действия и расширения. При проверке имени сайта используют Subject Alternative Name (SAN).</p>
 <p>Браузер строит и проверяет путь от конечного сертификата через промежуточный центр до корня, которому доверяет локально. На каждом этапе проверяются подписи и применимые ограничения. Сертификат с истёкшим сроком не становится действительным из-за правильной подписи. Отзыв до истечения срока отражают списки CRL и ответы OCSP. При OCSP stapling сервер передаёт клиенту полученный от службы ответ. Проверки DV, OV и EV различаются объёмом проверки владельца при выдаче сертификата. В основе DV лежит подтверждение контроля домена.</p>
 <p><strong>Лекция, слайды 9–13.</strong> Отправитель создаёт подпись закрытым ключом, получатель проверяет её по данным и открытому ключу. Изменение сообщения нарушает проверку. В лекции разобраны RSA-PSS и ECDSA, а на практике — Ed25519. Проверка подписи отвечает на вопрос о соответствии сообщению и ключу. Доверие к владельцу этого ключа устанавливается отдельно. Самоподписанный сертификат подходит для среды, где ключ или корень заранее надёжно распространён среди клиентов.</p>
 <p><strong>Лекция, слайды 14–17.</strong> В ходе TLS-рукопожатия стороны согласуют параметры, сервер предъявляет цепочку сертификатов и доказывает владение закрытым ключом. После проверки рукопожатия трафик защищается сеансовыми ключами, например с AES-GCM или ChaCha20-Poly1305. Журналы Certificate Transparency делают выпуск сертификатов наблюдаемым. В разборе инцидента с центром сертификации показано, почему системе нужны и мониторинг выпуска, и возможность прекратить доверие к скомпрометированному центру.</p></section>
-      <section id="practice"><h2>Практика</h2>
+      <section id="lab" class="lab-section" data-lab="27"><h2 class="stage"><span aria-hidden="true">02</span>Интерактивная лаборатория</h2><div class="lab-content"></div>
+        <noscript><p>Для интерактивного опыта включите JavaScript.</p></noscript>
+      </section>
+      <section id="practice"><h2 class="stage"><span aria-hidden="true">03</span>Практика</h2>
       <p>Сначала решите задачу самостоятельно. В задачах на Python читайте входные данные с новой строки, если в условии указан отдельный параметр. Примеры можно запускать по одному.</p>
       <article class='task'><h3>Статус сертификата</h3><p>Преобразовать статус сертификата VALID в TRUST, любой другой в REJECT.</p><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
       <button class="copy" type="button" hidden>Копировать код</button></div>
@@ -78,7 +84,7 @@ invoice FAIL
     document, certificate, signature = input().split()
     verified = certificate == &quot;VALID&quot; and signature == &quot;VERIFIED&quot;
     print(document, &quot;OK&quot; if verified else &quot;FAIL&quot;)</code></pre></div></details></article><article class='task'><h3>Проверьте доверие к документу</h3><p>Предложенный документ имеет верную подпись, но промежуточный сертификат просрочен. Какое решение должен принять проверяющий? Что изменится, если сертификат действителен, но подпись не совпадает?</p><details class='solution'><summary>Показать решение</summary><p>В первом случае отклоните документ из-за проверки цепочки. Во втором — из-за проверки подписи. Для принятия документа требуются обе проверки.</p></details></article></section>
-      <section id="check"><h2>Самопроверка</h2><form class="quiz" data-correct="1">
+      <section id="check"><h2 class="stage"><span aria-hidden="true">04</span>Самопроверка</h2><form class="quiz" data-correct="1">
       <fieldset><legend>Подпись документа верна. Сертификат подписанта просрочен. Что следует из этих данных?</legend><label><input type="radio" name="answer" value="0"><span>Можно доверять документу без проверок</span></label><label><input type="radio" name="answer" value="1"><span>Подпись соответствует ключу, а проверка срока сертификата не пройдена</span></label><label><input type="radio" name="answer" value="2"><span>Подпись автоматически продлевает сертификат</span></label></fieldset>
       <button type="submit" hidden>Проверить</button>
       <p class="feedback" aria-live="polite"></p>

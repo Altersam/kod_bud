@@ -6,19 +6,22 @@
   <title>AES и режимы шифрования · Код будущего</title>
   <link rel="stylesheet" href="module.css">
   <script defer src="module.js"></script>
+  <link rel="stylesheet" href="lab.css">
+  <script defer src="lab.js"></script>
 </head>
 <body>
 <a class="skip" href="#content">Перейти к содержанию</a>
 <header class="top"><nav class="wrap" aria-label="Навигация курса">
-  <a href="../index.html">Код будущего</a><a href="index.html">Модуль II</a>
+  <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">⌁</span> Код будущего</a>
+  <a class="top-module" href="index.html">Модуль II <span aria-hidden="true">↗</span></a>
 </nav></header>
 
-<main class="wrap" id="content">
-  <header class="hero"><p class="kicker">Модуль II / Занятие 21</p><h1>AES и режимы шифрования</h1><p class="lead">Сравниваем ECB, CBC и GCM, различаем размер блока, ключа и шифртекста.</p></header>
+<main class="wrap lesson" id="content">
+  <header class="hero aes"><div class="hero-copy"><p class="kicker">Занятие 21 · Симметричное шифрование AES</p><h1>AES и режимы шифрования</h1><p class="lead">Сравниваем ECB, CBC и GCM, различаем размер блока, ключа и шифртекста.</p></div><div class="lesson-art" aria-hidden="true"><span class="lesson-number">21</span><span class="diagram diagram-21" aria-hidden="true"><span>блок</span><span>AES</span><span>шифртекст</span></span></div></header>
   <div class="lesson-layout">
-    <aside><nav class="chapter-nav" aria-label="Разделы занятия"><a href="#theory">Теория</a><a href="#practice">Практика</a><a href="#check">Самопроверка</a><a href="#materials">Материалы</a></nav></aside>
+    <aside><nav class="chapter-nav" aria-label="Разделы занятия"><a class="back-link" href="index.html">← Все занятия</a><a href="#theory"><span aria-hidden="true">01</span>Теория</a><a href="#lab"><span aria-hidden="true">02</span>Лаборатория</a><a href="#practice"><span aria-hidden="true">03</span>Практика</a><a href="#check"><span aria-hidden="true">04</span>Самопроверка</a><a href="#materials"><span aria-hidden="true">05</span>Материалы</a></nav></aside>
     <div class="lesson-body">
-      <section id="theory"><h2>Теория</h2><p>AES шифрует блоки по 128 бит (16 байтов). Размер ключа можно выбирать отдельно — 128, 192 или 256 бит. Режим определяет, как обработать несколько блоков. В ECB одинаковые открытые блоки при одном ключе дают одинаковые шифроблоки и раскрывают повторения. В GCM получатель проверяет тег аутентификации. Для каждого шифрования под одним ключом нужен уникальный nonce, который можно передавать вместе с шифртекстом. На практических слайдах разбирают число блоков и дополнительное место для параметров режима.</p>
+      <section id="theory"><h2 class="stage"><span aria-hidden="true">01</span>Теория</h2><p>AES шифрует блоки по 128 бит (16 байтов). Размер ключа можно выбирать отдельно — 128, 192 или 256 бит. Режим определяет, как обработать несколько блоков. В ECB одинаковые открытые блоки при одном ключе дают одинаковые шифроблоки и раскрывают повторения. В GCM получатель проверяет тег аутентификации. Для каждого шифрования под одним ключом нужен уникальный nonce, который можно передавать вместе с шифртекстом. На практических слайдах разбирают число блоков и дополнительное место для параметров режима.</p>
 <h3>По слайдам</h3>
 <p><strong>Лекция, слайды 3–6.</strong> Алиса и Боб используют один секретный ключ для шифрования и расшифрования. Базовая операция AES всегда принимает блок из 16 байтов. Ключи длиной 128, 192 и 256 бит соответствуют 10, 12 и 14 раундам. Байты блока образуют матрицу 4 × 4. SubBytes заменяет значения байтов по нелинейной таблице, ShiftRows сдвигает строки, MixColumns смешивает байты столбцов, а AddRoundKey складывает состояние с раундовым ключом по XOR. В последнем раунде MixColumns пропускается. Сдвиг строк и смешивание столбцов распространяют локальное изменение по блоку.</p>
 <p><strong>Лекция, слайды 7–13.</strong> Выбор режима определяет, что увидит наблюдатель при повторении данных и обнаружит ли получатель подмену.</p>
@@ -49,7 +52,10 @@
 </tbody>
 </table></div>
 <p>IV и nonce передаются вместе с шифртекстом. Уникальность nonce в GCM требуется на весь срок использования конкретного ключа, в том числе если шифруют несколько процессов. В примерах Python эту схему представляют классы AESGCM из cryptography и AES из PyCryptodome.</p></section>
-      <section id="practice"><h2>Практика</h2>
+      <section id="lab" class="lab-section" data-lab="21"><h2 class="stage"><span aria-hidden="true">02</span>Интерактивная лаборатория</h2><div class="lab-content"></div>
+        <noscript><p>Для интерактивного опыта включите JavaScript.</p></noscript>
+      </section>
+      <section id="practice"><h2 class="stage"><span aria-hidden="true">03</span>Практика</h2>
       <p>Сначала решите задачу самостоятельно. В задачах на Python читайте входные данные с новой строки, если в условии указан отдельный параметр. Примеры можно запускать по одному.</p>
       <article class='task'><h3>Классификация режима AES</h3><p>Классифицировать режим с учётом регистра. Для ECB вывести WEAK, для GCM — SECURE, для остальных — CHECK.</p><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
       <button class="copy" type="button" hidden>Копировать код</button></div>
@@ -89,7 +95,7 @@ REVIEW
 block_size = 16
 blocks = length // block_size + 1
 print(blocks, blocks * block_size)</code></pre></div></details></article><article class='task'><h3>Сравните размеры</h3><p>Для 0, 16 и 17 байтов вычислите число блоков исходных данных и длину шифртекста CBC с PKCS#7 без IV.</p><details class='solution'><summary>Показать решение</summary><p>Блоков исходных данных 0, 1 и 2. После дополнения шифртекст занимает соответственно 16, 32 и 32 байта.</p></details></article></section>
-      <section id="check"><h2>Самопроверка</h2><form class="quiz" data-correct="1">
+      <section id="check"><h2 class="stage"><span aria-hidden="true">04</span>Самопроверка</h2><form class="quiz" data-correct="1">
       <fieldset><legend>Сколько байтов занимает шифртекст CBC для сообщения длиной 16 байтов с PKCS#7, без IV?</legend><label><input type="radio" name="answer" value="0"><span>16</span></label><label><input type="radio" name="answer" value="1"><span>32</span></label><label><input type="radio" name="answer" value="2"><span>48</span></label></fieldset>
       <button type="submit" hidden>Проверить</button>
       <p class="feedback" aria-live="polite"></p>

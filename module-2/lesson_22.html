@@ -6,20 +6,26 @@
   <title>Проверка конфигураций AES · Код будущего</title>
   <link rel="stylesheet" href="module.css">
   <script defer src="module.js"></script>
+  <link rel="stylesheet" href="lab.css">
+  <script defer src="lab.js"></script>
 </head>
 <body>
 <a class="skip" href="#content">Перейти к содержанию</a>
 <header class="top"><nav class="wrap" aria-label="Навигация курса">
-  <a href="../index.html">Код будущего</a><a href="index.html">Модуль II</a>
+  <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">⌁</span> Код будущего</a>
+  <a class="top-module" href="index.html">Модуль II <span aria-hidden="true">↗</span></a>
 </nav></header>
 
-<main class="wrap" id="content">
-  <header class="hero"><p class="kicker">Модуль II / Занятие 22</p><h1>Проверка конфигураций AES</h1><p class="lead">Проверяем режим, аутентификацию и предпосылки безопасной конфигурации.</p></header>
+<main class="wrap lesson" id="content">
+  <header class="hero aes"><div class="hero-copy"><p class="kicker">Занятие 22 · Симметричное шифрование AES</p><h1>Проверка конфигураций AES</h1><p class="lead">Проверяем режим, аутентификацию и предпосылки безопасной конфигурации.</p></div><div class="lesson-art" aria-hidden="true"><span class="lesson-number">22</span><span class="diagram diagram-22" aria-hidden="true"><span>nonce</span><span>GCM</span><span>тег</span></span></div></header>
   <div class="lesson-layout">
-    <aside><nav class="chapter-nav" aria-label="Разделы занятия"><a href="#theory">Теория</a><a href="#practice">Практика</a><a href="#check">Самопроверка</a><a href="#control">Текущий контроль</a><a href="#materials">Материалы</a></nav></aside>
+    <aside><nav class="chapter-nav" aria-label="Разделы занятия"><a class="back-link" href="index.html">← Все занятия</a><a href="#theory"><span aria-hidden="true">01</span>Теория</a><a href="#lab"><span aria-hidden="true">02</span>Лаборатория</a><a href="#practice"><span aria-hidden="true">03</span>Практика</a><a href="#check"><span aria-hidden="true">04</span>Самопроверка</a><a href="#control"><span aria-hidden="true">05</span>Текущий контроль</a><a href="#materials"><span aria-hidden="true">06</span>Материалы</a></nav></aside>
     <div class="lesson-body">
-      <section id="theory"><h2>Теория</h2><p>Число блоков, покрывающих n байтов, равно ⌈n/16⌉. Это подсчёт блоков данных: итоговая длина записи зависит также от дополнения, IV или nonce и тега. CBC и CTR сами по себе не подтверждают целостность сообщения. Оценка OK в самостоятельной работе отражает учебную классификацию названий. При разборе настоящей конфигурации важны также правила генерации IV/nonce и способ аутентификации.</p></section>
-      <section id="practice"><h2>Практика</h2>
+      <section id="theory"><h2 class="stage"><span aria-hidden="true">01</span>Теория</h2><p>Число блоков, покрывающих n байтов, равно ⌈n/16⌉. Это подсчёт блоков данных: итоговая длина записи зависит также от дополнения, IV или nonce и тега. CBC и CTR сами по себе не подтверждают целостность сообщения. Оценка OK в самостоятельной работе отражает учебную классификацию названий. При разборе настоящей конфигурации важны также правила генерации IV/nonce и способ аутентификации.</p></section>
+      <section id="lab" class="lab-section" data-lab="22"><h2 class="stage"><span aria-hidden="true">02</span>Интерактивная лаборатория</h2><div class="lab-content"></div>
+        <noscript><p>Для интерактивного опыта включите JavaScript.</p></noscript>
+      </section>
+      <section id="practice"><h2 class="stage"><span aria-hidden="true">03</span>Практика</h2>
       <p>Сначала решите задачу самостоятельно. В задачах на Python читайте входные данные с новой строки, если в условии указан отдельный параметр. Примеры можно запускать по одному.</p>
       <article class='task'><h3>Классификация режима</h3><p>Вывести SAFE только для сочетания GCM и YES, в остальных случаях UNSAFE.</p><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
       <button class="copy" type="button" hidden>Копировать код</button></div>
@@ -49,7 +55,7 @@ for _ in range(int(input())):
 
 
 print(is_secure_mode(input()))</code></pre></div></details></article><article class='task'><h3>Что скрывает метка OK?</h3><p>В учебной задаче CBC, CTR и GCM получают OK. Предложите минимум две дополнительные проверки для каждой конфигурации.</p><details class='solution'><summary>Показать решение</summary><p>Для CBC проверьте свежий непредсказуемый IV и аутентификацию IV и шифртекста. Для CTR — отсутствие повторов значений счётчика под ключом и отдельную аутентификацию. Для GCM — уникальность nonce и отказ при ошибке проверки тега.</p></details></article></section>
-      <section id="check"><h2>Самопроверка</h2><form class="quiz" data-correct="0">
+      <section id="check"><h2 class="stage"><span aria-hidden="true">04</span>Самопроверка</h2><form class="quiz" data-correct="0">
       <fieldset><legend>Два процесса шифруют AES-GCM под одним ключом. Какое требование действует для их nonce?</legend><label><input type="radio" name="answer" value="0"><span>Уникальность среди всех сообщений под этим ключом</span></label><label><input type="radio" name="answer" value="1"><span>Уникальность внутри каждого процесса</span></label><label><input type="radio" name="answer" value="2"><span>Достаточно скрывать nonce от получателя</span></label></fieldset>
       <button type="submit" hidden>Проверить</button>
       <p class="feedback" aria-live="polite"></p>

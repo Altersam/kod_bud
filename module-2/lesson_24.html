@@ -6,20 +6,26 @@
   <title>Теги и защита запросов от повтора · Код будущего</title>
   <link rel="stylesheet" href="module.css">
   <script defer src="module.js"></script>
+  <link rel="stylesheet" href="lab.css">
+  <script defer src="lab.js"></script>
 </head>
 <body>
 <a class="skip" href="#content">Перейти к содержанию</a>
 <header class="top"><nav class="wrap" aria-label="Навигация курса">
-  <a href="../index.html">Код будущего</a><a href="index.html">Модуль II</a>
+  <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">⌁</span> Код будущего</a>
+  <a class="top-module" href="index.html">Модуль II <span aria-hidden="true">↗</span></a>
 </nav></header>
 
-<main class="wrap" id="content">
-  <header class="hero"><p class="kicker">Модуль II / Занятие 24</p><h1>Теги и защита запросов от повтора</h1><p class="lead">Проверяем целостность, время запроса и уникальный идентификатор.</p></header>
+<main class="wrap lesson" id="content">
+  <header class="hero hmac"><div class="hero-copy"><p class="kicker">Занятие 24 · Целостность сообщений и HMAC</p><h1>Теги и защита запросов от повтора</h1><p class="lead">Проверяем целостность, время запроса и уникальный идентификатор.</p></div><div class="lesson-art" aria-hidden="true"><span class="lesson-number">24</span><span class="diagram diagram-24" aria-hidden="true"><span>ID</span><span>проверка</span><span>принять</span></span></div></header>
   <div class="lesson-layout">
-    <aside><nav class="chapter-nav" aria-label="Разделы занятия"><a href="#theory">Теория</a><a href="#practice">Практика</a><a href="#check">Самопроверка</a><a href="#materials">Материалы</a></nav></aside>
+    <aside><nav class="chapter-nav" aria-label="Разделы занятия"><a class="back-link" href="index.html">← Все занятия</a><a href="#theory"><span aria-hidden="true">01</span>Теория</a><a href="#lab"><span aria-hidden="true">02</span>Лаборатория</a><a href="#practice"><span aria-hidden="true">03</span>Практика</a><a href="#check"><span aria-hidden="true">04</span>Самопроверка</a><a href="#materials"><span aria-hidden="true">05</span>Материалы</a></nav></aside>
     <div class="lesson-body">
-      <section id="theory"><h2>Теория</h2><p>Правильный тег подтверждает защищённые им байты. Принятый ранее подлинный запрос тоже имеет правильный тег. Для защиты от повтора в аутентифицируемые данные включают временную метку и уникальный идентификатор, а получатель проверяет срок и повторное использование. Отдельные ключи для независимых систем ограничивают последствия компрометации. Сумма ord в тренажёрах иллюстрирует интерфейс проверки: перестановка символов сохраняет эту сумму. Настоящий HMAC устроен иначе.</p></section>
-      <section id="practice"><h2>Практика</h2>
+      <section id="theory"><h2 class="stage"><span aria-hidden="true">01</span>Теория</h2><p>Правильный тег подтверждает защищённые им байты. Принятый ранее подлинный запрос тоже имеет правильный тег. Для защиты от повтора в аутентифицируемые данные включают временную метку и уникальный идентификатор, а получатель проверяет срок и повторное использование. Отдельные ключи для независимых систем ограничивают последствия компрометации. Сумма ord в тренажёрах иллюстрирует интерфейс проверки: перестановка символов сохраняет эту сумму. Настоящий HMAC устроен иначе.</p></section>
+      <section id="lab" class="lab-section" data-lab="24"><h2 class="stage"><span aria-hidden="true">02</span>Интерактивная лаборатория</h2><div class="lab-content"></div>
+        <noscript><p>Для интерактивного опыта включите JavaScript.</p></noscript>
+      </section>
+      <section id="practice"><h2 class="stage"><span aria-hidden="true">03</span>Практика</h2>
       <p>Сначала решите задачу самостоятельно. В задачах на Python читайте входные данные с новой строки, если в условии указан отдельный параметр. Примеры можно запускать по одному.</p>
       <article class='task'><h3>Проверка двух признаков</h3><p>По двум признакам YES проверить наличие HMAC и допустимость временной метки. Вывести SAFE или UNSAFE.</p><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
       <button class="copy" type="button" hidden>Копировать код</button></div>
@@ -70,7 +76,7 @@ message = input()
 received_mac = int(input())
 expected_mac = sum(ord(char) for char in key + message)
 print(check_mac(expected_mac, received_mac))</code></pre></div></details></article><article class='task'><h3>Проверьте три состояния</h3><p>В журнале есть уже принятый идентификатор 12. Объясните реакцию получателя на свежий запрос с ID 13 и верным тегом, повтор с ID 12 и верным тегом, изменённое тело с прежним тегом.</p><details class='solution'><summary>Показать решение</summary><p>Свежий запрос с новым ID проходит эти проверки. Запрос 12 отклоняется как повтор. Изменённое тело отклоняется при проверке тега. Учёт обработанных ID и операция должны быть согласованы, чтобы два одновременных запроса с одним ID не прошли оба.</p></details></article></section>
-      <section id="check"><h2>Самопроверка</h2><form class="quiz" data-correct="2">
+      <section id="check"><h2 class="stage"><span aria-hidden="true">04</span>Самопроверка</h2><form class="quiz" data-correct="2">
       <fieldset><legend>Запрос имеет правильный тег, но его идентификатор уже принят. Что делать?</legend><label><input type="radio" name="answer" value="0"><span>Принять запрос ещё раз</span></label><label><input type="radio" name="answer" value="1"><span>Принять запрос, если тело совпадает</span></label><label><input type="radio" name="answer" value="2"><span>Отклонить повтор</span></label></fieldset>
       <button type="submit" hidden>Проверить</button>
       <p class="feedback" aria-live="polite"></p>

@@ -6,22 +6,28 @@
   <title>Остатки и НОД на Python · Код будущего</title>
   <link rel="stylesheet" href="module.css">
   <script defer src="module.js"></script>
+  <link rel="stylesheet" href="lab.css">
+  <script defer src="lab.js"></script>
 </head>
 <body>
 <a class="skip" href="#content">Перейти к содержанию</a>
 <header class="top"><nav class="wrap" aria-label="Навигация курса">
-  <a href="../index.html">Код будущего</a><a href="index.html">Модуль II</a>
+  <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">⌁</span> Код будущего</a>
+  <a class="top-module" href="index.html">Модуль II <span aria-hidden="true">↗</span></a>
 </nav></header>
 
-<main class="wrap" id="content">
-  <header class="hero"><p class="kicker">Модуль II / Занятие 16</p><h1>Остатки и НОД на Python</h1><p class="lead">Вычисляем остаток произведения, проверяем взаимную простоту и условия теоремы Ферма.</p></header>
+<main class="wrap lesson" id="content">
+  <header class="hero math"><div class="hero-copy"><p class="kicker">Занятие 16 · Модульная арифметика</p><h1>Остатки и НОД на Python</h1><p class="lead">Вычисляем остаток произведения, проверяем взаимную простоту и условия теоремы Ферма.</p></div><div class="lesson-art" aria-hidden="true"><span class="lesson-number">16</span><span class="diagram diagram-16" aria-hidden="true"><span>14, 25</span><span>НОД</span><span>1</span></span></div></header>
   <div class="lesson-layout">
-    <aside><nav class="chapter-nav" aria-label="Разделы занятия"><a href="#theory">Теория</a><a href="#practice">Практика</a><a href="#check">Самопроверка</a><a href="#materials">Материалы</a></nav></aside>
+    <aside><nav class="chapter-nav" aria-label="Разделы занятия"><a class="back-link" href="index.html">← Все занятия</a><a href="#theory"><span aria-hidden="true">01</span>Теория</a><a href="#lab"><span aria-hidden="true">02</span>Лаборатория</a><a href="#practice"><span aria-hidden="true">03</span>Практика</a><a href="#check"><span aria-hidden="true">04</span>Самопроверка</a><a href="#materials"><span aria-hidden="true">05</span>Материалы</a></nav></aside>
     <div class="lesson-body">
-      <section id="theory"><h2>Теория</h2><p>В тренажёре нужно считать два целых числа, найти их НОД и вывести <code>YES</code> или <code>NO</code> в зависимости от взаимной простоты. Пара 14 и 25 даёт <code>YES</code>, хотя оба числа составные. Для 18 и 24 общий делитель равен 6, поэтому ответ — <code>NO</code>. Это упражнение готовит проверку допустимости показателя в RSA.</p>
+      <section id="theory"><h2 class="stage"><span aria-hidden="true">01</span>Теория</h2><p>В тренажёре нужно считать два целых числа, найти их НОД и вывести <code>YES</code> или <code>NO</code> в зависимости от взаимной простоты. Пара 14 и 25 даёт <code>YES</code>, хотя оба числа составные. Для 18 и 24 общий делитель равен 6, поэтому ответ — <code>NO</code>. Это упражнение готовит проверку допустимости показателя в RSA.</p>
 <h3>По слайдам</h3>
 <p><strong>Слайды 1–7.</strong> Перед практикой повторяют переход алгоритма Евклида, условия обратимости и сравнения по модулю, в том числе для отрицательных чисел: −3 ≡ 7 (mod 10). Проверяют малые кандидаты в простые числа, сопоставляют перебор делителей с вероятностной проверкой больших чисел. Двоичное возведение в степень применяется и при шифровании RSA, и при согласовании общего секрета Диффи–Хеллмана.</p></section>
-      <section id="practice"><h2>Практика</h2>
+      <section id="lab" class="lab-section" data-lab="16"><h2 class="stage"><span aria-hidden="true">02</span>Интерактивная лаборатория</h2><div class="lab-content"></div>
+        <noscript><p>Для интерактивного опыта включите JavaScript.</p></noscript>
+      </section>
+      <section id="practice"><h2 class="stage"><span aria-hidden="true">03</span>Практика</h2>
       <p>Сначала решите задачу самостоятельно. В задачах на Python читайте входные данные с новой строки, если в условии указан отдельный параметр. Примеры можно запускать по одному.</p>
       <article class='task'><h3>Взаимно простые числа</h3><p>Считать два целых числа <code>a</code> и <code>b</code>. Вычислить их наибольший общий делитель с помощью <code>math.gcd</code>. Вывести <code>YES</code>, если общий делитель равен единице, и <code>NO</code> в остальных случаях.</p><p><strong>Примеры для проверки</strong></p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Таблица учебного материала"><table>
@@ -74,7 +80,7 @@ assert modular_product(5, 7, 11) == &quot;2 INVERTIBLE&quot;
 assert modular_product(4, 3, 8) == &quot;4 NOT INVERTIBLE&quot;
 assert fermat_check(3, 7) == &quot;FERMAT OK&quot;
 assert fermat_check(14, 7) == &quot;DIVISIBLE&quot;</code></pre></div></details></article><article class='task'><h3>Отрицательное основание</h3><p>Чему равны <code>(-3) % 10</code> и <code>pow(-3, 2, 10)</code>? Проверьте ответы в Python и объясните связь.</p><details class='solution'><summary>Показать решение</summary><p>Ответы 7 и 9. Числа −3 и 7 имеют один остаток по модулю 10, поэтому их квадраты тоже имеют один остаток: 49 mod 10 = 9.</p></details></article></section>
-      <section id="check"><h2>Самопроверка</h2><form class="quiz" data-correct="0">
+      <section id="check"><h2 class="stage"><span aria-hidden="true">04</span>Самопроверка</h2><form class="quiz" data-correct="0">
       <fieldset><legend>Какой ответ должна вывести программа для чисел 14 и 25?</legend><label><input type="radio" name="answer" value="0"><span>YES</span></label><label><input type="radio" name="answer" value="1"><span>NO</span></label><label><input type="radio" name="answer" value="2"><span>Нужны два простых числа</span></label></fieldset>
       <button type="submit" hidden>Проверить</button>
       <p class="feedback" aria-live="polite"></p>

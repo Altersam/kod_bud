@@ -6,20 +6,26 @@
   <title>Проверка ключей и вычислений RSA · Код будущего</title>
   <link rel="stylesheet" href="module.css">
   <script defer src="module.js"></script>
+  <link rel="stylesheet" href="lab.css">
+  <script defer src="lab.js"></script>
 </head>
 <body>
 <a class="skip" href="#content">Перейти к содержанию</a>
 <header class="top"><nav class="wrap" aria-label="Навигация курса">
-  <a href="../index.html">Код будущего</a><a href="index.html">Модуль II</a>
+  <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">⌁</span> Код будущего</a>
+  <a class="top-module" href="index.html">Модуль II <span aria-hidden="true">↗</span></a>
 </nav></header>
 
-<main class="wrap" id="content">
-  <header class="hero"><p class="kicker">Модуль II / Занятие 20</p><h1>Проверка ключей и вычислений RSA</h1><p class="lead">Проверяем допустимость показателя и тестируем полный цикл учебного RSA.</p></header>
+<main class="wrap lesson" id="content">
+  <header class="hero rsa"><div class="hero-copy"><p class="kicker">Занятие 20 · Открытые ключи и RSA</p><h1>Проверка ключей и вычислений RSA</h1><p class="lead">Проверяем допустимость показателя и тестируем полный цикл учебного RSA.</p></div><div class="lesson-art" aria-hidden="true"><span class="lesson-number">20</span><span class="diagram diagram-20" aria-hidden="true"><span>e × d</span><span>mod φ</span><span>1</span></span></div></header>
   <div class="lesson-layout">
-    <aside><nav class="chapter-nav" aria-label="Разделы занятия"><a href="#theory">Теория</a><a href="#practice">Практика</a><a href="#check">Самопроверка</a><a href="#materials">Материалы</a></nav></aside>
+    <aside><nav class="chapter-nav" aria-label="Разделы занятия"><a class="back-link" href="index.html">← Все занятия</a><a href="#theory"><span aria-hidden="true">01</span>Теория</a><a href="#lab"><span aria-hidden="true">02</span>Лаборатория</a><a href="#practice"><span aria-hidden="true">03</span>Практика</a><a href="#check"><span aria-hidden="true">04</span>Самопроверка</a><a href="#materials"><span aria-hidden="true">05</span>Материалы</a></nav></aside>
     <div class="lesson-body">
-      <section id="theory"><h2>Теория</h2><p>RSA использует открытый ключ (n, e) и закрытый показатель d. Модуль n получают как произведение двух различных простых чисел p и q. В учебной модели выбирают e взаимно простым с φ(n) = (p − 1)(q − 1), а d — обратным к e по модулю φ(n). Отсюда две операции над целым сообщением: c = mᵉ mod n и m′ = cᵈ mod n. Проверка одного сообщения показывает результат одного опыта. Для реальных сообщений в описании занятия рассматривается вероятностное кодирование OAEP и библиотека cryptography.</p></section>
-      <section id="practice"><h2>Практика</h2>
+      <section id="theory"><h2 class="stage"><span aria-hidden="true">01</span>Теория</h2><p>RSA использует открытый ключ (n, e) и закрытый показатель d. Модуль n получают как произведение двух различных простых чисел p и q. В учебной модели выбирают e взаимно простым с φ(n) = (p − 1)(q − 1), а d — обратным к e по модулю φ(n). Отсюда две операции над целым сообщением: c = mᵉ mod n и m′ = cᵈ mod n. Проверка одного сообщения показывает результат одного опыта. Для реальных сообщений в описании занятия рассматривается вероятностное кодирование OAEP и библиотека cryptography.</p></section>
+      <section id="lab" class="lab-section" data-lab="20"><h2 class="stage"><span aria-hidden="true">02</span>Интерактивная лаборатория</h2><div class="lab-content"></div>
+        <noscript><p>Для интерактивного опыта включите JavaScript.</p></noscript>
+      </section>
+      <section id="practice"><h2 class="stage"><span aria-hidden="true">03</span>Практика</h2>
       <p>Сначала решите задачу самостоятельно. В задачах на Python читайте входные данные с новой строки, если в условии указан отдельный параметр. Примеры можно запускать по одному.</p>
       <article class='task'><h3>Учебное шифрование числа</h3><p>Считать m, e и n по одному на строку. Вывести зашифрованное число при 0 ≤ m &lt; n.</p><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
       <button class="copy" type="button" hidden>Копировать код</button></div>
@@ -75,7 +81,7 @@ if rsa_decrypt(c, d, n) == m:
     print(c)
 else:
     print(&quot;Ошибка: ключи не подходят&quot;)</code></pre></div></details></article><article class='task'><h3>Проверьте показатель и границы</h3><p>Для p = 5 и q = 11 сравните показатели 3 и 10. У допустимой пары проверьте сообщения 0, 9 и 54. Какие значения выходят за пределы модели?</p><details class='solution'><summary>Показать решение</summary><p>φ(n) = 40. НОД(3, 40) = 1 и d = 27. НОД(10, 40) = 10. Для e = 3 шифртексты равны 0, 14 и 54, обратное преобразование возвращает исходные числа. Сообщение 55 и отрицательные числа выходят за диапазон 0…54.</p></details></article></section>
-      <section id="check"><h2>Самопроверка</h2><form class="quiz" data-correct="1">
+      <section id="check"><h2 class="stage"><span aria-hidden="true">04</span>Самопроверка</h2><form class="quiz" data-correct="1">
       <fieldset><legend>Как выглядит верное сравнение для показателей e и d?</legend><label><input type="radio" name="answer" value="0"><span>e + d ≡ 1 (mod n)</span></label><label><input type="radio" name="answer" value="1"><span>e × d ≡ 1 (mod φ(n))</span></label><label><input type="radio" name="answer" value="2"><span>e × d ≡ 0 (mod n)</span></label></fieldset>
       <button type="submit" hidden>Проверить</button>
       <p class="feedback" aria-live="polite"></p>

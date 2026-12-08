@@ -6,21 +6,27 @@
   <title>Быстрая степень и обратный элемент · Код будущего</title>
   <link rel="stylesheet" href="module.css">
   <script defer src="module.js"></script>
+  <link rel="stylesheet" href="lab.css">
+  <script defer src="lab.js"></script>
 </head>
 <body>
 <a class="skip" href="#content">Перейти к содержанию</a>
 <header class="top"><nav class="wrap" aria-label="Навигация курса">
-  <a href="../index.html">Код будущего</a><a href="index.html">Модуль II</a>
+  <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">⌁</span> Код будущего</a>
+  <a class="top-module" href="index.html">Модуль II <span aria-hidden="true">↗</span></a>
 </nav></header>
 
-<main class="wrap" id="content">
-  <header class="hero"><p class="kicker">Модуль II / Занятие 17</p><h1>Быстрая степень и обратный элемент</h1><p class="lead">Считаем степень по модулю и находим коэффициенты в равенстве Безу.</p></header>
+<main class="wrap lesson" id="content">
+  <header class="hero math"><div class="hero-copy"><p class="kicker">Занятие 17 · Модульная арифметика</p><h1>Быстрая степень и обратный элемент</h1><p class="lead">Считаем степень по модулю и находим коэффициенты в равенстве Безу.</p></div><div class="lesson-art" aria-hidden="true"><span class="lesson-number">17</span><span class="diagram diagram-17" aria-hidden="true"><span>6 × 2</span><span>mod 11</span><span>1</span></span></div></header>
   <div class="lesson-layout">
-    <aside><nav class="chapter-nav" aria-label="Разделы занятия"><a href="#theory">Теория</a><a href="#practice">Практика</a><a href="#check">Самопроверка</a><a href="#materials">Материалы</a></nav></aside>
+    <aside><nav class="chapter-nav" aria-label="Разделы занятия"><a class="back-link" href="index.html">← Все занятия</a><a href="#theory"><span aria-hidden="true">01</span>Теория</a><a href="#lab"><span aria-hidden="true">02</span>Лаборатория</a><a href="#practice"><span aria-hidden="true">03</span>Практика</a><a href="#check"><span aria-hidden="true">04</span>Самопроверка</a><a href="#materials"><span aria-hidden="true">05</span>Материалы</a></nav></aside>
     <div class="lesson-body">
-      <section id="theory"><h2>Теория</h2><p>Двоичное возведение в степень использует последовательные квадраты основания и двоичную запись показателя. Пример: 3^13 = 3^8 · 3^4 · 3. После каждого умножения можно брать остаток. В Python та же операция записывается как <code>pow(3, 13, 17)</code>; получается 12. При нулевом показателе результат равен 1 по модулю m.</p>
+      <section id="theory"><h2 class="stage"><span aria-hidden="true">01</span>Теория</h2><p>Двоичное возведение в степень использует последовательные квадраты основания и двоичную запись показателя. Пример: 3^13 = 3^8 · 3^4 · 3. После каждого умножения можно брать остаток. В Python та же операция записывается как <code>pow(3, 13, 17)</code>; получается 12. При нулевом показателе результат равен 1 по модулю m.</p>
 <p>Обратный элемент к a по модулю m — число x, для которого a · x ≡ 1 (mod m). При m &gt; 1 такой x существует ровно тогда, когда НОД(a, m) = 1. Расширенный алгоритм Евклида находит коэффициенты в равенстве a · x + m · y = 1. Например, 7 · 3 − 10 · 2 = 1, поэтому 3 — обратный к 7 по модулю 10.</p></section>
-      <section id="practice"><h2>Практика</h2>
+      <section id="lab" class="lab-section" data-lab="17"><h2 class="stage"><span aria-hidden="true">02</span>Интерактивная лаборатория</h2><div class="lab-content"></div>
+        <noscript><p>Для интерактивного опыта включите JavaScript.</p></noscript>
+      </section>
+      <section id="practice"><h2 class="stage"><span aria-hidden="true">03</span>Практика</h2>
       <p>Сначала решите задачу самостоятельно. В задачах на Python читайте входные данные с новой строки, если в условии указан отдельный параметр. Примеры можно запускать по одному.</p>
       <article class='task'><h3>Степень по модулю</h3><p>Считать целые <code>a</code>, <code>b</code>, <code>m</code>, где <code>b ≥ 0</code>, <code>m &gt; 0</code>. С помощью трёхаргументной функции <code>pow</code> вычислить остаток от деления <code>a</code> в степени <code>b</code> на <code>m</code>. Вывести одно целое число.</p><p><strong>Примеры для проверки</strong></p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Таблица учебного материала"><table>
@@ -78,7 +84,7 @@ b = int(input())
 while b:
     a, b = b, a % b
 print(a)</code></pre></div></details></article><article class='task'><h3>Разложите показатель вручную</h3><p>Вычислите 3¹³ mod 17 через последовательное возведение в квадрат. Сверьте ответ с <code>pow</code>.</p><details class='solution'><summary>Показать решение</summary><p>Степени 1, 2, 4 и 8 дают 3, 9, 13 и 16. Поскольку 13 = 8 + 4 + 1, произведение 16 × 13 × 3 даёт остаток 12.</p></details></article></section>
-      <section id="check"><h2>Самопроверка</h2><form class="quiz" data-correct="2">
+      <section id="check"><h2 class="stage"><span aria-hidden="true">04</span>Самопроверка</h2><form class="quiz" data-correct="2">
       <fieldset><legend>Когда число 6 обратимо по модулю m?</legend><label><input type="radio" name="answer" value="0"><span>При m = 9</span></label><label><input type="radio" name="answer" value="1"><span>При m = 10</span></label><label><input type="radio" name="answer" value="2"><span>При m = 11</span></label></fieldset>
       <button type="submit" hidden>Проверить</button>
       <p class="feedback" aria-live="polite"></p>

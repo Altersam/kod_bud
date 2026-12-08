@@ -6,19 +6,22 @@
   <title>Арифметика остатков · Код будущего</title>
   <link rel="stylesheet" href="module.css">
   <script defer src="module.js"></script>
+  <link rel="stylesheet" href="lab.css">
+  <script defer src="lab.js"></script>
 </head>
 <body>
 <a class="skip" href="#content">Перейти к содержанию</a>
 <header class="top"><nav class="wrap" aria-label="Навигация курса">
-  <a href="../index.html">Код будущего</a><a href="index.html">Модуль II</a>
+  <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">⌁</span> Код будущего</a>
+  <a class="top-module" href="index.html">Модуль II <span aria-hidden="true">↗</span></a>
 </nav></header>
 
-<main class="wrap" id="content">
-  <header class="hero"><p class="kicker">Модуль II / Занятие 15</p><h1>Арифметика остатков</h1><p class="lead">Считаем по кругу, находим НОД и знакомимся с математикой обмена ключами.</p></header>
+<main class="wrap lesson" id="content">
+  <header class="hero math"><div class="hero-copy"><p class="kicker">Занятие 15 · Модульная арифметика</p><h1>Арифметика остатков</h1><p class="lead">Считаем по кругу, находим НОД и знакомимся с математикой обмена ключами.</p></div><div class="lesson-art" aria-hidden="true"><span class="lesson-number">15</span><span class="diagram diagram-15" aria-hidden="true"><span>−3</span><span>mod 10</span><span>7</span></span></div></header>
   <div class="lesson-layout">
-    <aside><nav class="chapter-nav" aria-label="Разделы занятия"><a href="#theory">Теория</a><a href="#practice">Практика</a><a href="#check">Самопроверка</a><a href="#video">Видео</a><a href="#materials">Материалы</a></nav></aside>
+    <aside><nav class="chapter-nav" aria-label="Разделы занятия"><a class="back-link" href="index.html">← Все занятия</a><a href="#theory"><span aria-hidden="true">01</span>Теория</a><a href="#lab"><span aria-hidden="true">02</span>Лаборатория</a><a href="#practice"><span aria-hidden="true">03</span>Практика</a><a href="#check"><span aria-hidden="true">04</span>Самопроверка</a><a href="#video"><span aria-hidden="true">05</span>Видео</a><a href="#materials"><span aria-hidden="true">06</span>Материалы</a></nav></aside>
     <div class="lesson-body">
-      <section id="theory"><h2>Теория</h2><p>При делении целого числа на положительное m остаток лежит от 0 до m − 1. Числа сравнимы по модулю m, если их разность делится на m. Например, 38 и 3 сравнимы по модулю 7: разность равна 35. Поэтому при сложении и умножении можно переходить к остаткам на каждом шаге.</p>
+      <section id="theory"><h2 class="stage"><span aria-hidden="true">01</span>Теория</h2><p>При делении целого числа на положительное m остаток лежит от 0 до m − 1. Числа сравнимы по модулю m, если их разность делится на m. Например, 38 и 3 сравнимы по модулю 7: разность равна 35. Поэтому при сложении и умножении можно переходить к остаткам на каждом шаге.</p>
 <p>Алгоритм Евклида использует равенство НОД(a, b) = НОД(b, a mod b) при b &gt; 0. Для 84 и 30 получаются остатки 24, 6 и 0. Последний ненулевой остаток равен 6. Пара с НОД 1 называется взаимно простой. Простота каждого из двух чисел для этого не требуется: например, НОД(8, 15) = 1.</p>
 <p>Функция Эйлера φ(m) считает, сколько чисел от 1 до m включительно взаимно просты с m. Для m = 10 это 1, 3, 7 и 9, то есть φ(10) = 4. Теорема Эйлера даёт a^φ(m) ≡ 1 (mod m) при НОД(a, m) = 1. Для простого p получаем малую теорему Ферма: a^(p−1) ≡ 1 (mod p), если a не кратно p. В карточке лекции также названы вероятностная проверка Миллера–Рабина и быстрое возведение в степень.</p>
 <h3>По слайдам</h3>
@@ -27,10 +30,35 @@
 <p><strong>Слайд 7. Операции в кольце остатков.</strong> Два числа сравнимы по модулю m, когда m делит их разность. При m = 12 числа 17 и 5 соответствуют одному остатку. При сложении, умножении и возведении в неотрицательную целую степень можно брать остаток после каждой операции. Деление требует существования обратного элемента. Функция Эйлера φ(n) считает количество обратимых классов. Для различных простых p, q справедливо φ(pq) = (p − 1)(q − 1). Для взаимно простых a, n теорема Эйлера даёт a^φ(n) ≡ 1 (mod n). При простом модуле это даёт малую теорему Ферма.</p>
 <p><strong>Слайды 8–9 и 11. Простота и генерация кандидатов.</strong> Простое число больше единицы и имеет ровно два положительных делителя. Любое целое число больше единицы однозначно разлагается на простые множители с точностью до порядка. Для небольшого кандидата достаточно проверить делители до целой части квадратного корня включительно. Для больших кандидатов лекция сочетает случайную генерацию нечётного числа заданной битовой длины, отсев по малым простым и тест Миллера–Рабина. В нём n − 1 представляют как 2ˢd с нечётным d. Для случайного основания проверяют модульную степень и цепочку её квадратов. Свидетель составности опровергает простоту. Если нечётное число составное, вероятность пройти k независимых раундов со случайными подходящими основаниями не превышает 4⁻ᵏ. При генерации секретных параметров требуется криптографический источник случайности.</p>
 <p><strong>Слайд 10. Быстрая степень.</strong> Показатель 13 записывается как 1101₂ = 8 + 4 + 1. Последовательные квадраты дают степени 2, 4 и 8, после чего произведение степеней 8, 4 и 1 даёт степень 13. Если брать остаток после каждого шага, промежуточные значения остаются небольшими. В Python это операция <code>pow(base, exponent, modulus)</code>. Число шагов растёт логарифмически по показателю. Для реализации операций над секретным ключом библиотека должна также учитывать утечки по времени. Встроенная функция Python не обещает постоянного времени выполнения.</p></section>
-      <section id="practice"><h2>Практика</h2>
+      <section id="lab" class="lab-section" data-lab="15"><h2 class="stage"><span aria-hidden="true">02</span>Интерактивная лаборатория</h2><div class="lab-content"></div>
+        <noscript><p>Для интерактивного опыта включите JavaScript.</p></noscript>
+      </section>
+      <section id="practice"><h2 class="stage"><span aria-hidden="true">03</span>Практика</h2>
       <p>Сначала решите задачу самостоятельно. В задачах на Python читайте входные данные с новой строки, если в условии указан отдельный параметр. Примеры можно запускать по одному.</p>
-      <article class='task'><h3>Часы, НОД и обратный элемент</h3><p>Вычислите (10 + 5) mod 12. Найдите НОД(84, 30) алгоритмом Евклида и обратный элемент к 7 по модулю 10.</p><details class='solution'><summary>Показать решение</summary><p>(10 + 5) mod 12 = 3. Остатки для НОД — 24, 6 и 0, ответ 6. Обратный элемент равен 3, потому что 7 × 3 = 21.</p></details></article></section>
-      <section id="check"><h2>Самопроверка</h2><form class="quiz" data-correct="1">
+      <article class='task'><h3>Часы, НОД и обратный элемент</h3><p>Вычислите (10 + 5) mod 12. Найдите НОД(84, 30) алгоритмом Евклида и обратный элемент к 7 по модулю 10.</p><details class='solution'><summary>Показать решение</summary><p>(10 + 5) mod 12 = 3. Остатки для НОД — 24, 6 и 0, ответ 6. Обратный элемент равен 3, потому что 7 × 3 = 21.</p></details></article><article class='task'><h3>Шаги по кругу</h3><p>На круге с позициями от 0 до 11 фишка стоит на позиции <code>a</code>. Затем она делает <code>b</code> шагов. Отрицательное число шагов означает движение назад. Прочитайте два целых числа, по одному на строке, и выведите конечную позицию.</p>
+<p>Сначала предскажите результат для позиции 2 и шага −5. Затем проверьте расчёт на Python.</p><div class="table-scroll" tabindex="0" role="region" aria-label="Таблица учебного материала"><table>
+<thead>
+<tr>
+<th>Ввод (две строки)</th>
+<th>Вывод</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>2</code> и <code>-5</code></td>
+<td><code>9</code></td>
+</tr>
+<tr>
+<td><code>11</code> и <code>1</code></td>
+<td><code>0</code></td>
+</tr>
+</tbody>
+</table></div><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
+      <button class="copy" type="button" hidden>Копировать код</button></div>
+      <pre><code>position = int(input())
+steps = int(input())
+print((position + steps) % 12)</code></pre></div></details></article></section>
+      <section id="check"><h2 class="stage"><span aria-hidden="true">04</span>Самопроверка</h2><form class="quiz" data-correct="1">
       <fieldset><legend>Чему равен остаток от −3 по модулю 10?</legend><label><input type="radio" name="answer" value="0"><span>−3</span></label><label><input type="radio" name="answer" value="1"><span>7</span></label><label><input type="radio" name="answer" value="2"><span>3</span></label></fieldset>
       <button type="submit" hidden>Проверить</button>
       <p class="feedback" aria-live="polite"></p>

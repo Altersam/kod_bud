@@ -31,6 +31,22 @@ LESSONS = {
     27: ("PKI, сертификаты и цифровые подписи", "Проверяем цепочку, имя узла и подпись документа."),
     28: ("Аудит архитектуры портала", "Разбираем проект портала на Python и обосновываем защиту регистрации, входа и обмена сообщениями."),
 }
+DIAGRAMS = {
+    15: ("−3", "mod 10", "7"),
+    16: ("14, 25", "НОД", "1"),
+    17: ("6 × 2", "mod 11", "1"),
+    18: ("√49", "=", "7"),
+    19: ("m", "RSA", "c"),
+    20: ("e × d", "mod φ", "1"),
+    21: ("блок", "AES", "шифртекст"),
+    22: ("nonce", "GCM", "тег"),
+    23: ("байты", "HMAC", "тег"),
+    24: ("ID", "проверка", "принять"),
+    25: ("пароль", "+ соль", "Argon2id"),
+    26: ("соль", "параметры", "оценка"),
+    27: ("корень", "УЦ", "сертификат"),
+    28: ("вход", "проверка", "хранилище"),
+}
 CHECKS = {
     15: ("Чему равен остаток от −3 по модулю 10?", ["−3", "7", "3"], 1, "−3 = (−1) × 10 + 7. Для положительного модуля остаток лежит от 0 до m − 1."),
     16: ("Какой ответ должна вывести программа для чисел 14 и 25?", ["YES", "NO", "Нужны два простых числа"], 0, "Оба числа составные, но их НОД равен 1."),
@@ -266,6 +282,54 @@ for body in (message, b"event=logout"):
             exercises[number].append(task(title, prompt + "\n\nОжидаемый вывод — `True`, затем `False`.\n\n```python\n" + code + "```"))
         else:
             exercises[number].append(exercise(title, prompt, answer))
+    exercises[15].append(task("Шаги по кругу", """На круге с позициями от 0 до 11 фишка стоит на позиции `a`. Затем она делает `b` шагов. Отрицательное число шагов означает движение назад. Прочитайте два целых числа, по одному на строке, и выведите конечную позицию.
+
+Сначала предскажите результат для позиции 2 и шага −5. Затем проверьте расчёт на Python.
+
+```python
+position = int(input())
+steps = int(input())
+print((position + steps) % 12)
+```
+
+| Ввод (две строки) | Вывод |
+| --- | --- |
+| `2` и `-5` | `9` |
+| `11` и `1` | `0` |
+"""))
+    exercises[28].append(task("Сводка по учебному журналу входа", """В первой строке задано число событий. Каждая следующая строка содержит учебный идентификатор пользователя и статус `OK` или `FAIL`, разделённые пробелом. Выведите в алфавитном порядке идентификаторы с тремя и более отказами, каждый на отдельной строке. Если таких записей нет, выведите `NONE`.
+
+Предскажите результат для приведённого журнала. Успешный вход не удаляет отказы из сводки за весь период. Журнал содержит только учебные идентификаторы и статусы.
+
+```python
+failures = {}
+for _ in range(int(input())):
+    user, status = input().split()
+    if status == "FAIL":
+        failures[user] = failures.get(user, 0) + 1
+
+flagged = sorted(user for user, count in failures.items() if count >= 3)
+print("\\n".join(flagged) if flagged else "NONE")
+```
+
+**Пример ввода**
+
+```text
+6
+user2 FAIL
+user1 FAIL
+user2 FAIL
+user2 OK
+user1 OK
+user2 FAIL
+```
+
+**Пример вывода**
+
+```text
+user2
+```
+"""))
     exercises[28].append('''<article class="task case"><h3>Кейс о школьном портале</h3>
       <p>Портал на Python рассчитан на 500 пользователей. В проекте предложены SHA-256 с логином, одна соль для всех записей, общий JSON-файл и обмен между модулями без проверки целостности.</p>
       <ol><li>Опишите минимум четыре слабых места и их последствия.</li>
@@ -383,7 +447,11 @@ def video():
     ) + "</section>"
 
 
-def page(title, body):
+def page(title, body, lesson=False):
+    lab_assets = (
+        '  <link rel="stylesheet" href="lab.css">\n  <script defer src="lab.js"></script>\n'
+        if lesson else ""
+    )
     return f'''<!doctype html>
 <html lang="ru">
 <head>
@@ -392,11 +460,12 @@ def page(title, body):
   <title>{escape(title)} · Код будущего</title>
   <link rel="stylesheet" href="module.css">
   <script defer src="module.js"></script>
-</head>
+{lab_assets}</head>
 <body>
 <a class="skip" href="#content">Перейти к содержанию</a>
 <header class="top"><nav class="wrap" aria-label="Навигация курса">
-  <a href="../index.html">Код будущего</a><a href="index.html">Модуль II</a>
+  <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">⌁</span> Код будущего</a>
+  <a class="top-module" href="index.html">Модуль II <span aria-hidden="true">↗</span></a>
 </nav></header>
 {body}
 <footer class="wrap footer"><a href="../index.html">Все модули</a><a href="index.html">Оглавление модуля II</a></footer>
@@ -406,11 +475,21 @@ def page(title, body):
 '''
 
 
-def hero(kicker, title, lead, actions=""):
+def diagram(number):
+    source, operation, result = DIAGRAMS[number]
+    return (f'<span class="diagram diagram-{number}" aria-hidden="true"><span>{source}</span>'
+            f'<span>{operation}</span><span>{result}</span></span>')
+
+
+def hero(kicker, title, lead, actions="", art="", tone=""):
     return (
-        f'<header class="hero"><p class="kicker">{escape(kicker)}</p>'
-        f'<h1>{escape(title)}</h1><p class="lead">{escape(lead)}</p>{actions}</header>'
+        f'<header class="hero {tone}"><div class="hero-copy"><p class="kicker">{escape(kicker)}</p>'
+        f'<h1>{escape(title)}</h1><p class="lead">{escape(lead)}</p>{actions}</div>{art}</header>'
     )
+
+
+def stage(number, heading):
+    return f'<h2 class="stage"><span aria-hidden="true">{number:02}</span>{heading}</h2>'
 
 
 ATTESTATION = '''<section class="external"><h2>Промежуточная аттестация</h2>
@@ -442,26 +521,34 @@ def lesson_page(number, theory, tasks, question_sets):
         control = '''<section id="control" class="control"><h2>Текущий контроль</h2>
         <p>Проверьте материал занятий 15–22. Для каждого ответа можно открыть разбор и попробовать ещё раз.</p>''' + "".join(quiz(*item) for item in CONTROL) + '''
         <a class="button" href="lesson_23.html">Перейти к занятию 23 →</a></section>'''
-    chapter_links = [("theory", "Теория"), ("practice", "Практика"), ("check", "Самопроверка")]
+    chapter_links = [("theory", "Теория"), ("lab", "Лаборатория"), ("practice", "Практика"), ("check", "Самопроверка")]
     if number == 22:
         chapter_links.append(("control", "Текущий контроль"))
     if number == 15:
         chapter_links.append(("video", "Видео"))
     chapter_links.append(("materials", "Материалы"))
-    chapters = "".join(f'<a href="#{ref}">{label}</a>' for ref, label in chapter_links)
+    chapters = "".join(
+        f'<a href="#{ref}"><span aria-hidden="true">{position:02}</span>{label}</a>'
+        for position, (ref, label) in enumerate(chapter_links, 1)
+    )
     if number == 28:
         chapters += '<a class="highlight" href="case-28.html">Итоговый кейс →</a>'
+    topic, (topic_title, _) = next((key, value) for key, value in TOPICS.items() if number in value[1])
+    art = f'<div class="lesson-art" aria-hidden="true"><span class="lesson-number">{number}</span>{diagram(number)}</div>'
     return page(title, f'''
-<main class="wrap" id="content">
-  {hero(f"Модуль II / Занятие {number}", title, lead)}
+<main class="wrap lesson" id="content">
+  {hero(f"Занятие {number} · {topic_title}", title, lead, art=art, tone=topic)}
   <div class="lesson-layout">
-    <aside><nav class="chapter-nav" aria-label="Разделы занятия">{chapters}</nav></aside>
+    <aside><nav class="chapter-nav" aria-label="Разделы занятия"><a class="back-link" href="index.html">← Все занятия</a>{chapters}</nav></aside>
     <div class="lesson-body">
-      <section id="theory"><h2>Теория</h2>{md(theory)}</section>
-      <section id="practice"><h2>Практика</h2>
+      <section id="theory">{stage(1, "Теория")}{md(theory)}</section>
+      <section id="lab" class="lab-section" data-lab="{number}">{stage(2, "Интерактивная лаборатория")}<div class="lab-content"></div>
+        <noscript><p>Для интерактивного опыта включите JavaScript.</p></noscript>
+      </section>
+      <section id="practice">{stage(3, "Практика")}
       <p>Сначала решите задачу самостоятельно. В задачах на Python читайте входные данные с новой строки, если в условии указан отдельный параметр. Примеры можно запускать по одному.</p>
       {"".join(tasks)}</section>
-      <section id="check"><h2>Самопроверка</h2>{quiz(*CHECKS[number])}{"".join(question_sets)}</section>
+      <section id="check">{stage(4, "Самопроверка")}{quiz(*CHECKS[number])}{"".join(question_sets)}</section>
       {control}
       {video() if number == 15 else ""}
       <section id="materials"><h2>Материалы</h2>{material_links(number)}</section>
@@ -474,7 +561,7 @@ def lesson_page(number, theory, tasks, question_sets):
       {ATTESTATION if number == 28 else ""}
     </div>
   </div>
-</main>''')
+</main>''', lesson=True)
 
 
 def index_page():
@@ -486,34 +573,50 @@ def index_page():
         for number in span:
             title, lead = LESSONS[number]
             cards.append(f'''<a class="card" href="lesson_{number}.html" data-lesson="{number}">
-              <span class="card-meta"><span>Занятие {number}</span><span class="status"></span></span>
-              <h3>{title}</h3><p>{lead}</p><span class="card-arrow" aria-hidden="true">→</span>
+              <span class="sr-only">Занятие {number}</span>
+              <div class="card-art"><span class="card-number" aria-hidden="true">{number}</span>{diagram(number)}</div>
+              <div class="card-copy"><h3>{title}</h3><p>{lead}</p>
+                <span class="card-meta"><span class="status"></span><span class="card-arrow" aria-hidden="true">→</span></span>
+              </div>
             </a>''')
         feature = ""
         if key == "aes":
             feature = '<a class="feature" href="lesson_22.html#control"><strong>Текущий контроль</strong><span>После занятия 22 →</span></a>'
         elif key == "pki":
             feature = '<a class="feature" href="case-28.html"><strong>Итоговый кейс</strong><span>Аудит школьного портала →</span></a>'
-        groups.append(f'''<section class="lesson-group" data-topic="{key}"><h2>{topic}</h2>
+        groups.append(f'''<section class="lesson-group {key}" data-topic="{key}">
+          <div class="group-heading"><h2>{topic}</h2><span>Занятия {span.start}–{span.stop-1}</span></div>
           <div class="cards">{"".join(cards)}</div>{feature}</section>''')
+    art = '''<div class="hero-art" aria-hidden="true"><div class="orbit"><div class="orbit-middle"></div>
+      <span class="orbit-core">≡</span><span class="orbit-node node-0">0</span><span class="orbit-node node-1">1</span>
+      <span class="orbit-node node-2">2</span><span class="orbit-node node-7">7</span>
+    </div><span class="hero-formula">−3 ≡ 7 (mod 10)</span></div>'''
     return page("Прикладная криптография", f'''
-<main class="wrap" id="content">
-  {hero("Модуль II / Занятия 15–28", "Прикладная криптография",
+<main class="wrap catalog" id="content">
+  {hero("Модуль II · Занятия 15–28", "Прикладная криптография",
     "От арифметики остатков и учебного RSA до защиты паролей, сертификатов и аудита школьного портала.",
-    '<a class="button" id="resume" href="lesson_15.html">Начать с занятия 15 →</a>')}
+    '<a class="button" id="resume" href="lesson_15.html">К занятию 15 →</a><a class="jump-link" href="#lessons">Все занятия ↓</a>',
+    art)}
   <section class="progress-panel" aria-labelledby="progress-heading">
-    <h2 id="progress-heading">Ваш прогресс</h2>
+    <div><h2 id="progress-heading">Ваш прогресс</h2>
+    <p id="progress-text">0 из 14 отмечено</p></div>
     <progress id="progress" max="14" value="0" aria-label="Отмеченные занятия">0 из 14</progress>
-    <p id="progress-text">0 из 14 занятий отмечено. Прогресс сохраняется в этом браузере.</p>
   </section>
+  <div id="lessons">
   <div class="filters" hidden>
-    <label for="search">Поиск занятий</label>
-    <input id="search" type="search" placeholder="Например, RSA или соль">
-    <div class="filter-options" role="group" aria-label="Темы модуля">{"".join(filters)}</div>
-    <label class="unfinished"><input id="unfinished" type="checkbox"> Только непройденные</label>
+    <div class="filter-row">
+      <label class="search-label" for="search"><span class="sr-only">Поиск занятий</span>
+        <input id="search" type="search" placeholder="Например, RSA или соль">
+      </label>
+    </div>
+    <details class="filter-details"><summary>Фильтры</summary>
+      <div class="filter-options" role="group" aria-label="Темы модуля">{"".join(filters)}</div>
+      <label class="unfinished"><input id="unfinished" type="checkbox"> Только непройденные</label>
+    </details>
   </div>
   {"".join(groups)}
   <p id="no-results" role="status" hidden>Ничего не найдено. Измените запрос или выберите другую тему.</p>
+  </div>
   {ATTESTATION}
 </main>''')
 

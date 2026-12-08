@@ -6,19 +6,22 @@
   <title>Как устроены ключи RSA · Код будущего</title>
   <link rel="stylesheet" href="module.css">
   <script defer src="module.js"></script>
+  <link rel="stylesheet" href="lab.css">
+  <script defer src="lab.js"></script>
 </head>
 <body>
 <a class="skip" href="#content">Перейти к содержанию</a>
 <header class="top"><nav class="wrap" aria-label="Навигация курса">
-  <a href="../index.html">Код будущего</a><a href="index.html">Модуль II</a>
+  <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">⌁</span> Код будущего</a>
+  <a class="top-module" href="index.html">Модуль II <span aria-hidden="true">↗</span></a>
 </nav></header>
 
-<main class="wrap" id="content">
-  <header class="hero"><p class="kicker">Модуль II / Занятие 19</p><h1>Как устроены ключи RSA</h1><p class="lead">Строим учебную пару ключей и проводим число через шифрование и расшифрование.</p></header>
+<main class="wrap lesson" id="content">
+  <header class="hero rsa"><div class="hero-copy"><p class="kicker">Занятие 19 · Открытые ключи и RSA</p><h1>Как устроены ключи RSA</h1><p class="lead">Строим учебную пару ключей и проводим число через шифрование и расшифрование.</p></div><div class="lesson-art" aria-hidden="true"><span class="lesson-number">19</span><span class="diagram diagram-19" aria-hidden="true"><span>m</span><span>RSA</span><span>c</span></span></div></header>
   <div class="lesson-layout">
-    <aside><nav class="chapter-nav" aria-label="Разделы занятия"><a href="#theory">Теория</a><a href="#practice">Практика</a><a href="#check">Самопроверка</a><a href="#materials">Материалы</a></nav></aside>
+    <aside><nav class="chapter-nav" aria-label="Разделы занятия"><a class="back-link" href="index.html">← Все занятия</a><a href="#theory"><span aria-hidden="true">01</span>Теория</a><a href="#lab"><span aria-hidden="true">02</span>Лаборатория</a><a href="#practice"><span aria-hidden="true">03</span>Практика</a><a href="#check"><span aria-hidden="true">04</span>Самопроверка</a><a href="#materials"><span aria-hidden="true">05</span>Материалы</a></nav></aside>
     <div class="lesson-body">
-      <section id="theory"><h2>Теория</h2><p>В учебной модели выбирают различные простые p и q. Вычисляют n = p · q и φ(n) = (p − 1)(q − 1). Для открытой экспоненты e выбирают значение, взаимно простое с φ(n). Закрытый показатель d находят как обратный к e по модулю φ(n). Открытая часть — пара (n, e). Проверить расчёт можно на небольшом сообщении из диапазона от 0 до n − 1.</p>
+      <section id="theory"><h2 class="stage"><span aria-hidden="true">01</span>Теория</h2><p>В учебной модели выбирают различные простые p и q. Вычисляют n = p · q и φ(n) = (p − 1)(q − 1). Для открытой экспоненты e выбирают значение, взаимно простое с φ(n). Закрытый показатель d находят как обратный к e по модулю φ(n). Открытая часть — пара (n, e). Проверить расчёт можно на небольшом сообщении из диапазона от 0 до n − 1.</p>
 <p>Например, при p = 5, q = 11 получаем n = 55 и φ(n) = 40. Если e = 3, то d = 27: произведение 3 · 27 даёт остаток 1 по модулю 40. Для сообщения 9 шифртекст равен <code>pow(9, 3, 55) == 14</code>. Обратная операция даёт <code>pow(14, 27, 55) == 9</code>. Эти числа удобны для ручной проверки.</p>
 <p>Лекция также объясняет риск повторного шифрования одинакового сообщения по «голой» формуле RSA. Для шифрования реальных данных в программе курса рассматриваются случайное кодирование OAEP и библиотечная реализация. В <a href="lesson_20.html">занятии 20</a> ученики переходят к программированию учебной схемы.</p>
 <h3>По слайдам</h3>
@@ -27,7 +30,10 @@
 <p><strong>Лекция, слайды 10–12.</strong> Повторное шифрование одного числа под одним ключом в учебной модели даёт одинаковый результат. При повторной передаче к нескольким адресатам тоже могут раскрыться связи между сообщениями. OAEP добавляет случайность до открытой операции RSA. Один и тот же текст может иметь разные корректные шифртексты. У подписи другая задача и другая схема, например RSA-PSS.</p>
 <p><strong>Лекция, слайды 13–16.</strong> Пример <code>cryptography</code> генерирует ключевую пару, задаёт OAEP с MGF1 и SHA-256, шифрует байты открытым ключом и передаёт одинаковые параметры OAEP при расшифровании. По завершении можно сравнить открытые байты с исходными. В занятии параметры маленькой учебной пары сопоставляются с библиотечными ключами, пригодными для применения. Для длинных данных разбирается сочетание RSA-OAEP и AES-GCM. Это общий принцип гибридного шифрования; в TLS 1.3 обмен ключами устроен иначе. Слайды 15–16 подводят итог лекции.</p>
 <p><strong>Практика, слайды 1–7.</strong> Повторяются роли открытого и закрытого ключей, получение d и полный цикл для сообщения 9. Разбираются риски неудачно выбранных простых чисел, слишком малой секретной экспоненты, общего модуля и прямого шифрования без OAEP. Защитные меры включают независимую библиотечную генерацию ключевых пар, OAEP, проверку подлинности открытого ключа и защиту закрытого ключа при хранении.</p></section>
-      <section id="practice"><h2>Практика</h2>
+      <section id="lab" class="lab-section" data-lab="19"><h2 class="stage"><span aria-hidden="true">02</span>Интерактивная лаборатория</h2><div class="lab-content"></div>
+        <noscript><p>Для интерактивного опыта включите JavaScript.</p></noscript>
+      </section>
+      <section id="practice"><h2 class="stage"><span aria-hidden="true">03</span>Практика</h2>
       <p>Сначала решите задачу самостоятельно. В задачах на Python читайте входные данные с новой строки, если в условии указан отдельный параметр. Примеры можно запускать по одному.</p>
       <article class='task'><h3>Шифрование числа в учебной модели RSA</h3><p>Считать сообщение <code>m</code>, открытую экспоненту <code>e</code> и модуль <code>n</code>, где <code>0 ≤ m &lt; n</code>, <code>e &gt; 0</code>, <code>n &gt; 1</code>. Вычислить <code>c = mᵉ mod n</code> через <code>pow(m, e, n)</code> и вывести шифртекст одним числом.</p><p><strong>Примеры для проверки</strong></p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Таблица учебного материала"><table>
@@ -141,7 +147,7 @@ def rsa_round_trip(p, q, e, message):
 assert rsa_parameters(11, 13, 7) == (143, 120, 103)
 assert rsa_parameters(11, 13, 6) is None
 assert rsa_round_trip(11, 13, 7, 9) == (48, 9)</code></pre></div></details></article><article class='task'><h3>Соберите учебную пару ключей</h3><p>Возьмите p = 11, q = 13, e = 7. Найдите n, φ(n), d, затем зашифруйте и расшифруйте целое сообщение 9.</p><details class='solution'><summary>Показать решение</summary><p>n = 143, φ(n) = 120, d = 103, поскольку 7 × 103 = 721. <code>pow(9, 7, 143)</code> даёт 48, а <code>pow(48, 103, 143)</code> возвращает 9.</p></details></article></section>
-      <section id="check"><h2>Самопроверка</h2><form class="quiz" data-correct="2">
+      <section id="check"><h2 class="stage"><span aria-hidden="true">04</span>Самопроверка</h2><form class="quiz" data-correct="2">
       <fieldset><legend>Какие два числа образуют открытый ключ учебного RSA?</legend><label><input type="radio" name="answer" value="0"><span>n и d</span></label><label><input type="radio" name="answer" value="1"><span>p и q</span></label><label><input type="radio" name="answer" value="2"><span>n и e</span></label></fieldset>
       <button type="submit" hidden>Проверить</button>
       <p class="feedback" aria-live="polite"></p>

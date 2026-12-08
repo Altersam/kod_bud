@@ -80,6 +80,22 @@
     updateButton();
   }
 
+  const chapterLinks = document.querySelectorAll('.chapter-nav a[href^="#"]');
+  if (chapterLinks.length) {
+    const updateChapter = () => {
+      const current = window.location.hash || "#theory";
+      for (const link of chapterLinks) {
+        if (link.hash === current) {
+          link.setAttribute("aria-current", "location");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      }
+    };
+    window.addEventListener("hashchange", updateChapter);
+    updateChapter();
+  }
+
   const filters = document.querySelector(".filters");
   if (!filters) return;
 
@@ -91,6 +107,7 @@
   const progress = document.querySelector("#progress");
   const progressText = document.querySelector("#progress-text");
   const resume = document.querySelector("#resume");
+  const noResults = document.querySelector("#no-results");
   const normalize = value => value.toLocaleLowerCase("ru").replace(/ё/g, "е");
   let topic = "all";
 
@@ -99,7 +116,7 @@
     let visible = false;
     for (const group of groups) {
       for (const card of group.querySelectorAll(".card")) {
-        const content = normalize(`${card.textContent} ${group.querySelector("h2").textContent}`);
+        const content = normalize(`занятие ${card.dataset.lesson} ${card.querySelector("h3").textContent} ${card.querySelector("p").textContent} ${group.querySelector("h2").textContent}`);
         card.hidden = !terms.every(term => content.includes(term)) ||
           (unfinished.checked && isDone(card.dataset.lesson));
       }
@@ -112,7 +129,7 @@
         !group.querySelector(".card:not([hidden]), .feature:not([hidden])");
       visible ||= !group.hidden;
     }
-    document.querySelector("#no-results").hidden = visible;
+    noResults.hidden = visible;
   }
 
   function refresh() {
@@ -124,10 +141,10 @@
       count += Number(done);
     }
     progress.value = count;
-    progressText.textContent = `${count} из ${cards.length} занятий отмечено. Прогресс сохраняется в этом браузере.`;
+    progressText.textContent = `${count} из ${cards.length} отмечено`;
     const next = cards.find(card => !isDone(card.dataset.lesson));
     resume.href = next?.getAttribute("href") ?? "case-28.html";
-    resume.textContent = next ? `Открыть занятие ${next.dataset.lesson} →` : "Открыть итоговый кейс →";
+    resume.textContent = next ? `К занятию ${next.dataset.lesson} →` : "Открыть итоговый кейс →";
     filterCards();
   }
 

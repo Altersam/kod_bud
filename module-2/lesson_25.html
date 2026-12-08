@@ -6,23 +6,29 @@
   <title>Хранение паролей и случайная соль · Код будущего</title>
   <link rel="stylesheet" href="module.css">
   <script defer src="module.js"></script>
+  <link rel="stylesheet" href="lab.css">
+  <script defer src="lab.js"></script>
 </head>
 <body>
 <a class="skip" href="#content">Перейти к содержанию</a>
 <header class="top"><nav class="wrap" aria-label="Навигация курса">
-  <a href="../index.html">Код будущего</a><a href="index.html">Модуль II</a>
+  <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">⌁</span> Код будущего</a>
+  <a class="top-module" href="index.html">Модуль II <span aria-hidden="true">↗</span></a>
 </nav></header>
 
-<main class="wrap" id="content">
-  <header class="hero"><p class="kicker">Модуль II / Занятие 25</p><h1>Хранение паролей и случайная соль</h1><p class="lead">Разбираем соль, настраиваемую стоимость и устройство записи Argon2id.</p></header>
+<main class="wrap lesson" id="content">
+  <header class="hero passwords"><div class="hero-copy"><p class="kicker">Занятие 25 · Защита паролей</p><h1>Хранение паролей и случайная соль</h1><p class="lead">Разбираем соль, настраиваемую стоимость и устройство записи Argon2id.</p></div><div class="lesson-art" aria-hidden="true"><span class="lesson-number">25</span><span class="diagram diagram-25" aria-hidden="true"><span>пароль</span><span>+ соль</span><span>Argon2id</span></span></div></header>
   <div class="lesson-layout">
-    <aside><nav class="chapter-nav" aria-label="Разделы занятия"><a href="#theory">Теория</a><a href="#practice">Практика</a><a href="#check">Самопроверка</a><a href="#materials">Материалы</a></nav></aside>
+    <aside><nav class="chapter-nav" aria-label="Разделы занятия"><a class="back-link" href="index.html">← Все занятия</a><a href="#theory"><span aria-hidden="true">01</span>Теория</a><a href="#lab"><span aria-hidden="true">02</span>Лаборатория</a><a href="#practice"><span aria-hidden="true">03</span>Практика</a><a href="#check"><span aria-hidden="true">04</span>Самопроверка</a><a href="#materials"><span aria-hidden="true">05</span>Материалы</a></nav></aside>
     <div class="lesson-body">
-      <section id="theory"><h2>Теория</h2><p>После утечки базы стойкость записей зависит от стоимости каждой проверки пароля и возможности использовать вычисления повторно. Быстрые MD5, SHA-1 и SHA-256 дёшевы для массовой проверки. Индивидуальная случайная соль делает одинаковые пароли разных пользователей различимыми в базе и лишает заранее вычисленные таблицы возможности повторного применения ко всей базе. Соль можно хранить вместе с результатом. Для паролей применяют специальные схемы, например bcrypt и Argon2id, с параметрами вычислительной стоимости.</p>
+      <section id="theory"><h2 class="stage"><span aria-hidden="true">01</span>Теория</h2><p>После утечки базы стойкость записей зависит от стоимости каждой проверки пароля и возможности использовать вычисления повторно. Быстрые MD5, SHA-1 и SHA-256 дёшевы для массовой проверки. Индивидуальная случайная соль делает одинаковые пароли разных пользователей различимыми в базе и лишает заранее вычисленные таблицы возможности повторного применения ко всей базе. Соль можно хранить вместе с результатом. Для паролей применяют специальные схемы, например bcrypt и Argon2id, с параметрами вычислительной стоимости.</p>
 <h3>По слайдам</h3>
 <p>Индивидуальная криптографически случайная соль даёт разным записям разные входы, даже когда два пользователя выбрали одинаковый пароль. Предвычисления, выполненные для одной соли, теряют ценность для других. В материале приведена 128-битная соль. Она хранится рядом с результатом: при следующем входе приложению нужны и соль, и параметры, и верификатор.</p>
 <p><strong>Лекция, слайды 7–10.</strong> bcrypt задаёт вычислительную стоимость и включает соль в кодированную запись. У bcrypt есть ограничение длины обрабатываемого пароля в байтах, что важно для текста в UTF-8. scrypt и Argon2id увеличивают также требования к памяти. Для Argon2id настраиваются память, число проходов и параллелизм. В примере библиотека выдаёт кодированную запись, содержащую параметры и соль, а при входе сама извлекает их для проверки. Практические слайды также упоминают PBKDF2. Затраты одной законной проверки должны укладываться в бюджет сервиса при одновременных входах.</p></section>
-      <section id="practice"><h2>Практика</h2>
+      <section id="lab" class="lab-section" data-lab="25"><h2 class="stage"><span aria-hidden="true">02</span>Интерактивная лаборатория</h2><div class="lab-content"></div>
+        <noscript><p>Для интерактивного опыта включите JavaScript.</p></noscript>
+      </section>
+      <section id="practice"><h2 class="stage"><span aria-hidden="true">03</span>Практика</h2>
       <p>Сначала решите задачу самостоятельно. В задачах на Python читайте входные данные с новой строки, если в условии указан отдельный параметр. Примеры можно запускать по одному.</p>
       <article class='task'><h3>Поиск записей без соли</h3><p>Среди n записей вида login salt подсчитать записи с маркером отсутствующей соли NONE.</p><details class='solution'><summary>Показать решение</summary><div class="code"><div class="code-tools"><span>Python</span>
       <button class="copy" type="button" hidden>Копировать код</button></div>
@@ -64,7 +70,7 @@ print(&quot;SALTED&quot; if salt else &quot;NO SALT&quot;)</code></pre></div></d
       <button class="copy" type="button" hidden>Копировать код</button></div>
       <pre><code>algorithm = input()
 print(&quot;WEAK&quot; if algorithm in {&quot;MD5&quot;, &quot;SHA1&quot;} else &quot;CHECK&quot;)</code></pre></div></details></article><article class='task'><h3>Разберите запись Argon2id</h3><p>Какие части протокол проверки должен получить из записи вида <code>$argon2id$v=19$m=…,t=…,p=…$соль$верификатор</code>? Почему два одинаковых тестовых пароля должны давать разные записи?</p><details class='solution'><summary>Показать решение</summary><p>Алгоритм, версия, параметры памяти, проходов и параллелизма, соль и верификатор. Библиотека при регистрации создаёт отдельную случайную соль для каждой записи. При входе она использует соль и параметры сохранённой записи.</p></details></article></section>
-      <section id="check"><h2>Самопроверка</h2><form class="quiz" data-correct="0">
+      <section id="check"><h2 class="stage"><span aria-hidden="true">04</span>Самопроверка</h2><form class="quiz" data-correct="0">
       <fieldset><legend>Где можно хранить случайную соль записи пароля?</legend><label><input type="radio" name="answer" value="0"><span>Рядом с верификатором и параметрами</span></label><label><input type="radio" name="answer" value="1"><span>Только в оперативной памяти</span></label><label><input type="radio" name="answer" value="2"><span>Только на устройстве пользователя</span></label></fieldset>
       <button type="submit" hidden>Проверить</button>
       <p class="feedback" aria-live="polite"></p>

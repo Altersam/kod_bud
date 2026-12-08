@@ -6,20 +6,26 @@
   <title>Простые числа и проверка условий · Код будущего</title>
   <link rel="stylesheet" href="module.css">
   <script defer src="module.js"></script>
+  <link rel="stylesheet" href="lab.css">
+  <script defer src="lab.js"></script>
 </head>
 <body>
 <a class="skip" href="#content">Перейти к содержанию</a>
 <header class="top"><nav class="wrap" aria-label="Навигация курса">
-  <a href="../index.html">Код будущего</a><a href="index.html">Модуль II</a>
+  <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">⌁</span> Код будущего</a>
+  <a class="top-module" href="index.html">Модуль II <span aria-hidden="true">↗</span></a>
 </nav></header>
 
-<main class="wrap" id="content">
-  <header class="hero"><p class="kicker">Модуль II / Занятие 18</p><h1>Простые числа и проверка условий</h1><p class="lead">Проверяем простоту, обратимость и граничные случаи.</p></header>
+<main class="wrap lesson" id="content">
+  <header class="hero math"><div class="hero-copy"><p class="kicker">Занятие 18 · Модульная арифметика</p><h1>Простые числа и проверка условий</h1><p class="lead">Проверяем простоту, обратимость и граничные случаи.</p></div><div class="lesson-art" aria-hidden="true"><span class="lesson-number">18</span><span class="diagram diagram-18" aria-hidden="true"><span>√49</span><span>=</span><span>7</span></span></div></header>
   <div class="lesson-layout">
-    <aside><nav class="chapter-nav" aria-label="Разделы занятия"><a href="#theory">Теория</a><a href="#practice">Практика</a><a href="#check">Самопроверка</a><a href="#materials">Материалы</a></nav></aside>
+    <aside><nav class="chapter-nav" aria-label="Разделы занятия"><a class="back-link" href="index.html">← Все занятия</a><a href="#theory"><span aria-hidden="true">01</span>Теория</a><a href="#lab"><span aria-hidden="true">02</span>Лаборатория</a><a href="#practice"><span aria-hidden="true">03</span>Практика</a><a href="#check"><span aria-hidden="true">04</span>Самопроверка</a><a href="#materials"><span aria-hidden="true">05</span>Материалы</a></nav></aside>
     <div class="lesson-body">
-      <section id="theory"><h2>Теория</h2><p>Перед применением теоремы важно проверить предпосылки. При p = 7 и a = 3 малая теорема Ферма применима, и остаток от 3⁶ при делении на 7 равен 1. При a = 14 и том же p основание делится на 7, поэтому остаток равен 0. Обратная импликация тоже требует внимания: одного успешного сравнения по одному основанию недостаточно для доказательства простоты.</p></section>
-      <section id="practice"><h2>Практика</h2>
+      <section id="theory"><h2 class="stage"><span aria-hidden="true">01</span>Теория</h2><p>Перед применением теоремы важно проверить предпосылки. При p = 7 и a = 3 малая теорема Ферма применима, и остаток от 3⁶ при делении на 7 равен 1. При a = 14 и том же p основание делится на 7, поэтому остаток равен 0. Обратная импликация тоже требует внимания: одного успешного сравнения по одному основанию недостаточно для доказательства простоты.</p></section>
+      <section id="lab" class="lab-section" data-lab="18"><h2 class="stage"><span aria-hidden="true">02</span>Интерактивная лаборатория</h2><div class="lab-content"></div>
+        <noscript><p>Для интерактивного опыта включите JavaScript.</p></noscript>
+      </section>
+      <section id="practice"><h2 class="stage"><span aria-hidden="true">03</span>Практика</h2>
       <p>Сначала решите задачу самостоятельно. В задачах на Python читайте входные данные с новой строки, если в условии указан отдельный параметр. Примеры можно запускать по одному.</p>
       <article class='task'><h3>Проверка простоты</h3><p>Дано целое <code>n &gt; 1</code>. Проверить, есть ли у него делитель от 2 до <code>⌊√n⌋</code> включительно. При наличии делителя вывести <code>COMPOSITE</code>, иначе <code>PRIME</code>. Границу включают для корректной проверки полных квадратов.</p><p><strong>Примеры для проверки</strong></p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Таблица учебного материала"><table>
@@ -109,7 +115,7 @@ print(&quot;INVERTIBLE&quot; if x == 1 else &quot;NOT INVERTIBLE&quot;)</code></
       <pre><code>a = int(input())
 m = int(input())
 print(a % m)</code></pre></div></details></article><article class='task'><h3>Простота и обратимость — разные свойства</h3><p>Определите, обратимы ли числа 9 и 10 по модулю 15. Объясните, почему проверка простоты числа здесь не нужна.</p><details class='solution'><summary>Показать решение</summary><p>НОД(9, 15) = 3, НОД(10, 15) = 5, поэтому оба числа необратимы. Составное 8 по тому же модулю обратимо: 8 × 2 ≡ 1.</p></details></article></section>
-      <section id="check"><h2>Самопроверка</h2><form class="quiz" data-correct="1">
+      <section id="check"><h2 class="stage"><span aria-hidden="true">04</span>Самопроверка</h2><form class="quiz" data-correct="1">
       <fieldset><legend>Какой делитель обязательно проверить, чтобы распознать составность числа 49?</legend><label><input type="radio" name="answer" value="0"><span>2</span></label><label><input type="radio" name="answer" value="1"><span>7</span></label><label><input type="radio" name="answer" value="2"><span>8</span></label></fieldset>
       <button type="submit" hidden>Проверить</button>
       <p class="feedback" aria-live="polite"></p>

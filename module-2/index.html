@@ -10,72 +10,131 @@
 <body>
 <a class="skip" href="#content">Перейти к содержанию</a>
 <header class="top"><nav class="wrap" aria-label="Навигация курса">
-  <a href="../index.html">Код будущего</a><a href="index.html">Модуль II</a>
+  <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">⌁</span> Код будущего</a>
+  <a class="top-module" href="index.html">Модуль II <span aria-hidden="true">↗</span></a>
 </nav></header>
 
-<main class="wrap" id="content">
-  <header class="hero"><p class="kicker">Модуль II / Занятия 15–28</p><h1>Прикладная криптография</h1><p class="lead">От арифметики остатков и учебного RSA до защиты паролей, сертификатов и аудита школьного портала.</p><a class="button" id="resume" href="lesson_15.html">Начать с занятия 15 →</a></header>
+<main class="wrap catalog" id="content">
+  <header class="hero "><div class="hero-copy"><p class="kicker">Модуль II · Занятия 15–28</p><h1>Прикладная криптография</h1><p class="lead">От арифметики остатков и учебного RSA до защиты паролей, сертификатов и аудита школьного портала.</p><a class="button" id="resume" href="lesson_15.html">К занятию 15 →</a><a class="jump-link" href="#lessons">Все занятия ↓</a></div><div class="hero-art" aria-hidden="true"><div class="orbit"><div class="orbit-middle"></div>
+      <span class="orbit-core">≡</span><span class="orbit-node node-0">0</span><span class="orbit-node node-1">1</span>
+      <span class="orbit-node node-2">2</span><span class="orbit-node node-7">7</span>
+    </div><span class="hero-formula">−3 ≡ 7 (mod 10)</span></div></header>
   <section class="progress-panel" aria-labelledby="progress-heading">
-    <h2 id="progress-heading">Ваш прогресс</h2>
+    <div><h2 id="progress-heading">Ваш прогресс</h2>
+    <p id="progress-text">0 из 14 отмечено</p></div>
     <progress id="progress" max="14" value="0" aria-label="Отмеченные занятия">0 из 14</progress>
-    <p id="progress-text">0 из 14 занятий отмечено. Прогресс сохраняется в этом браузере.</p>
   </section>
+  <div id="lessons">
   <div class="filters" hidden>
-    <label for="search">Поиск занятий</label>
-    <input id="search" type="search" placeholder="Например, RSA или соль">
-    <div class="filter-options" role="group" aria-label="Темы модуля"><button type="button" data-filter="all" aria-pressed="true">Все темы</button><button type="button" data-filter="math" aria-pressed="false">Модульная арифметика</button><button type="button" data-filter="rsa" aria-pressed="false">Открытые ключи и RSA</button><button type="button" data-filter="aes" aria-pressed="false">Симметричное шифрование AES</button><button type="button" data-filter="hmac" aria-pressed="false">Целостность сообщений и HMAC</button><button type="button" data-filter="passwords" aria-pressed="false">Защита паролей</button><button type="button" data-filter="pki" aria-pressed="false">Сертификаты, подписи и аудит</button></div>
-    <label class="unfinished"><input id="unfinished" type="checkbox"> Только непройденные</label>
+    <div class="filter-row">
+      <label class="search-label" for="search"><span class="sr-only">Поиск занятий</span>
+        <input id="search" type="search" placeholder="Например, RSA или соль">
+      </label>
+    </div>
+    <details class="filter-details"><summary>Фильтры</summary>
+      <div class="filter-options" role="group" aria-label="Темы модуля"><button type="button" data-filter="all" aria-pressed="true">Все темы</button><button type="button" data-filter="math" aria-pressed="false">Модульная арифметика</button><button type="button" data-filter="rsa" aria-pressed="false">Открытые ключи и RSA</button><button type="button" data-filter="aes" aria-pressed="false">Симметричное шифрование AES</button><button type="button" data-filter="hmac" aria-pressed="false">Целостность сообщений и HMAC</button><button type="button" data-filter="passwords" aria-pressed="false">Защита паролей</button><button type="button" data-filter="pki" aria-pressed="false">Сертификаты, подписи и аудит</button></div>
+      <label class="unfinished"><input id="unfinished" type="checkbox"> Только непройденные</label>
+    </details>
   </div>
-  <section class="lesson-group" data-topic="math"><h2>Модульная арифметика</h2>
+  <section class="lesson-group math" data-topic="math">
+          <div class="group-heading"><h2>Модульная арифметика</h2><span>Занятия 15–18</span></div>
           <div class="cards"><a class="card" href="lesson_15.html" data-lesson="15">
-              <span class="card-meta"><span>Занятие 15</span><span class="status"></span></span>
-              <h3>Арифметика остатков</h3><p>Считаем по кругу, находим НОД и знакомимся с математикой обмена ключами.</p><span class="card-arrow" aria-hidden="true">→</span>
+              <span class="sr-only">Занятие 15</span>
+              <div class="card-art"><span class="card-number" aria-hidden="true">15</span><span class="diagram diagram-15" aria-hidden="true"><span>−3</span><span>mod 10</span><span>7</span></span></div>
+              <div class="card-copy"><h3>Арифметика остатков</h3><p>Считаем по кругу, находим НОД и знакомимся с математикой обмена ключами.</p>
+                <span class="card-meta"><span class="status"></span><span class="card-arrow" aria-hidden="true">→</span></span>
+              </div>
             </a><a class="card" href="lesson_16.html" data-lesson="16">
-              <span class="card-meta"><span>Занятие 16</span><span class="status"></span></span>
-              <h3>Остатки и НОД на Python</h3><p>Вычисляем остаток произведения, проверяем взаимную простоту и условия теоремы Ферма.</p><span class="card-arrow" aria-hidden="true">→</span>
+              <span class="sr-only">Занятие 16</span>
+              <div class="card-art"><span class="card-number" aria-hidden="true">16</span><span class="diagram diagram-16" aria-hidden="true"><span>14, 25</span><span>НОД</span><span>1</span></span></div>
+              <div class="card-copy"><h3>Остатки и НОД на Python</h3><p>Вычисляем остаток произведения, проверяем взаимную простоту и условия теоремы Ферма.</p>
+                <span class="card-meta"><span class="status"></span><span class="card-arrow" aria-hidden="true">→</span></span>
+              </div>
             </a><a class="card" href="lesson_17.html" data-lesson="17">
-              <span class="card-meta"><span>Занятие 17</span><span class="status"></span></span>
-              <h3>Быстрая степень и обратный элемент</h3><p>Считаем степень по модулю и находим коэффициенты в равенстве Безу.</p><span class="card-arrow" aria-hidden="true">→</span>
+              <span class="sr-only">Занятие 17</span>
+              <div class="card-art"><span class="card-number" aria-hidden="true">17</span><span class="diagram diagram-17" aria-hidden="true"><span>6 × 2</span><span>mod 11</span><span>1</span></span></div>
+              <div class="card-copy"><h3>Быстрая степень и обратный элемент</h3><p>Считаем степень по модулю и находим коэффициенты в равенстве Безу.</p>
+                <span class="card-meta"><span class="status"></span><span class="card-arrow" aria-hidden="true">→</span></span>
+              </div>
             </a><a class="card" href="lesson_18.html" data-lesson="18">
-              <span class="card-meta"><span>Занятие 18</span><span class="status"></span></span>
-              <h3>Простые числа и проверка условий</h3><p>Проверяем простоту, обратимость и граничные случаи.</p><span class="card-arrow" aria-hidden="true">→</span>
-            </a></div></section><section class="lesson-group" data-topic="rsa"><h2>Открытые ключи и RSA</h2>
+              <span class="sr-only">Занятие 18</span>
+              <div class="card-art"><span class="card-number" aria-hidden="true">18</span><span class="diagram diagram-18" aria-hidden="true"><span>√49</span><span>=</span><span>7</span></span></div>
+              <div class="card-copy"><h3>Простые числа и проверка условий</h3><p>Проверяем простоту, обратимость и граничные случаи.</p>
+                <span class="card-meta"><span class="status"></span><span class="card-arrow" aria-hidden="true">→</span></span>
+              </div>
+            </a></div></section><section class="lesson-group rsa" data-topic="rsa">
+          <div class="group-heading"><h2>Открытые ключи и RSA</h2><span>Занятия 19–20</span></div>
           <div class="cards"><a class="card" href="lesson_19.html" data-lesson="19">
-              <span class="card-meta"><span>Занятие 19</span><span class="status"></span></span>
-              <h3>Как устроены ключи RSA</h3><p>Строим учебную пару ключей и проводим число через шифрование и расшифрование.</p><span class="card-arrow" aria-hidden="true">→</span>
+              <span class="sr-only">Занятие 19</span>
+              <div class="card-art"><span class="card-number" aria-hidden="true">19</span><span class="diagram diagram-19" aria-hidden="true"><span>m</span><span>RSA</span><span>c</span></span></div>
+              <div class="card-copy"><h3>Как устроены ключи RSA</h3><p>Строим учебную пару ключей и проводим число через шифрование и расшифрование.</p>
+                <span class="card-meta"><span class="status"></span><span class="card-arrow" aria-hidden="true">→</span></span>
+              </div>
             </a><a class="card" href="lesson_20.html" data-lesson="20">
-              <span class="card-meta"><span>Занятие 20</span><span class="status"></span></span>
-              <h3>Проверка ключей и вычислений RSA</h3><p>Проверяем допустимость показателя и тестируем полный цикл учебного RSA.</p><span class="card-arrow" aria-hidden="true">→</span>
-            </a></div></section><section class="lesson-group" data-topic="aes"><h2>Симметричное шифрование AES</h2>
+              <span class="sr-only">Занятие 20</span>
+              <div class="card-art"><span class="card-number" aria-hidden="true">20</span><span class="diagram diagram-20" aria-hidden="true"><span>e × d</span><span>mod φ</span><span>1</span></span></div>
+              <div class="card-copy"><h3>Проверка ключей и вычислений RSA</h3><p>Проверяем допустимость показателя и тестируем полный цикл учебного RSA.</p>
+                <span class="card-meta"><span class="status"></span><span class="card-arrow" aria-hidden="true">→</span></span>
+              </div>
+            </a></div></section><section class="lesson-group aes" data-topic="aes">
+          <div class="group-heading"><h2>Симметричное шифрование AES</h2><span>Занятия 21–22</span></div>
           <div class="cards"><a class="card" href="lesson_21.html" data-lesson="21">
-              <span class="card-meta"><span>Занятие 21</span><span class="status"></span></span>
-              <h3>AES и режимы шифрования</h3><p>Сравниваем ECB, CBC и GCM, различаем размер блока, ключа и шифртекста.</p><span class="card-arrow" aria-hidden="true">→</span>
+              <span class="sr-only">Занятие 21</span>
+              <div class="card-art"><span class="card-number" aria-hidden="true">21</span><span class="diagram diagram-21" aria-hidden="true"><span>блок</span><span>AES</span><span>шифртекст</span></span></div>
+              <div class="card-copy"><h3>AES и режимы шифрования</h3><p>Сравниваем ECB, CBC и GCM, различаем размер блока, ключа и шифртекста.</p>
+                <span class="card-meta"><span class="status"></span><span class="card-arrow" aria-hidden="true">→</span></span>
+              </div>
             </a><a class="card" href="lesson_22.html" data-lesson="22">
-              <span class="card-meta"><span>Занятие 22</span><span class="status"></span></span>
-              <h3>Проверка конфигураций AES</h3><p>Проверяем режим, аутентификацию и предпосылки безопасной конфигурации.</p><span class="card-arrow" aria-hidden="true">→</span>
-            </a></div><a class="feature" href="lesson_22.html#control"><strong>Текущий контроль</strong><span>После занятия 22 →</span></a></section><section class="lesson-group" data-topic="hmac"><h2>Целостность сообщений и HMAC</h2>
+              <span class="sr-only">Занятие 22</span>
+              <div class="card-art"><span class="card-number" aria-hidden="true">22</span><span class="diagram diagram-22" aria-hidden="true"><span>nonce</span><span>GCM</span><span>тег</span></span></div>
+              <div class="card-copy"><h3>Проверка конфигураций AES</h3><p>Проверяем режим, аутентификацию и предпосылки безопасной конфигурации.</p>
+                <span class="card-meta"><span class="status"></span><span class="card-arrow" aria-hidden="true">→</span></span>
+              </div>
+            </a></div><a class="feature" href="lesson_22.html#control"><strong>Текущий контроль</strong><span>После занятия 22 →</span></a></section><section class="lesson-group hmac" data-topic="hmac">
+          <div class="group-heading"><h2>Целостность сообщений и HMAC</h2><span>Занятия 23–24</span></div>
           <div class="cards"><a class="card" href="lesson_23.html" data-lesson="23">
-              <span class="card-meta"><span>Занятие 23</span><span class="status"></span></span>
-              <h3>HMAC и целостность сообщений</h3><p>Сравниваем контрольную сумму и HMAC, проверяем библиотечный тег.</p><span class="card-arrow" aria-hidden="true">→</span>
+              <span class="sr-only">Занятие 23</span>
+              <div class="card-art"><span class="card-number" aria-hidden="true">23</span><span class="diagram diagram-23" aria-hidden="true"><span>байты</span><span>HMAC</span><span>тег</span></span></div>
+              <div class="card-copy"><h3>HMAC и целостность сообщений</h3><p>Сравниваем контрольную сумму и HMAC, проверяем библиотечный тег.</p>
+                <span class="card-meta"><span class="status"></span><span class="card-arrow" aria-hidden="true">→</span></span>
+              </div>
             </a><a class="card" href="lesson_24.html" data-lesson="24">
-              <span class="card-meta"><span>Занятие 24</span><span class="status"></span></span>
-              <h3>Теги и защита запросов от повтора</h3><p>Проверяем целостность, время запроса и уникальный идентификатор.</p><span class="card-arrow" aria-hidden="true">→</span>
-            </a></div></section><section class="lesson-group" data-topic="passwords"><h2>Защита паролей</h2>
+              <span class="sr-only">Занятие 24</span>
+              <div class="card-art"><span class="card-number" aria-hidden="true">24</span><span class="diagram diagram-24" aria-hidden="true"><span>ID</span><span>проверка</span><span>принять</span></span></div>
+              <div class="card-copy"><h3>Теги и защита запросов от повтора</h3><p>Проверяем целостность, время запроса и уникальный идентификатор.</p>
+                <span class="card-meta"><span class="status"></span><span class="card-arrow" aria-hidden="true">→</span></span>
+              </div>
+            </a></div></section><section class="lesson-group passwords" data-topic="passwords">
+          <div class="group-heading"><h2>Защита паролей</h2><span>Занятия 25–26</span></div>
           <div class="cards"><a class="card" href="lesson_25.html" data-lesson="25">
-              <span class="card-meta"><span>Занятие 25</span><span class="status"></span></span>
-              <h3>Хранение паролей и случайная соль</h3><p>Разбираем соль, настраиваемую стоимость и устройство записи Argon2id.</p><span class="card-arrow" aria-hidden="true">→</span>
+              <span class="sr-only">Занятие 25</span>
+              <div class="card-art"><span class="card-number" aria-hidden="true">25</span><span class="diagram diagram-25" aria-hidden="true"><span>пароль</span><span>+ соль</span><span>Argon2id</span></span></div>
+              <div class="card-copy"><h3>Хранение паролей и случайная соль</h3><p>Разбираем соль, настраиваемую стоимость и устройство записи Argon2id.</p>
+                <span class="card-meta"><span class="status"></span><span class="card-arrow" aria-hidden="true">→</span></span>
+              </div>
             </a><a class="card" href="lesson_26.html" data-lesson="26">
-              <span class="card-meta"><span>Занятие 26</span><span class="status"></span></span>
-              <h3>Оценка защиты паролей</h3><p>Проверяем свойства учебных записей и планируем обновление параметров.</p><span class="card-arrow" aria-hidden="true">→</span>
-            </a></div></section><section class="lesson-group" data-topic="pki"><h2>Сертификаты, подписи и аудит</h2>
+              <span class="sr-only">Занятие 26</span>
+              <div class="card-art"><span class="card-number" aria-hidden="true">26</span><span class="diagram diagram-26" aria-hidden="true"><span>соль</span><span>параметры</span><span>оценка</span></span></div>
+              <div class="card-copy"><h3>Оценка защиты паролей</h3><p>Проверяем свойства учебных записей и планируем обновление параметров.</p>
+                <span class="card-meta"><span class="status"></span><span class="card-arrow" aria-hidden="true">→</span></span>
+              </div>
+            </a></div></section><section class="lesson-group pki" data-topic="pki">
+          <div class="group-heading"><h2>Сертификаты, подписи и аудит</h2><span>Занятия 27–28</span></div>
           <div class="cards"><a class="card" href="lesson_27.html" data-lesson="27">
-              <span class="card-meta"><span>Занятие 27</span><span class="status"></span></span>
-              <h3>PKI, сертификаты и цифровые подписи</h3><p>Проверяем цепочку, имя узла и подпись документа.</p><span class="card-arrow" aria-hidden="true">→</span>
+              <span class="sr-only">Занятие 27</span>
+              <div class="card-art"><span class="card-number" aria-hidden="true">27</span><span class="diagram diagram-27" aria-hidden="true"><span>корень</span><span>УЦ</span><span>сертификат</span></span></div>
+              <div class="card-copy"><h3>PKI, сертификаты и цифровые подписи</h3><p>Проверяем цепочку, имя узла и подпись документа.</p>
+                <span class="card-meta"><span class="status"></span><span class="card-arrow" aria-hidden="true">→</span></span>
+              </div>
             </a><a class="card" href="lesson_28.html" data-lesson="28">
-              <span class="card-meta"><span>Занятие 28</span><span class="status"></span></span>
-              <h3>Аудит архитектуры портала</h3><p>Разбираем проект портала на Python и обосновываем защиту регистрации, входа и обмена сообщениями.</p><span class="card-arrow" aria-hidden="true">→</span>
+              <span class="sr-only">Занятие 28</span>
+              <div class="card-art"><span class="card-number" aria-hidden="true">28</span><span class="diagram diagram-28" aria-hidden="true"><span>вход</span><span>проверка</span><span>хранилище</span></span></div>
+              <div class="card-copy"><h3>Аудит архитектуры портала</h3><p>Разбираем проект портала на Python и обосновываем защиту регистрации, входа и обмена сообщениями.</p>
+                <span class="card-meta"><span class="status"></span><span class="card-arrow" aria-hidden="true">→</span></span>
+              </div>
             </a></div><a class="feature" href="case-28.html"><strong>Итоговый кейс</strong><span>Аудит школьного портала →</span></a></section>
   <p id="no-results" role="status" hidden>Ничего не найдено. Измените запрос или выберите другую тему.</p>
+  </div>
   <section class="external"><h2>Промежуточная аттестация</h2>
   <p>Официальная аттестация проходит в личном кабинете курса. Здесь сохраняются локальные отметки о занятиях.</p>
   <a href="https://platforma-fa.ru/user/course/1460/20117">Промежуточная аттестация на платформе</a> · требуется вход
