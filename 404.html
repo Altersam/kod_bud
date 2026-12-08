@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Страница не найдена · Код будущего</title>
+  <link rel="stylesheet" href="/kod_bud/course.css">
+  <script>
+    const oldPage = /^\/kod_bud\/(lesson_(?:[1-9]|1[0-4])|PA_1|AI_img|AI_kanban)\.html$/.exec(location.pathname);
+    if (oldPage) {
+      location.replace('/kod_bud/module-1/' + oldPage[1] + '.html' + location.search + location.hash);
+    }
+  </script>
+</head>
+<body>
+  <main class="wrap reading">
+    <h1>Страница не найдена</h1>
+    <p>Выберите нужное занятие в оглавлении курса.</p>
+    <p><a href="/kod_bud/">Все модули</a> · <a href="/kod_bud/module-1/">Уроки первого модуля</a></p>
+  </main>
+</body>
+</html>
