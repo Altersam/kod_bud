@@ -4,23 +4,29 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>HMAC и целостность сообщений · Код будущего</title>
+  <meta name="theme-color" content="#071621">
+  <link rel="stylesheet" href="../assets/catalog.css">
   <link rel="stylesheet" href="module.css">
   <script defer src="module.js"></script>
+  <link rel="stylesheet" href="../assets/lesson-theme.css">
   <link rel="stylesheet" href="lab.css">
   <script defer src="lab.js"></script>
 </head>
-<body>
+<body class="lesson-page">
 <a class="skip" href="#content">Перейти к содержанию</a>
-<header class="top"><nav class="wrap" aria-label="Навигация курса">
-  <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">⌁</span> Код будущего</a>
-  <a class="top-module" href="index.html">Модуль II <span aria-hidden="true">↗</span></a>
-</nav></header>
+<header class="kd-wrap kd-top"><nav class="kd-topin" aria-label="Навигация курса">
+          <a href="../index.html" class="kd-logo"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 2 24 6v7c0 7-4 10-10 13C8 23 4 20 4 13V6z"/><path d="m9 14 3.4 3.4L19 10"/></svg>
+КОД БУДУЩЕГО <span class="brand-label">/ CYBER LAB</span></a>
+          <span class="kd-counter">ЗАНЯТИЕ 23 · МОДУЛЬ 2</span>
+          <a href="index.html">▦ Оглавление</a><a href="lesson_22.html#control">← Текущий контроль</a>
+          <a href="#lab" class="kd-current">⊕ Лаборатория</a><a href="lesson_24.html">Занятие 24 →</a>
+        </nav></header>
 
-<main class="wrap lesson" id="content">
-  <header class="hero hmac"><div class="hero-copy"><p class="kicker">Занятие 23 · Целостность сообщений и HMAC</p><h1>HMAC и целостность сообщений</h1><p class="lead">Сравниваем контрольную сумму и HMAC, проверяем библиотечный тег.</p></div><div class="lesson-art" aria-hidden="true"><span class="lesson-number">23</span><span class="diagram diagram-23" aria-hidden="true"><span>байты</span><span>HMAC</span><span>тег</span></span></div></header>
+<main class="container lesson" id="content">
   <div class="lesson-layout">
     <aside><nav class="chapter-nav" aria-label="Разделы занятия"><a class="back-link" href="index.html">← Все занятия</a><a href="#theory"><span aria-hidden="true">01</span>Теория</a><a href="#lab"><span aria-hidden="true">02</span>Лаборатория</a><a href="#practice"><span aria-hidden="true">03</span>Практика</a><a href="#check"><span aria-hidden="true">04</span>Самопроверка</a><a href="#materials"><span aria-hidden="true">05</span>Материалы</a></nav></aside>
     <div class="lesson-body">
+      <header class="hero"><div class="hero-copy"><p class="kicker">Занятие 23 · Целостность сообщений и HMAC</p><h1>HMAC и целостность сообщений</h1><p class="lead">Сравниваем контрольную сумму и HMAC, проверяем библиотечный тег.</p><div class="actions"><a class="btn primary" href="#theory">К теории ↓</a><a class="btn ghost" href="#lab">Открыть визуализатор ↓</a></div></div><div class="lesson-art"><span class="diagram diagram-23" aria-hidden="true"><span>байты</span><span>HMAC</span><span>тег</span></span></div></header>
       <section id="theory"><h2 class="stage"><span aria-hidden="true">01</span>Теория</h2><p>HMAC позволяет двум сторонам с общим секретом проверить целостность и подлинность сообщения. Отправитель вычисляет тег по ключу и сообщению, получатель повторяет вычисление и сравнивает теги. Публичный хеш позволяет обнаружить случайное изменение, но при умышленной подмене его можно пересчитать вместе с данными. HMAC сохраняет содержимое сообщения читаемым. В Python для проверки криптографических тегов предусмотрена hmac.compare_digest.</p>
 <h3>По слайдам</h3>
 <p><strong>Лекция, слайды 3–8.</strong> Обычный SHA-256 доступен обеим сторонам и любому наблюдателю. Если произвольный участник может заменить и запись, и приложенный к ней хеш, совпадение хеша не удостоверяет отправителя. HMAC добавляет общий секретный ключ. Обе стороны могут вычислить тег, поэтому проверка указывает на обладателя секрета, но не различает этих двух сторон.</p>
@@ -79,18 +85,18 @@ for body in (message, b&quot;event=logout&quot;):
 
       <section id="materials"><h2>Материалы</h2><ul><li><a href="https://platforma-fa.ru/user/course/1460/20102/105928">Лекция HMAC</a> · вход на учебную платформу</li><li><a href="https://platforma-fa.ru/user/course/1460/20102/105929">Практика HMAC</a> · вход на учебную платформу</li></ul></section>
       <div class="completion" data-lesson="23">
-        <button type="button" hidden aria-pressed="false">Отметить занятие пройденным</button>
+        <button class="kd-complete" type="button" hidden aria-pressed="false">Отметить занятие пройденным</button>
         <p class="completion-note" aria-live="polite"></p>
         <noscript><p>Для сохранения прогресса включите JavaScript.</p></noscript>
       </div>
       <nav class="pager" aria-label="Другие занятия">
-      <a href="lesson_22.html#control">← Текущий контроль</a><a href="lesson_24.html">Занятие 24 →</a>
+      <a class="btn ghost" href="lesson_22.html#control">← Текущий контроль</a><a class="btn primary" href="lesson_24.html">Занятие 24 →</a>
     </nav>
 
     </div>
   </div>
 </main>
-<footer class="wrap footer"><a href="../index.html">Все модули</a><a href="index.html">Оглавление модуля II</a></footer>
+<footer class="footer"><div class="container inner"><p>Код будущего · Модуль 2</p><a href="index.html">Оглавление</a><a href="https://github.com/Altersam/kod_bud">Исходный код на GitHub ↗</a></div></footer>
 <p id="announcement" class="sr-only" aria-live="polite"></p>
 </body>
 </html>

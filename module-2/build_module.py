@@ -447,28 +447,48 @@ def video():
     ) + "</section>"
 
 
-def page(title, body, lesson=False):
+BRAND = '''<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 2 24 6v7c0 7-4 10-10 13C8 23 4 20 4 13V6z"/><path d="m9 14 3.4 3.4L19 10"/></svg>
+КОД БУДУЩЕГО <span class="brand-label">/ CYBER LAB</span>'''
+
+
+def page(title, body, number=None):
     lab_assets = (
+        '  <link rel="stylesheet" href="../assets/lesson-theme.css">\n'
         '  <link rel="stylesheet" href="lab.css">\n  <script defer src="lab.js"></script>\n'
-        if lesson else ""
+        if number is not None else ""
     )
+    if number is None:
+        header = f'''<div class="stripe"></div><header class="top"><div class="container topin">
+          <a class="brand" href="../index.html">{BRAND}</a>
+          <nav class="topnav" aria-label="Навигация курса"><a href="../index.html">Все модули</a><a href="#roadmap">Маршрут</a>
+          <a href="#lessons">14 уроков</a><a href="#extras">Дополнительно</a></nav>
+          <div class="status-chip">PYTHON × КРИПТОГРАФИЯ</div>
+        </div></header>'''
+    else:
+        previous_url, previous_label, next_url, next_label = lesson_neighbors(number)
+        previous_link = f'<a href="{previous_url}">{previous_label}</a>' if number > 15 else ""
+        header = f'''<header class="kd-wrap kd-top"><nav class="kd-topin" aria-label="Навигация курса">
+          <a href="../index.html" class="kd-logo">{BRAND}</a>
+          <span class="kd-counter">ЗАНЯТИЕ {number} · МОДУЛЬ 2</span>
+          <a href="index.html">▦ Оглавление</a>{previous_link}
+          <a href="#lab" class="kd-current">⊕ Лаборатория</a><a href="{next_url}">{next_label}</a>
+        </nav></header>'''
     return f'''<!doctype html>
 <html lang="ru">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{escape(title)} · Код будущего</title>
+  <meta name="theme-color" content="#071621">
+  <link rel="stylesheet" href="../assets/catalog.css">
   <link rel="stylesheet" href="module.css">
   <script defer src="module.js"></script>
 {lab_assets}</head>
-<body>
+<body class="{'lesson-page' if number is not None else 'catalog-page'}">
 <a class="skip" href="#content">Перейти к содержанию</a>
-<header class="top"><nav class="wrap" aria-label="Навигация курса">
-  <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">⌁</span> Код будущего</a>
-  <a class="top-module" href="index.html">Модуль II <span aria-hidden="true">↗</span></a>
-</nav></header>
+{header}
 {body}
-<footer class="wrap footer"><a href="../index.html">Все модули</a><a href="index.html">Оглавление модуля II</a></footer>
+<footer class="footer"><div class="container inner"><p>Код будущего · Модуль 2</p><a href="index.html">Оглавление</a><a href="https://github.com/Altersam/kod_bud">Исходный код на GitHub ↗</a></div></footer>
 <p id="announcement" class="sr-only" aria-live="polite"></p>
 </body>
 </html>
@@ -481,9 +501,9 @@ def diagram(number):
             f'<span>{operation}</span><span>{result}</span></span>')
 
 
-def hero(kicker, title, lead, actions="", art="", tone=""):
+def hero(kicker, title, lead, actions, art):
     return (
-        f'<header class="hero {tone}"><div class="hero-copy"><p class="kicker">{escape(kicker)}</p>'
+        f'<header class="hero"><div class="hero-copy"><p class="kicker">{escape(kicker)}</p>'
         f'<h1>{escape(title)}</h1><p class="lead">{escape(lead)}</p>{actions}</div>{art}</header>'
     )
 
@@ -498,7 +518,7 @@ ATTESTATION = '''<section class="external"><h2>Промежуточная атт
 </section>'''
 
 
-def previous_next(number):
+def lesson_neighbors(number):
     previous_url = f"lesson_{number - 1}.html" if number > 15 else "index.html"
     previous_text = f"← Занятие {number - 1}" if number > 15 else "← Оглавление"
     next_url = f"lesson_{number + 1}.html"
@@ -509,8 +529,13 @@ def previous_next(number):
         previous_url, previous_text = "lesson_22.html#control", "← Текущий контроль"
     if number == 28:
         next_url, next_text = "case-28.html", "Итоговый кейс →"
+    return previous_url, previous_text, next_url, next_text
+
+
+def previous_next(number):
+    previous_url, previous_text, next_url, next_text = lesson_neighbors(number)
     return f'''<nav class="pager" aria-label="Другие занятия">
-      <a href="{previous_url}">{previous_text}</a><a href="{next_url}">{next_text}</a>
+      <a class="btn ghost" href="{previous_url}">{previous_text}</a><a class="btn primary" href="{next_url}">{next_text}</a>
     </nav>'''
 
 
@@ -533,14 +558,15 @@ def lesson_page(number, theory, tasks, question_sets):
     )
     if number == 28:
         chapters += '<a class="highlight" href="case-28.html">Итоговый кейс →</a>'
-    topic, (topic_title, _) = next((key, value) for key, value in TOPICS.items() if number in value[1])
-    art = f'<div class="lesson-art" aria-hidden="true"><span class="lesson-number">{number}</span>{diagram(number)}</div>'
+    topic_title = next(title for title, numbers in TOPICS.values() if number in numbers)
+    art = f'<div class="lesson-art">{diagram(number)}</div>'
     return page(title, f'''
-<main class="wrap lesson" id="content">
-  {hero(f"Занятие {number} · {topic_title}", title, lead, art=art, tone=topic)}
+<main class="container lesson" id="content">
   <div class="lesson-layout">
     <aside><nav class="chapter-nav" aria-label="Разделы занятия"><a class="back-link" href="index.html">← Все занятия</a>{chapters}</nav></aside>
     <div class="lesson-body">
+      {hero(f"Занятие {number} · {topic_title}", title, lead,
+            '<div class="actions"><a class="btn primary" href="#theory">К теории ↓</a><a class="btn ghost" href="#lab">Открыть визуализатор ↓</a></div>', art)}
       <section id="theory">{stage(1, "Теория")}{md(theory)}</section>
       <section id="lab" class="lab-section" data-lab="{number}">{stage(2, "Интерактивная лаборатория")}<div class="lab-content"></div>
         <noscript><p>Для интерактивного опыта включите JavaScript.</p></noscript>
@@ -553,7 +579,7 @@ def lesson_page(number, theory, tasks, question_sets):
       {video() if number == 15 else ""}
       <section id="materials"><h2>Материалы</h2>{material_links(number)}</section>
       <div class="completion" data-lesson="{number}">
-        <button type="button" hidden aria-pressed="false">Отметить занятие пройденным</button>
+        <button class="kd-complete" type="button" hidden aria-pressed="false">Отметить занятие пройденным</button>
         <p class="completion-note" aria-live="polite"></p>
         <noscript><p>Для сохранения прогресса включите JavaScript.</p></noscript>
       </div>
@@ -561,63 +587,79 @@ def lesson_page(number, theory, tasks, question_sets):
       {ATTESTATION if number == 28 else ""}
     </div>
   </div>
-</main>''', lesson=True)
+</main>''', number=number)
 
 
 def index_page():
     groups = []
-    filters = ['<button type="button" data-filter="all" aria-pressed="true">Все темы</button>']
-    for key, (topic, span) in TOPICS.items():
+    roads = []
+    filters = ['<button class="filter active" type="button" data-filter="all" aria-pressed="true">Все</button>']
+    labels = ("Арифметика", "RSA", "AES", "HMAC", "Пароли", "PKI и аудит")
+    tones = ("#9ccce5", "#92d8ca", "#eec28c", "#c7b6f0", "#efa8b4", "#92d8ca")
+    numerals = ("I", "II", "III", "IV", "V", "VI")
+    for (key, (topic, span)), label, tone, numeral in zip(TOPICS.items(), labels, tones, numerals, strict=True):
         cards = []
-        filters.append(f'<button type="button" data-filter="{key}" aria-pressed="false">{topic}</button>')
+        filters.append(f'<button class="filter" type="button" data-filter="{key}" aria-pressed="false">{label}</button>')
+        roads.append(f'''<a class="road" href="#group-{key}" style="--tone:{tone}">
+          <span class="num">ЭТАП {numeral}</span><h3>{label}</h3><p>{topic}</p>
+          <div class="count">Занятия {span.start}–{span.stop-1} ↗</div></a>''')
         for number in span:
             title, lead = LESSONS[number]
             cards.append(f'''<a class="card" href="lesson_{number}.html" data-lesson="{number}">
-              <span class="sr-only">Занятие {number}</span>
-              <div class="card-art"><span class="card-number" aria-hidden="true">{number}</span>{diagram(number)}</div>
-              <div class="card-copy"><h3>{title}</h3><p>{lead}</p>
-                <span class="card-meta"><span class="status"></span><span class="card-arrow" aria-hidden="true">→</span></span>
-              </div>
+              <div class="line1"><span class="id">ЗАНЯТИЕ {number}</span><span class="done-pill">○ Не пройдено</span></div>
+              <h4>{title}</h4><p>{lead}</p>
+              <div class="bottom"><span class="tag">{label}</span><span class="arrow" aria-hidden="true">↗</span></div>
             </a>''')
         feature = ""
         if key == "aes":
             feature = '<a class="feature" href="lesson_22.html#control"><strong>Текущий контроль</strong><span>После занятия 22 →</span></a>'
         elif key == "pki":
             feature = '<a class="feature" href="case-28.html"><strong>Итоговый кейс</strong><span>Аудит школьного портала →</span></a>'
-        groups.append(f'''<section class="lesson-group {key}" data-topic="{key}">
-          <div class="group-heading"><h2>{topic}</h2><span>Занятия {span.start}–{span.stop-1}</span></div>
+        groups.append(f'''<section class="lesson-group" id="group-{key}" data-topic="{key}">
+          <div class="group-head"><span class="roman">{numeral} / {label.upper()}</span><h3>{topic}</h3>
+          <span class="description">Занятия {span.start}–{span.stop-1}</span></div>
           <div class="cards">{"".join(cards)}</div>{feature}</section>''')
-    art = '''<div class="hero-art" aria-hidden="true"><div class="orbit"><div class="orbit-middle"></div>
-      <span class="orbit-core">≡</span><span class="orbit-node node-0">0</span><span class="orbit-node node-1">1</span>
-      <span class="orbit-node node-2">2</span><span class="orbit-node node-7">7</span>
-    </div><span class="hero-formula">−3 ≡ 7 (mod 10)</span></div>'''
+    art = '''<div class="hero-illustration crypto-screen" aria-hidden="true">
+      <div class="screen-title"><span></span><span></span><span></span> crypto.lab / verification</div>
+      <div class="screen-row"><span>01 / АРИФМЕТИКА</span><b>3¹³ mod 17 = 12</b></div>
+      <div class="screen-row"><span>02 / ОТКРЫТЫЙ КЛЮЧ</span><b>m → RSA → c</b></div>
+      <div class="screen-row"><span>03 / ЦЕЛОСТНОСТЬ</span><b>✓ Тег подтверждён</b></div>
+      <div class="screen-end">ВХОД → ПРЕОБРАЗОВАНИЕ → ПРОВЕРКА</div>
+    </div>'''
     return page("Прикладная криптография", f'''
-<main class="wrap catalog" id="content">
-  {hero("Модуль II · Занятия 15–28", "Прикладная криптография",
-    "От арифметики остатков и учебного RSA до защиты паролей, сертификатов и аудита школьного портала.",
-    '<a class="button" id="resume" href="lesson_15.html">К занятию 15 →</a><a class="jump-link" href="#lessons">Все занятия ↓</a>',
-    art)}
-  <section class="progress-panel" aria-labelledby="progress-heading">
-    <div><h2 id="progress-heading">Ваш прогресс</h2>
-    <p id="progress-text">0 из 14 отмечено</p></div>
-    <progress id="progress" max="14" value="0" aria-label="Отмеченные занятия">0 из 14</progress>
+<section class="hero"><div class="container">
+  <div class="herogrid"><div><div class="eyebrow">МОДУЛЬ 2 / PYTHON × КРИПТОГРАФИЯ · 10–11 классы</div>
+    <h1>Прикладная<br><em>криптография</em></h1>
+    <p>От арифметики остатков и учебного RSA до защиты паролей, сертификатов и аудита школьного портала.</p>
+    <div class="actions"><a class="btn primary" href="lesson_15.html">Начать с урока 15 ↗</a><a class="btn ghost" href="#lessons">Открыть оглавление ↓</a></div>
+  </div>{art}</div>
+  <div class="statbar"><div class="stat"><b>14</b><span>уроков</span></div><div class="stat"><b>6</b><span>этапов маршрута</span></div>
+    <div class="stat"><b>Python 3</b><span>задачи с разбором</span></div><div class="stat"><b>Аудит</b><span>итоговый кейс</span></div></div>
+</div></section>
+<main class="container" id="content">
+  <section id="roadmap"><div class="section-head"><div class="eyebrow">ЛОГИКА КУРСА</div><h2>Маршрут защитника</h2></div>
+    <div class="roadmap">{"".join(roads)}</div>
   </section>
-  <div id="lessons">
-  <div class="filters" hidden>
-    <div class="filter-row">
-      <label class="search-label" for="search"><span class="sr-only">Поиск занятий</span>
-        <input id="search" type="search" placeholder="Например, RSA или соль">
-      </label>
-    </div>
-    <details class="filter-details"><summary>Фильтры</summary>
-      <div class="filter-options" role="group" aria-label="Темы модуля">{"".join(filters)}</div>
-      <label class="unfinished"><input id="unfinished" type="checkbox"> Только непройденные</label>
-    </details>
+  <section class="progress-panel" aria-label="Прогресс обучения">
+    <div class="progress-ring" id="progress-ring" style="--pct:0%"><b id="progress-percent">0%</b></div>
+    <div><div class="eyebrow">ЛИЧНЫЙ МАРШРУТ</div><h3 id="progress-heading">Всё готово к старту</h3>
+    <p id="progress-text">0 из 14 занятий отмечено пройденными.</p></div>
+    <a class="btn primary" id="resume" href="lesson_15.html">К занятию 15 →</a>
+  </section>
+  <section id="lessons">
+  <div class="section-head"><div class="eyebrow">СОДЕРЖАНИЕ</div><h2>Модуль 2 · все занятия</h2></div>
+  <div class="toolbar filters" hidden>
+    <label class="search">⌕ <input id="search" type="search" placeholder="Найти тему, термин или занятие…" aria-label="Поиск занятий"></label>
+    <div class="toggles" role="group" aria-label="Темы модуля">{"".join(filters)}</div>
+    <label class="check-wrap"><input id="unfinished" type="checkbox"> Только непройденные</label>
   </div>
   {"".join(groups)}
   <p id="no-results" role="status" hidden>Ничего не найдено. Измените запрос или выберите другую тему.</p>
-  </div>
-  {ATTESTATION}
+  </section>
+  <section id="extras"><div class="section-head"><div class="eyebrow">МАТЕРИАЛЫ МОДУЛЯ</div><h2>Дополнительно</h2></div>
+    <div class="extras"><article class="extra"><h3>Аудит школьного портала</h3><p>Подготовьте заключение по защите регистрации, входа и обмена сообщениями.</p><a href="case-28.html">Открыть итоговый кейс ↗</a></article>
+    <article class="extra"><h3>Промежуточная аттестация</h3><p>Официальная аттестация проходит в личном кабинете курса.</p><a href="https://platforma-fa.ru/user/course/1460/20117">Перейти на платформу ↗</a></article></div>
+  </section>
 </main>''')
 
 

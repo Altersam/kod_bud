@@ -4,23 +4,29 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Арифметика остатков · Код будущего</title>
+  <meta name="theme-color" content="#071621">
+  <link rel="stylesheet" href="../assets/catalog.css">
   <link rel="stylesheet" href="module.css">
   <script defer src="module.js"></script>
+  <link rel="stylesheet" href="../assets/lesson-theme.css">
   <link rel="stylesheet" href="lab.css">
   <script defer src="lab.js"></script>
 </head>
-<body>
+<body class="lesson-page">
 <a class="skip" href="#content">Перейти к содержанию</a>
-<header class="top"><nav class="wrap" aria-label="Навигация курса">
-  <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">⌁</span> Код будущего</a>
-  <a class="top-module" href="index.html">Модуль II <span aria-hidden="true">↗</span></a>
-</nav></header>
+<header class="kd-wrap kd-top"><nav class="kd-topin" aria-label="Навигация курса">
+          <a href="../index.html" class="kd-logo"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 2 24 6v7c0 7-4 10-10 13C8 23 4 20 4 13V6z"/><path d="m9 14 3.4 3.4L19 10"/></svg>
+КОД БУДУЩЕГО <span class="brand-label">/ CYBER LAB</span></a>
+          <span class="kd-counter">ЗАНЯТИЕ 15 · МОДУЛЬ 2</span>
+          <a href="index.html">▦ Оглавление</a>
+          <a href="#lab" class="kd-current">⊕ Лаборатория</a><a href="lesson_16.html">Занятие 16 →</a>
+        </nav></header>
 
-<main class="wrap lesson" id="content">
-  <header class="hero math"><div class="hero-copy"><p class="kicker">Занятие 15 · Модульная арифметика</p><h1>Арифметика остатков</h1><p class="lead">Считаем по кругу, находим НОД и знакомимся с математикой обмена ключами.</p></div><div class="lesson-art" aria-hidden="true"><span class="lesson-number">15</span><span class="diagram diagram-15" aria-hidden="true"><span>−3</span><span>mod 10</span><span>7</span></span></div></header>
+<main class="container lesson" id="content">
   <div class="lesson-layout">
     <aside><nav class="chapter-nav" aria-label="Разделы занятия"><a class="back-link" href="index.html">← Все занятия</a><a href="#theory"><span aria-hidden="true">01</span>Теория</a><a href="#lab"><span aria-hidden="true">02</span>Лаборатория</a><a href="#practice"><span aria-hidden="true">03</span>Практика</a><a href="#check"><span aria-hidden="true">04</span>Самопроверка</a><a href="#video"><span aria-hidden="true">05</span>Видео</a><a href="#materials"><span aria-hidden="true">06</span>Материалы</a></nav></aside>
     <div class="lesson-body">
+      <header class="hero"><div class="hero-copy"><p class="kicker">Занятие 15 · Модульная арифметика</p><h1>Арифметика остатков</h1><p class="lead">Считаем по кругу, находим НОД и знакомимся с математикой обмена ключами.</p><div class="actions"><a class="btn primary" href="#theory">К теории ↓</a><a class="btn ghost" href="#lab">Открыть визуализатор ↓</a></div></div><div class="lesson-art"><span class="diagram diagram-15" aria-hidden="true"><span>−3</span><span>mod 10</span><span>7</span></span></div></header>
       <section id="theory"><h2 class="stage"><span aria-hidden="true">01</span>Теория</h2><p>При делении целого числа на положительное m остаток лежит от 0 до m − 1. Числа сравнимы по модулю m, если их разность делится на m. Например, 38 и 3 сравнимы по модулю 7: разность равна 35. Поэтому при сложении и умножении можно переходить к остаткам на каждом шаге.</p>
 <p>Алгоритм Евклида использует равенство НОД(a, b) = НОД(b, a mod b) при b &gt; 0. Для 84 и 30 получаются остатки 24, 6 и 0. Последний ненулевой остаток равен 6. Пара с НОД 1 называется взаимно простой. Простота каждого из двух чисел для этого не требуется: например, НОД(8, 15) = 1.</p>
 <p>Функция Эйлера φ(m) считает, сколько чисел от 1 до m включительно взаимно просты с m. Для m = 10 это 1, 3, 7 и 9, то есть φ(10) = 4. Теорема Эйлера даёт a^φ(m) ≡ 1 (mod m) при НОД(a, m) = 1. Для простого p получаем малую теорему Ферма: a^(p−1) ≡ 1 (mod p), если a не кратно p. В карточке лекции также названы вероятностная проверка Миллера–Рабина и быстрое возведение в степень.</p>
@@ -140,18 +146,18 @@ print((position + steps) % 12)</code></pre></div></details></article></section>
 </ol></section>
       <section id="materials"><h2>Материалы</h2><ul><li><a href="presentations/15-math.pdf">Математика криптографии · PDF</a></li></ul></section>
       <div class="completion" data-lesson="15">
-        <button type="button" hidden aria-pressed="false">Отметить занятие пройденным</button>
+        <button class="kd-complete" type="button" hidden aria-pressed="false">Отметить занятие пройденным</button>
         <p class="completion-note" aria-live="polite"></p>
         <noscript><p>Для сохранения прогресса включите JavaScript.</p></noscript>
       </div>
       <nav class="pager" aria-label="Другие занятия">
-      <a href="index.html">← Оглавление</a><a href="lesson_16.html">Занятие 16 →</a>
+      <a class="btn ghost" href="index.html">← Оглавление</a><a class="btn primary" href="lesson_16.html">Занятие 16 →</a>
     </nav>
 
     </div>
   </div>
 </main>
-<footer class="wrap footer"><a href="../index.html">Все модули</a><a href="index.html">Оглавление модуля II</a></footer>
+<footer class="footer"><div class="container inner"><p>Код будущего · Модуль 2</p><a href="index.html">Оглавление</a><a href="https://github.com/Altersam/kod_bud">Исходный код на GitHub ↗</a></div></footer>
 <p id="announcement" class="sr-only" aria-live="polite"></p>
 </body>
 </html>

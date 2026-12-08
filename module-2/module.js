@@ -104,7 +104,9 @@
   const groups = [...document.querySelectorAll(".lesson-group")];
   const cards = [...document.querySelectorAll(".card")];
   const filterButtons = [...filters.querySelectorAll("[data-filter]")];
-  const progress = document.querySelector("#progress");
+  const progress = document.querySelector("#progress-ring");
+  const percent = document.querySelector("#progress-percent");
+  const progressHeading = document.querySelector("#progress-heading");
   const progressText = document.querySelector("#progress-text");
   const resume = document.querySelector("#resume");
   const noResults = document.querySelector("#no-results");
@@ -116,7 +118,7 @@
     let visible = false;
     for (const group of groups) {
       for (const card of group.querySelectorAll(".card")) {
-        const content = normalize(`занятие ${card.dataset.lesson} ${card.querySelector("h3").textContent} ${card.querySelector("p").textContent} ${group.querySelector("h2").textContent}`);
+        const content = normalize(`занятие ${card.dataset.lesson} ${card.querySelector("h4").textContent} ${card.querySelector("p").textContent} ${group.querySelector("h3").textContent}`);
         card.hidden = !terms.every(term => content.includes(term)) ||
           (unfinished.checked && isDone(card.dataset.lesson));
       }
@@ -137,11 +139,14 @@
     for (const card of cards) {
       const done = isDone(card.dataset.lesson);
       card.classList.toggle("completed", done);
-      card.querySelector(".status").textContent = done ? "✓ Пройдено" : "Не пройдено";
+      card.querySelector(".done-pill").textContent = done ? "✓ Пройдено" : "○ Не пройдено";
       count += Number(done);
     }
-    progress.value = count;
-    progressText.textContent = `${count} из ${cards.length} отмечено`;
+    const percentDone = Math.round(count / cards.length * 100) + "%";
+    progress.style.setProperty("--pct", percentDone);
+    percent.textContent = percentDone;
+    progressHeading.textContent = count === cards.length ? "Маршрут пройден!" : count ? "Продолжайте обучение" : "Всё готово к старту";
+    progressText.textContent = `${count} из ${cards.length} занятий отмечено пройденными. Прогресс сохраняется в этом браузере.`;
     const next = cards.find(card => !isDone(card.dataset.lesson));
     resume.href = next?.getAttribute("href") ?? "case-28.html";
     resume.textContent = next ? `К занятию ${next.dataset.lesson} →` : "Открыть итоговый кейс →";
@@ -155,8 +160,15 @@
     topic = button.dataset.filter;
     for (const filter of filterButtons) {
       filter.setAttribute("aria-pressed", String(filter === button));
+      filter.classList.toggle("active", filter === button);
     }
     filterCards();
+  });
+  document.querySelector("#roadmap").addEventListener("click", event => {
+    if (!event.target.closest(".road")) return;
+    search.value = "";
+    unfinished.checked = false;
+    filterButtons[0].click();
   });
   search.addEventListener("input", filterCards);
   unfinished.addEventListener("change", filterCards);

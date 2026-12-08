@@ -4,23 +4,29 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Проверка ключей и вычислений RSA · Код будущего</title>
+  <meta name="theme-color" content="#071621">
+  <link rel="stylesheet" href="../assets/catalog.css">
   <link rel="stylesheet" href="module.css">
   <script defer src="module.js"></script>
+  <link rel="stylesheet" href="../assets/lesson-theme.css">
   <link rel="stylesheet" href="lab.css">
   <script defer src="lab.js"></script>
 </head>
-<body>
+<body class="lesson-page">
 <a class="skip" href="#content">Перейти к содержанию</a>
-<header class="top"><nav class="wrap" aria-label="Навигация курса">
-  <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">⌁</span> Код будущего</a>
-  <a class="top-module" href="index.html">Модуль II <span aria-hidden="true">↗</span></a>
-</nav></header>
+<header class="kd-wrap kd-top"><nav class="kd-topin" aria-label="Навигация курса">
+          <a href="../index.html" class="kd-logo"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 2 24 6v7c0 7-4 10-10 13C8 23 4 20 4 13V6z"/><path d="m9 14 3.4 3.4L19 10"/></svg>
+КОД БУДУЩЕГО <span class="brand-label">/ CYBER LAB</span></a>
+          <span class="kd-counter">ЗАНЯТИЕ 20 · МОДУЛЬ 2</span>
+          <a href="index.html">▦ Оглавление</a><a href="lesson_19.html">← Занятие 19</a>
+          <a href="#lab" class="kd-current">⊕ Лаборатория</a><a href="lesson_21.html">Занятие 21 →</a>
+        </nav></header>
 
-<main class="wrap lesson" id="content">
-  <header class="hero rsa"><div class="hero-copy"><p class="kicker">Занятие 20 · Открытые ключи и RSA</p><h1>Проверка ключей и вычислений RSA</h1><p class="lead">Проверяем допустимость показателя и тестируем полный цикл учебного RSA.</p></div><div class="lesson-art" aria-hidden="true"><span class="lesson-number">20</span><span class="diagram diagram-20" aria-hidden="true"><span>e × d</span><span>mod φ</span><span>1</span></span></div></header>
+<main class="container lesson" id="content">
   <div class="lesson-layout">
     <aside><nav class="chapter-nav" aria-label="Разделы занятия"><a class="back-link" href="index.html">← Все занятия</a><a href="#theory"><span aria-hidden="true">01</span>Теория</a><a href="#lab"><span aria-hidden="true">02</span>Лаборатория</a><a href="#practice"><span aria-hidden="true">03</span>Практика</a><a href="#check"><span aria-hidden="true">04</span>Самопроверка</a><a href="#materials"><span aria-hidden="true">05</span>Материалы</a></nav></aside>
     <div class="lesson-body">
+      <header class="hero"><div class="hero-copy"><p class="kicker">Занятие 20 · Открытые ключи и RSA</p><h1>Проверка ключей и вычислений RSA</h1><p class="lead">Проверяем допустимость показателя и тестируем полный цикл учебного RSA.</p><div class="actions"><a class="btn primary" href="#theory">К теории ↓</a><a class="btn ghost" href="#lab">Открыть визуализатор ↓</a></div></div><div class="lesson-art"><span class="diagram diagram-20" aria-hidden="true"><span>e × d</span><span>mod φ</span><span>1</span></span></div></header>
       <section id="theory"><h2 class="stage"><span aria-hidden="true">01</span>Теория</h2><p>RSA использует открытый ключ (n, e) и закрытый показатель d. Модуль n получают как произведение двух различных простых чисел p и q. В учебной модели выбирают e взаимно простым с φ(n) = (p − 1)(q − 1), а d — обратным к e по модулю φ(n). Отсюда две операции над целым сообщением: c = mᵉ mod n и m′ = cᵈ mod n. Проверка одного сообщения показывает результат одного опыта. Для реальных сообщений в описании занятия рассматривается вероятностное кодирование OAEP и библиотека cryptography.</p></section>
       <section id="lab" class="lab-section" data-lab="20"><h2 class="stage"><span aria-hidden="true">02</span>Интерактивная лаборатория</h2><div class="lab-content"></div>
         <noscript><p>Для интерактивного опыта включите JavaScript.</p></noscript>
@@ -91,18 +97,18 @@ else:
 
       <section id="materials"><h2>Материалы</h2><ul><li><a href="presentations/19-rsa-practice.pdf">Практика RSA · PDF</a></li></ul></section>
       <div class="completion" data-lesson="20">
-        <button type="button" hidden aria-pressed="false">Отметить занятие пройденным</button>
+        <button class="kd-complete" type="button" hidden aria-pressed="false">Отметить занятие пройденным</button>
         <p class="completion-note" aria-live="polite"></p>
         <noscript><p>Для сохранения прогресса включите JavaScript.</p></noscript>
       </div>
       <nav class="pager" aria-label="Другие занятия">
-      <a href="lesson_19.html">← Занятие 19</a><a href="lesson_21.html">Занятие 21 →</a>
+      <a class="btn ghost" href="lesson_19.html">← Занятие 19</a><a class="btn primary" href="lesson_21.html">Занятие 21 →</a>
     </nav>
 
     </div>
   </div>
 </main>
-<footer class="wrap footer"><a href="../index.html">Все модули</a><a href="index.html">Оглавление модуля II</a></footer>
+<footer class="footer"><div class="container inner"><p>Код будущего · Модуль 2</p><a href="index.html">Оглавление</a><a href="https://github.com/Altersam/kod_bud">Исходный код на GitHub ↗</a></div></footer>
 <p id="announcement" class="sr-only" aria-live="polite"></p>
 </body>
 </html>
